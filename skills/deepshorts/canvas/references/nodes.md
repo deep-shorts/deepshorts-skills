@@ -1,0 +1,126 @@
+# Node content, files and uploads
+
+Part of the `canvas` skill: `node_read`, `node_write`, `upload_media`, and what a media node
+carries.
+
+## node_read
+
+```text
+node_read({canvas: "s_k3f9qm2t", node: "n_8t3kq7w2", limit: 40})
+→ {node: "@script", id: "n_8t3kq7w2", kind: "text", state: "ready", v: 3, content: "Scene 1. A student at a desk…",
+   lines: {from: 1, to: 40, total: 61},
+   versions: [{v: 3, state: "ready", by: "the canvas agent", at: "2026-11-07T10:02:00Z"}], versionsTotal: 3}
+```
+
+- Text, JSON, caption and code nodes answer `content`, paged by lines (`offset` from 1,
+  `limit` up to 2000, default 500). Lines come without numbers, so you can copy them into a
+  `node_write` edit's `old`.
+- Media nodes answer `media`: `url`, `contentType`, `width`, `height`, `durationMs`, `bytes`,
+  and `stills` (`{w540: url}` for an image). Time anything placed after a clip from its
+  `durationMs`, not from the length you asked for. A video brought in (an upload, `fromUrl`, a
+  form's file) has its `durationMs`, `width` and `height` too, as it's shown (a phone's portrait
+  recording reads tall); one brought in before 2026-11-13, or a WebM, may have none.
+- An Audio node with captions (`captions` on its recipe, or words written on it) answers both:
+  its sound in `media` and its words as `content` (the transcriber's JSON, in seconds), with
+  `captions: true`. While its captions are being made it gives what has landed: the sound, no
+  `content` yet.
+- `line` is the node's text-view line, unshortened. `schema` names a JSON node's named schema.
+- `versions` lists the newest 10 with who made each and the recipe that made it; `version: 2`
+  reads an older one. What changed between a rejected take and the kept one tells you what the
+  person wanted.
+
+## node_write
+
+Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromVersion` or
+`captions`.
+
+| Case | Call |
+|---|---|
+| A new text node | `node_write({canvas, name: "script", kind: "text", group: "Script", content: "Hook: ₹1.38 crore for an EV?…", context: ["@n_g8a2r5hq"]})` |
+| A small fix in a long script | `node_write({canvas, node: "n_8t3kq7w2", baseVersion: 3, edits: [{old: "Scene 4.", new: "Scene 4. (Cut the price line.)"}]})` |
+| A small change in a JSON node | `node_write({canvas, node: "n_d3m8w2qa", baseVersion: 2, edits: [{old: '"duration": 30', new: '"duration": 45'}]})`, exact text copied from `node_read` |
+| A JSON node that follows a schema | `node_write({canvas, name: "scene_3_segments", kind: "json", schema: "segments", content: "{…}"})`; checked before the version is made (below) |
+| A file from the web | `node_write({canvas, name: "car_ref", group: "Visuals", fromUrl: "https://images.example.com/car.jpg"})` |
+| Back to an old version | `node_write({canvas, node: "n_8t3kq7w2", baseVersion: 5, fromVersion: 3})` |
+| A voice's words fixed | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 2, edits: [{old: "\"Kiya\"", new: "\"Kia\""}]})`: a new version, the same sound |
+| A voice's captions taken off | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 2, captions: "remove"})`: the sound stays; new sounds come without words |
+
+- `baseVersion` is required for an existing node: the `v` you read (0 when none is Ready). If
+  someone else made a newer version since, the write is refused, `CHANGED` ("Sumeet changed
+  @script · version just now."): read the node again, decide, and write on top of theirs. Your
+  own newer version is written over, and the answer lists it in `replaced`.
+- The answer's `flagged` lists nodes now "Input changed". Decide whether to rerun them.
+- `context` names what you wrote this from (manual context links). Name only what you used, not
+  everything you read.
+- A changed text never rewrites what uses it: run those nodes again if they should follow.
+- `BUSY`: the node's next version is being made right now. Wait for it, or cancel it.
+
+## Files from the web: fromUrl
+
+- http or https, an image, video or audio file (not a web page), up to 500 MB, answering within
+  40 s. A link already ours is kept without a copy. It costs no credits.
+- `[INVALID] fromUrl is a web page, not a file: use web_scrape, or give the image link.`
+- Bring in a file you found (an image search result, a link the person pasted) before you build
+  on it; outside links move or expire.
+
+## Files from the person's computer: upload_media (MCP only)
+
+```text
+upload_media({canvas: "s_k3f9qm2t", contentType: "video/mp4", sizeBytes: 48100000})
+→ {uploadId: "up_t5w9k2md", url: "https://…s3…", method: "PUT", headers: {"Content-Type": "video/mp4"}, expiresAt: "2026-11-07T10:17:00Z"}
+```
+
+1. Get the exact size in bytes and the type: `image/png`, `image/jpeg`, `image/webp`,
+   `video/mp4`, `video/quicktime`, `video/webm`, `audio/mpeg`, `audio/wav`, `audio/mp4`. Up to 500 MB.
+2. PUT the bytes to `url` with exactly the `headers` given, before `expiresAt`:
+   `curl -X PUT -H "Content-Type: video/mp4" --data-binary @take2.mp4 "<url>"`.
+3. `node_write({canvas, name: "input_video", group: "Source", fromUpload: "up_t5w9k2md"})`.
+
+`NOT_READY` on step 3 means the bytes haven't arrived yet: finish the PUT, then try again. Our
+in-app agent gets chat files as nodes instead.
+
+## JSON nodes that follow a schema
+
+A **named schema** is a built-in JSON Schema with its own editor and card on the board: `form`
+(an Input node's form), `segments` (zoom boxes on an image) and `storyboard` (a video's plan,
+scene by scene: what's on screen for which words or how long; write it with
+`node_write({…, kind: "json", schema: "storyboard", content})`, with `draft: true` while you
+build it in steps, and tag the assets each scene uses in its `show`, `@emi_chart`: they show
+they're used by it (`node_read`'s `usedBy`, `node_find` with `uses`), and one not made yet is
+saved with a note). A page tags one
+(`[@Segments](ds://schema/segments)`); `skill_get({skill: "schema://segments"})` reads it. Give
+the schema when you make the node (`schema` on node_write, `schema="segments"` on a new `<json>`
+line, `canvas.add("json", {schema})`); a recipe's output never has one. Change or take it off
+on the node's line: a new schema only when the saved value fits it.
+
+- **The schema comes with the node**: in our chat, the first `node_read` or `node_write` of
+  such a node carries it as `shape` (fields, their descriptions with the rules, one example),
+  and after that `shape` says it's already loaded. Over MCP, `shape` is one line pointing to it:
+  read it with `skill_get({skill: "schema://segments"})` before you write the node.
+- **A write saves, checked**: `content` or `edits` make the next version only when the value
+  fits. Otherwise it's refused with every problem in plain words (`boxes[1].x: required`) and
+  the part of the schema at each path, and nothing changes: fix those and write again.
+- **A draft is only when you ask** (`draft: true`): it's shared with the person editing the node
+  and needn't fit; the answer lists what doesn't yet (`draft.problems`). `node_read` shows an
+  open draft (`draft.content`, `draft.rev`) beside the saved version; edits apply to the open
+  draft. Other nodes and links read the saved version only. `draft: "save"` saves the open
+  draft as it is, with nothing else sent (refused with its problems when it doesn't fit; the
+  draft stays). `draft: "discard"` drops a draft.
+- **Pass `draftRev`** (the `draft.rev` or `draftRev` you read) when you write a node someone may
+  be editing: a newer draft refuses your write (`STALE`) instead of being written over. A write
+  without it on a node whose open draft someone else wrote is refused too ("@boxes has unsaved
+  changes by Sumeet…"): `node_read` it, then write with its `draftRev`, or discard the draft. The
+  same goes for `draft: true`, `"save"` and `"discard"` over their draft: say its `draftRev`.
+  An Input node (`form`) has no draft: write it whole.
+
+```text
+node_write({canvas, name: "scene_3_segments", kind: "json", schema: "segments", content: "{…}"})  → v1, checked
+node_write({canvas, node: "n_d3m8w2qa", baseVersion: 2, draftRev: 4, edits: [{old: "\"x\": 12", new: "\"x\": 14"}]})  → v3
+node_write({canvas, node: "n_d3m8w2qa", baseVersion: 3, draft: true, content: "{…}"})  → the draft, not saved
+node_write({canvas, node: "n_d3m8w2qa", baseVersion: 3, draftRev: 6, draft: "save"})  → v4, the draft as it is, checked
+node_write({canvas, node: "n_d3m8w2qa", baseVersion: 3, draft: "discard"})  → the draft dropped
+```
+
+Read the node first when the person may have edited it on the board, change only what was
+asked, and never rewrite it from memory. A shape no schema covers is plain JSON (no `schema`);
+the skills that use one describe it (`editor` for cuts).

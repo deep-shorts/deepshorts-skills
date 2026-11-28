@@ -1,0 +1,112 @@
+---
+name: agents
+description: Handing work to other agents on a DeepShorts canvas - agent nodes started with agent_start (or the agent recipe) that read the canvas and write their own report, follow-ups with agent_message, waiting with agent_wait, stopping with agent_stop, finding Agent skills, choosing grants and a model that can see what the job needs, and writing a clear brief; plus delegate for our in-app agent's native sub-agents. Read before any agent tool, or when a job is long, self-contained or can run in parallel.
+metadata:
+  version: "3"
+---
+
+# Agents
+
+If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+
+Two kinds of helper (read `canvas` first):
+
+| | Agent node | Native sub-agent |
+|---|---|---|
+| Started by | `agent_start`, or an `agent` recipe placed with `canvas_edit` | `delegate` (our in-app agent only) |
+| Lives | On the canvas, as a Text node; its **report** is the node's content, for everyone | In the chat, under the parent's step; answers only the parent |
+| Writes | Only its own report | Nothing on the canvas |
+| Follow-up | `agent_message`, even days later; each finished report is a new version | A new `delegate` |
+
+Neither edits the canvas, generates media or asks the person. Each reads the whole canvas and
+uses what it was granted: `research` (web_search, web_scrape, web_look), `library`
+(library_search, library_get), `skills` (skill_search, skill_get), `canvas` (reading). All four
+by default, never more than you have.
+
+Not available yet: the agent tools and the `agent` recipe answer NOT_READY until the agent runtime lands; meanwhile do the job yourself in focused steps, and keep its result as a node (a research or analysis text node) as an agent node would.
+
+## When to hand off
+
+- **Long and self-contained**: research across many pages, a fact-check of a transcript, an
+  analysis of a long video.
+- **In parallel**: several independent jobs (one per scene, research while you place visuals).
+- **A model that sees what you can't**: a Gemini model watches video and listens to audio.
+
+Do quick steps yourself (one image, one fix, a rename): each handoff costs a model run and a
+round trip, and an agent works only from what you tell it.
+
+## Start an agent node
+
+```text
+agent_start({canvas: "s_k3f9qm2t", agent: "research", name: "analysis", group: "Script",
+             task: "What does the speaker get right and wrong about EV loan costs? Check each figure against a current source. Answer as a list: the claim, right or wrong, the correct figure, the source and its date.",
+             inputs: ["@n_d7q4h2yn"], grants: ["research", "canvas"]})
+→ {node: "@analysis", id: "n_f6v2s8gm", state: "pending", run: "rn_m3x7q2ka"}
+```
+
+`inputs` are links to the nodes it works from, written with their ids (`@n_d7q4h2yn`). As a recipe in an edit
+(the text view) they go by name, run with the rest:
+
+```text
+  <text name="analysis" tool="agent" agent="research" task="What does the speaker get right and wrong?" inputs={[@transcript]} />
+```
+
+| Argument | Notes |
+|---|---|
+| `task` | Required: the brief (below). It may tag other nodes' text in braces (`"Check {@script} against {@transcript.lines}"`), filled when it starts |
+| `agent` | An Agent skill's slug or id (`skill_search({type: "agent"})`); General when left out |
+| `inputs` | Up to 20 links by id: the nodes it works from. It can read the rest of the canvas too |
+| `grants` | What it may use, from `research`, `library`, `skills`, `canvas` |
+| `model` | One of the chat models; the Agent skill's, else `claude-sonnet-5-5`, when left out |
+| `name`, `group`, `stage` | The node's name and group (by default from the agent's name and the first input's group; with no input, or with `stage`, the stage's Unsorted: no group, at the top of the stage) |
+
+## Wait, follow up, stop
+
+```text
+agent_wait({canvas: "s_k3f9qm2t", agents: ["n_f6v2s8gm"]})
+→ {settled: true, agents: [{agent: "@analysis", id: "n_f6v2s8gm", state: "answered", answer: "Right: the EMI maths. Wrong: the 2024 repo rate…", chars: 3810}]}
+```
+
+- Over MCP it waits up to 40 s a call (`timeoutSeconds`); call again while `settled` is false.
+  `mode: "any"` wakes on the first of several. `answer` is shortened: `node_read` the node for all of it.
+- `agent_message({canvas, node: "n_f6v2s8gm", message: "Check the 2026 rate too."})` asks it again;
+  its next finished report is the node's next version. It must not be working (`BUSY`): wait first.
+- `agent_stop({canvas, agent: "n_f6v2s8gm"})` stops it; what it hasn't sent to a provider is cancelled.
+- Find agent nodes with `node_find({canvas, tool: "agent"})`.
+
+## Writing the brief
+
+The brief is all the agent knows besides the canvas. Say:
+
+1. **The job**, in one or two sentences, and what done looks like.
+2. **What to work from**: the nodes, as `inputs`, never pasted content (the canvas stays current).
+3. **What to answer**, and its shape: a list of claims with sources, one JSON object per scene,
+   "a plan only".
+4. **The limits**: language and style to keep, what not to do, when to stop and say what's missing.
+
+A vague task gives a vague report.
+
+## Choosing a model
+
+| Model | Reads | Use |
+|---|---|---|
+| `claude-sonnet-5-5` | text, images, documents | The default for most jobs |
+| `claude-opus-5-5` | text, images, documents | The hardest reasoning and writing |
+| `gemini-3.1-pro` | text, images, video, audio, documents | Watching a video, listening to a recording |
+| `gemini-3.8-flash` | text, images, video, audio, documents | The same, faster and cheaper |
+| `gpt-oss-120b` | text only | Fast text work; it can't look at images or video |
+
+## Native sub-agents: delegate (our in-app agent only)
+
+```text
+delegate({agents: [{agent: "research", task: "Today's SBI EV loan rate, with the source"},
+                   {task: "Check @script against @analysis; list what's wrong", inputs: ["@n_8t3kq7w2", "@n_f6v2s8gm"]}],
+          background: true})
+→ {started: [{id: "th_…", agent: "research"}, {id: "th_…", agent: "general"}]}
+```
+
+- Up to 5 running per chat, background ones included (`[LIMIT] 5 are running in this chat: wait
+  for one, or stop one.`). One level deep.
+- By default you wait for all; with `background: true` you carry on, and each answer reaches you
+  when it's ready (or `agent_wait` on the ids).
+- A sub-agent's answer is for you; put what matters on the canvas yourself.

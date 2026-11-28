@@ -1,0 +1,107 @@
+---
+name: image
+description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2 and seedream-4, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Media style skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
+metadata:
+  version: "6"
+---
+
+# Images
+
+If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+
+An image is a node with a `generate_image` recipe, placed as a Draft with `canvas_edit` and run
+with `run` (read `canvas` first). It lands as an `image` node with a link, its size and a 540-wide
+still.
+
+```text
+  <image name="scene_1" tool="generate_image" model="gemini-3-pro-image" prompt="A young professional at a Mumbai café table, laptop open to a loan calculator, warm morning window light, 35mm, shallow depth of field" aspect_ratio="9:16" resolution="2K" reference_images={[@hero]} />
+```
+
+| Setting | Notes |
+|---|---|
+| `prompt` | Required. Words with tags to other nodes' text in braces, filled when the run starts: `prompt="Watercolor, soft light. {@prompts.scene_1}, wide shot."`. A whole link still reads: `prompt={@prompts.scene_1}` |
+| `aspect_ratio` | `9:16` for reels and Shorts, `16:9` for YouTube and slides, `1:1` or `4:5` for feed posts. Each model has its own list |
+| `resolution` | `1K`, `2K`, `4K` (Flash also `512`). Left out: the model's default |
+| `reference_images` | Image nodes and Library images, nodes first: `{[@hero, "ds://library/li_m4q8z2rw"]}` (a Library item by its id, no node placed). Both count: Gemini up to 14, Seedream up to 10. Any other file: `upload_media`, then link its node; a web link is refused |
+| `quality` | GPT Image models: `low`, `medium` (default), `high` |
+| `background` | `gpt-image-2` only: `auto` or `opaque`. No model makes a transparent background yet: for a cut-out, make it on a plain background |
+
+A setting the model doesn't take is refused before the Draft exists, naming the allowed values.
+Every model's list: `references/models.md`.
+
+## Choosing a model
+
+| Need | Model |
+|---|---|
+| The default: quality, legible text, product shots, many references | `gemini-3-pro-image` |
+| Many quick drafts, `512` previews, very wide or tall banners (`4:1`, `1:8`) | `gemini-3.1-flash-image` |
+| Fast everyday images from OpenAI | `gpt-image-2.6-flare` |
+| Precise edits to an image across several rounds | `gpt-image-2.6-sunburst` |
+| Text in the image | `gpt-image-2` |
+| The cheapest good image; editing one image while keeping it recognisable | `seedream-4` |
+
+Images take 15 to 45 seconds each and always come back running: place the set, run it, wait
+`checkAfterSeconds`, then `run_status`.
+
+## A set of scene images
+
+Place every scene in one edit and run them together; scenes with no links between them run at once.
+
+```text
+canvas_edit({canvas: "s_k3f9qm2t", run: true, message: "Scene images 1 to 3", edits: [{
+  old: '  <group name="Visuals" id="g_c8w3t5ma">',
+  new: '  <group name="Visuals" id="g_c8w3t5ma">\n    <image name="scene_1" tool="generate_image" model="gemini-3-pro-image" prompt="Wide shot of a Delhi showroom at dusk, one electric SUV under soft spotlights, reflections on a polished floor" aspect_ratio="9:16" reference_images={[@ev_ref]} />\n    <image name="scene_2" tool="generate_image" model="gemini-3-pro-image" prompt="Close-up over the shoulder: a hand holding a phone showing an EMI table, the total circled in red, café table, morning light" aspect_ratio="9:16" />\n    <image name="scene_3" tool="generate_image" model="gemini-3-pro-image" prompt="Top-down view of a family loading groceries into the same SUV in a housing society parking lot, late afternoon" aspect_ratio="9:16" reference_images={[@ev_ref]} />'}]})
+→ {rev: 53, applied: [...], run: {run: "rn_…", state: "running", credits: {estimate: 48}, etaSeconds: 30, checkAfterSeconds: 30, …}}
+```
+
+## Getting variety
+
+A set of images that all look alike reads as generic.
+
+- **Vary the shot** from one image to the next: framing (close-up, medium, wide, top-down, over
+  the shoulder), lens (24mm wide, 50mm, 85mm and up, macro) and light (golden hour, overcast,
+  hard noon sun, neon at night, window light). Write them into each prompt.
+- **Hold what must stay the same** with `reference_images`: the product, the presenter, the
+  palette. Link the same reference node from every scene.
+- **Never ask for a variation with only `fresh: true`** or the same prompt: the take comes out
+  nearly the same. Change the prompt, and give a take you'll keep beside the original its own
+  name (`hero_b`).
+- Indian settings read as real when they're specific: the city, the street, the vehicle, the
+  clothes, the light. Generic "Indian street" prompts give clichés.
+
+## Text in images
+
+Short words render well on `gemini-3-pro-image` and `gpt-image-2`; long sentences, prices and
+non-Latin scripts (Devanagari, Tamil) often come out wrong. Put any figure or sentence the viewer
+must read into a graphic or caption instead, and check what's in the image with `node_frames`.
+
+## Applying a Media style
+
+When the person names a look ("flat finance", "our brand illustrations"), or images keep coming
+out generic, find a style (see `skills`):
+
+```text
+skill_search({type: "media-style", query: "finance"}) → flat-finance
+skill_get({skill: "flat-finance"})                     → its Prompt template, Guidance, files
+```
+
+1. Fill the style's prompt template: `{subject}` becomes this scene's subject; fill any other slot.
+2. Bring its reference images onto the canvas once (`node_write(fromUrl)` with each file's url,
+   in a References group) and link them from every scene's `reference_images`.
+3. Follow its guidance (palette, composition, model, what to avoid); vary framing within it.
+4. Name the style in the nodes' `context` or the edit's `message`, so a later session can match it.
+
+## Other image recipes
+
+| Recipe | Line | Use |
+|---|---|---|
+| `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` | A sharper, larger copy of a finished image (a thumbnail, a 4K frame) |
+| `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` | One frame of a video as an image: a start image for the next clip, a thumbnail, something to look at or draw boxes on. `at_ms` is from the clip's start, before its `durationMs` |
+
+## Looking at results
+
+`node_frames({canvas, node: "n_p4w8d2nh", count: 1})` shows the image to you. Look when it
+matters: text in the image, a product's shape, a crop for 9:16. Don't look at every image.
+
+Segment boxes (crop boxes over a scene's image for a zooming or animated scene):
+`references/segments.md`.

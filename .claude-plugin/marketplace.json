@@ -1,0 +1,14 @@
+{
+  "name": "deepshorts-skills",
+  "description": "DeepShorts Studio's skill and MCP connection",
+  "owner": {
+    "name": "DeepShorts"
+  },
+  "plugins": [
+    {
+      "name": "deepshorts",
+      "source": "./",
+      "description": "DeepShorts Studio for coding agents: make information and learning videos (reels, explainers, product demos, tutorials) on a DeepShorts canvas, with the skill that teaches each tool and the MCP connection."
+    }
+  ]
+}

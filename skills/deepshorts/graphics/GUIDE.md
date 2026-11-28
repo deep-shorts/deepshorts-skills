@@ -1,0 +1,197 @@
+---
+name: graphics
+description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit with its six operations, doc_check, doc_save; never node_write for its content), a skill's graphic file, rendering a graphic by its outputs (@card.video, a still), the lipsync recipe. Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
+metadata:
+  version: "32"
+  taggable: "true"
+---
+
+# Motion graphics
+
+If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+
+A graphic is a **Code node**: one component, compiled and drawn frame by frame, that a person
+can still edit in the editor: every piece you **name** (its words, type, place, fill, file). It is a simple **overlay**
+(a title, a lower third, a stat card, a callout) or a **scene** that stands in for footage (a
+chart, a map, a step-by-step diagram). Read `canvas` first.
+
+**Before you write or change a graphic's code**, read `skill_get({skill: "graphics-code"})`: the code
+rules, naming what a person edits, words and cues, caption style code, everything code can use, and
+the design standards. Code that works but looks amateur is a failure. Placing a Library graphic,
+changing its inputs or elements, and rendering need only this page.
+
+For a named motion look, find a Motion graphics skill first (`skill_search({type: "motion-graphics"})`,
+see `skills`) and follow it.
+
+## Terms
+
+| Word | Means |
+|---|---|
+| **Graphic** | A Code node's document: its source, frame, inputs and layer settings |
+| **Layer** (an element) | A named piece of it a person can change: words, a box, a list's rows, a picture or video |
+| **Input** | A value the code computes with that no layer shows: Speed, a Style, an amount. Zero to three is normal |
+| **Card** | What a Library graphic says about itself: how it is driven, its inputs, its layers |
+| **Look** | A graphic's input values and element styling, kept as its own Library item |
+| **Cue** | A moment in a graphic linked to a word said in the captions, never a time written in code |
+| **Caption style** | A graphic that draws one segment of the captions at a time (`captions`) |
+
+| | An **Element** | A **composition** |
+|---|---|---|
+| What | One thing a person places over footage: a title, a lower third, a callout (the Library's text families) | A full-frame scene stacked and timed in its own code: a chart, a step-by-step diagram, a scene for a reel |
+| Size | Its natural size, the smallest box it is useful at; its Library card has `role: "element"`, `width`, `height`, `minMs` | The video's frame |
+| Background | None: it goes over a picture | Its own |
+| On the timeline | Placed and timed by the editor; a person moves the whole element | Its layers keep their own places and times |
+
+## Library first: three levels of editing
+
+Before writing a graphic, look in the Library (see `library`). Which graphic for what (a title, a
+word that changes, words picked out, a list, a backdrop, one big word, a caption style) is the
+`typography` skill. Find one by its name (`library_search({type: "motion-graphic", query: "word
+swap"})`; left out, every one is listed) and read its **card**, `graphic`: `description` (what it
+looks like and how it is driven), `inputs` (a form), `layers` (each `{name, kind, about}`: what
+the layer is and which of its settings matter) and `behaviour` (its timing, how it follows the
+voice, its background, how it wraps). Its `id`, `li_…`, is what you place. Then change it at the
+lowest level that does the job:
+
+| Level | Changes | How |
+|---|---|---|
+| 1. **Inputs** | How it moves and which variant plays: Style, By, From, Speed, an amount of the motion (strength, depth, wobble) | `library_use` takes `inputs`; on a timeline, the clip's `inputs` (`editor`) |
+| 2. **Elements** | A layer's words or rows, its type, its box, its place, size and turn, or hiding it (the kinds below) | `library_use` takes `overrides` by layer name; on a timeline, the clip's `set` (`editor`). A **look** (`library`, "Looks") keeps a graphic's input values and element styling (never words) as its own item; save one with `library_save_look` only when the person asks. A look's styling sits under what a clip sets itself |
+| 3. **Code** | Anything else: a new move, a new piece, a new layout. Only you; a person uses levels 1 and 2 | Copy it: `library_get` gives `graphic.sourceFile`; write that source into a new graphic node with `source.replace`, then change it with `source.edit` |
+
+Never copy a graphic to change a colour, a word or a speed: that is level 1 or 2. Never change a
+Global item: a copy is a new graphic on your canvas. Nothing close: write a new one (`graphics-code`), reading the
+closest one or two (`library_get`) as references.
+
+### Elements: what each kind of layer takes
+
+A card names each layer and its kind; what it takes comes from the kind, the same on every graphic
+(`graphic.elements` is the form of it):
+
+| Kind | Is | Takes |
+|---|---|---|
+| `text` | Words | `text` (its words), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `color`, `textAlign`), `box` behind them, `offset {x, y}`, `scale`, `rotation`, `hidden` |
+| `box` | A shape or group the code draws: a band, a mark, a caret, a point, a beam, a card | `box` (`fill`, `borderWidth`, `borderColor`, `borderStyle`, `radius`, `shadow`, `padding`, `opacity`), `typography` when it draws words (its `color` is theirs), `offset`, `scale`, `rotation`, `hidden` |
+| `list` | Rows (`useList`): the words that change, steps, items | `items` (its rows), `box`, `offset`, `scale`, `rotation`, `hidden`; the rows' type is the `typography` of the layer that draws them (Word swap's `Ending`, Pull in's `Place`) |
+| `media` | A picture or a video (`Media`) | Its file (`src`), `fit`, `trimStart`, `trimEnd`, speed (`rate`), volume (`gain`), `offset`, `scale`, `rotation`, `hidden` |
+
+**A colour of anything a graphic draws is an element, never an input**: a band, mark, caret or
+point is a box layer's fill (`set={{ Band: { box: { fill: "#433DF3" } } }}`), a word's colour its
+text layer's `typography.color`, and an on/off decoration a layer you hide. The layer's `about`
+says which ("its Box fill is the highlight's colour"): on a card, **Box fill** is `box.fill` and
+**Colour** (or Text colour) is `typography.color`, also on a box layer that draws strokes or shapes
+in its colour (guides, a 3D body, a closing mark): `set={{ Body: { typography: { color: "#433DF3" } } }}`.
+The one exception is a full-frame background or reveal that draws everything itself (Flow field,
+Cloth reveal, Fluted glass): it has no elements, its colours are one to three paint inputs
+(`"x-ds": {"paint": true}`), and every other shade is worked out from them in code.
+
+### A skill's graphic file
+
+A Motion graphics skill (or a flavor) may ship its own graphics as files,
+`references/{name}.graphic.tsx` (see `skills`). It is never in the Library and never placed as
+it is: you **copy** it into a new graphic node, then it is the session's own graphic.
+
+- `skill_get({skill})` lists them in `graphics` (name, description, size, length; `problems` when
+  one doesn't work: don't use it, tell the person). `skill_get({skill, file})` gives one's
+  **card**, the Library card's shape (`description`, `inputs`, `layers`, `behaviour`, `width`,
+  `height`, `durationMs`). Pick by the card; read the code only to copy it.
+- **Copy it**: add a code node (`canvas_edit`), read the source (`skill_get({skill, file, code:
+  true})`), `doc_print` the new node (an edit stands on a read), then one `doc_edit` with `source.replace` (the whole file, header comment included),
+  `frame.set` from the header (`width`, `height`, `fps` or 30, `durationInFrames` = `durationMs`
+  × fps / 1000, `posterFrame`, `role`, `leadInMs`) and one `input.declare` per field of the
+  header's `inputs`. A chip's variation (`setup`: `inputs`, `elements`) goes on as `input.set`
+  and `part.set`. Then `doc_check` and `doc_save`, as any graphic.
+- It is a level 3 start too: copy it, then change the code with `source.edit` when it is close but
+  not right. The skill's file never changes; only a person adds a new one.
+
+**Writing one** for a person to add: `graphics-code`, its skill graphic file reference.
+
+## The loop
+
+A graphic is a **document**: its source, frame, inputs and layer settings, changed by operations
+and saved as the node's next version. Its content is never written with `node_write` (content
+and edits are refused: "A motion graphic is edited with doc_edit and saved with doc_save."). Only
+a saved version is used anywhere else (the board's preview, a Video edit, a render).
+
+1. **Decide the frame and length from the brief.** 1080×1920 for reels (9:16), 1920×1080 for
+   landscape, 1080×1080 square. Read the size of any image or clip you'll use (`node_read` its
+   `media`): a landscape image in a vertical graphic needs a plan.
+2. **Design before code**: read `graphics-code`, then settle the hierarchy, palette, font, the
+   motion's rhythm, and which pieces a person will edit (each gets a `name`).
+3. **Add the node** with `canvas_edit`, a code node with no content (a new graphic's document
+   starts empty):
+   `edits: [{old: '    <image name="hero" … />', new: '    <image name="hero" … />\n    <code name="emi_card" />'}]`.
+   A Library graphic instead: `library_use({canvas, item: "li_…"})` places it already saved as v1.
+4. **Print it**: `doc_print({canvas, node})` gives the frame and inputs on top, then the source
+   with line numbers, its `rev`, `draft` and problems. Every `doc_edit` stands on what you last
+   printed; an edit never printed is refused: "Print the graphic first (doc_print), then edit it."
+5. **Edit it**: `doc_edit({canvas, node, ops, message})`, all the operations as one change. The
+   first source of a new graphic is one `source.replace`; after that, change only the lines
+   that need it with `source.edit`, never a rewrite.
+6. **Check it**: `doc_check({canvas, node})` until `ok: true`; fix only the lines its
+   diagnostics name, with `source.edit`.
+7. **Save it**: `doc_save({canvas, node})` makes the node's next version with its compiled
+   graphic (refused while errors remain). Frames of a graphic aren't available yet
+   (`node_frames` refuses one): you work from `doc_check`.
+
+The six operations:
+
+| Operation | Does |
+|---|---|
+| `source.edit {old, new}` | Replaces `old`, found exactly once in the source now |
+| `source.replace {source}` | The whole source (a new graphic's first) |
+| `input.set {key, value?}` | An input's value; left out, back to its default |
+| `input.declare {key, field?}` | Declares an input as a form field (`type`, `title`, `default`, `minimum`, `maximum`, `multipleOf`, `oneOf`, `items`, `x-ds`); left out, removes it |
+| `part.set {part, setting, value?}` | One setting of a named layer (its `name`) or a `Media`, `Sound` or list (its `id`); left out, cleared |
+| `frame.set {width?, height?, fps?, durationInFrames?, posterFrame?, background?, role?, leadInMs?, text?}` | The frame; `null` clears a poster frame, background, role, lead-in or Text style. `text` is a caption style's default Text style (`captions`, "Text style"; checked key by key, `{}` or `null` clears it). `role: "caption"` makes it a caption style (kept through edits and saves; a caption style placed from the Library starts with it). `leadInMs` (whole ms, at most its length): how long before its first word it starts, kept and built as the role is |
+
+```text
+doc_print({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})
+→ {text: "frame: 1080x1920, 30 fps, 150 frames\n\n   1 | const EmiCard = …", rev: 0, draft: false, savedVersion: null, diagnostics: []}
+doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "First draft",
+          ops: [{op: "source.replace", source: "…"}, {op: "frame.set", durationInFrames: 120}]})
+→ {rev: 1, draft: true, diagnostics: [{severity: "error", code: "SYNTAX", message: "Unexpected token (14:3)", line: 14}]}
+doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "Fixed line 14",
+          ops: [{op: "source.edit", old: "spring({ frame fps })", new: "spring({ frame, fps })"}]})
+→ {rev: 2, draft: true, diagnostics: []}
+doc_check({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})  → {rev: 2, diagnostics: [], ok: true}
+doc_save({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})   → {version: 1, unchanged: false}
+```
+
+Someone may change the same graphic while you work: `[CHANGED] Asha changed the code just now.`
+says what changed since your print and moves your mark; print it again, then edit. `doc_history`
+says what others changed since your last print. To go back, `node_write({canvas, node,
+baseVersion, fromVersion})` restores an older version as the next one.
+
+## Looking and rendering
+
+- Frames of a graphic aren't available yet: `node_frames` refuses one. Work from `doc_check`
+  until `ok: true`, and lay out in proportions of the clip so it holds without a look.
+- A graphic is usually placed in a Video edit (see `editor`), where it plays as code. To get it
+  alone as a file (a post, a download, another tool's input), it **renders its own outputs**, as a
+  timeline does. There's no render tool and no Video or Image node made from it.
+
+  ```text
+  node_write({canvas: "s_k3f9qm2t", node: "n_c4rd7k2m", outputs: {
+    video: {}, still: {format: "png", at: 1.5}, diwali: {inputs: {title: "Diwali offer"}}}})
+  run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "video"})
+  ```
+
+  - Every graphic has the output `video` (an MP4 of the whole graphic). Add others with
+    `node_write` (`outputs`, the whole map; nothing renders): WebM, transparent WebM, GIF, a
+    size or scale, a range in seconds, the graphic's `inputs` for a variant. A still is the
+    output `still`, `format: "png"`, its frame `at` in seconds (0, the first, when left out).
+  - Run it with `only` (an output's name); a run without it is refused: `@card renders by its
+    outputs: run it with only: "video".` Your unsaved changes are saved first ("Saved for a
+    render"). The same version and settings again is `reused`, free.
+  - A render never changes the graphic: its card shows the live graphic. Link `@card.video`,
+    `@card.still` or `@card.video@3` in a post, a clip or a tool's input.
+
+  Each setting, what's refused, reading a render: `references/rendering.md`.
+
+## References
+
+| Read | For |
+|---|---|
+| `references/rendering.md` | Rendering a graphic into its outputs: each setting, a PNG still and its frame, variants by `inputs`, what's refused, reading and linking a render |
+| `references/lipsync.md` | The `lipsync` recipe: mouth cues for a drawn avatar |

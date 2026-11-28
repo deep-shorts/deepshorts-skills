@@ -1,0 +1,20 @@
+{
+  "name": "deepshorts-skills",
+  "interface": {
+    "displayName": "DeepShorts"
+  },
+  "plugins": [
+    {
+      "name": "deepshorts",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/deep-shorts/deepshorts-skills.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

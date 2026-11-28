@@ -1,0 +1,108 @@
+---
+name: skills
+description: Finding and applying the skills DeepShorts and the person's team publish - Media style, Motion graphics, Brand guide, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
+metadata:
+  version: "10"
+---
+
+# Finding and applying skills
+
+If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+
+Besides these built-in skills, DeepShorts (**Global**) and the person's team (**Private**)
+publish skills on the server. They are read only through the tools, never stored in this plugin.
+
+| Type | Holds | Applied to |
+|---|---|---|
+| `media-style` | A look for images and video: a prompt template, a video prompt, guidance, reference images | `generate_image` and `generate_video` recipes (see `image`, `video`) |
+| `motion-graphics` | A look and motion language for graphics, with sample code | Code nodes (see `graphics`) |
+| `brand-guide` | A brand's colours, type, voice, logo and rules | Everything for that brand: script, visuals, graphics, captions |
+| `agent` | An agent with a fixed model and instructions | `agent_start` (see `agents`) |
+| `general` | Any other instructions, such as rules for captions (words per line, position, highlight) | Whatever it says |
+| `flavor` | How one kind of video is made (see `flavors`) | The whole session |
+
+## When to search
+
+- The person names a skill, style, look, brand or flavor, in any words: search with their words.
+- They ask for a look by description ("risograph", "like our launch reel", "Example Brand's colours").
+- Your images or graphics keep coming out generic and they want more character.
+
+Don't search for every image: without a look to match, follow `image` and `graphics`.
+
+## Search, then read
+
+```text
+skill_search({type: "media-style", query: "finance"})
+→ {items: [{id: "sk_h3n8q2wd", slug: "flat-finance", name: "Flat finance", type: "media-style", scope: "global", description: "Flat shapes, two colours…", version: 4}]}
+
+skill_get({skill: "flat-finance"})
+→ {id: "sk_h3n8q2wd", slug: "flat-finance", name: "Flat finance", type: "media-style", version: 4, body: "# Flat finance\n…", files: ["references/palette.png"]}
+
+skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: {path, url}}   (text files come inline)
+```
+
+- `skill_search` filters by `type`, `query` (words in the name, slug and description) and
+  `scope` (`private`, `global`, `all`). Without `type` it searches every type.
+- If several match, show the person the names and descriptions and ask which. If none match,
+  say so rather than working from memory.
+- `slug` is the skill's lowercase-hyphen handle, `name` is what people see. `skill_get` takes
+  the id (`sk_…`, `fl_…`), the slug, or `skill://slug`. Talk to the person with the name.
+- A version already in your context answers "already loaded" with where; `reload: true` sends it
+  again. A newer version loads again by itself.
+- `draft: true` reads the draft instead of the published skill: only when the person asks to try
+  a draft. Inside a session started from a flavor's draft (Try draft, `session_create` with
+  `draft: true`) that flavor reads as its draft by itself; a chat tag never picks a version.
+
+## Tags in a skill's text
+
+Tags are written out in full in the body (their settings come in `setup`): a skill as `skill://example-brand` with its version, a Library
+item as `[@Kia EV9 at dusk](ds://li_m4q8z2rw?type=image)`, a tool with what's set
+(`ds://tool/image-generation?model=gpt-image-2&aspect_ratio=9:16`), one of DeepShorts' built-in
+skills as `[@Video editor](ds://skill/editor)`. Place a tagged Library item with
+`library_use({canvas, item: "li_m4q8z2rw"})`; read a tagged skill with `skill_get`. One of the
+skill's own graphic files is `ds://graphic/{name}` (`references/{name}.graphic.tsx`): copy it,
+never place it.
+
+A tag may end in `#key`: `skill_get` answers a `setup` list with an entry for each key, saying what the
+tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `elements`, and for a
+caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its card (a `library_search` read just before the message: description, inputs, layers, behaviour) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
+entry's `note` says what no longer fits; a changed `setup` loads again by itself, even at the same version.
+
+A tag points; it never loads anything. A built-in skill a page tags comes in `skill_get`'s
+`builtins` as a pointer (name, one line, `skill://editor`), never its text: read it with
+`skill_get({skill: "skill://editor"})` when the work reaches it.
+
+## Applying each type
+
+**Media style.** Fill its prompt template (`{subject}` and any other slot) for each image; bring
+its reference images onto the canvas once (`node_write(fromUrl)` with each file's url) and link
+them from `reference_images`; follow its guidance; vary the framing within it. For video, use
+its Video prompt and guidance on `generate_video`, starting from the approved still (see `video`).
+
+**Motion graphics.** Follow its instructions (type, palette, easing, pacing); adapt its sample
+code to your content, it's reference, not a graphic to paste; write the reel's `style_ref`
+graphic from it first. Every rule in `graphics` and `graphics-code` still applies. A skill may ship its own graphics
+as files: `skill_get` lists them in `graphics`, `file` gives one's card, and its page tags them
+as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation in `setup`). Such
+a graphic is **always copied** into a new graphic node, never placed (`graphics`, "A skill's
+graphic file").
+
+**Brand guide.** Its colours, fonts, logo and voice win over your taste everywhere in the
+piece; its rules on claims and wording apply to the script. Place its logo from the Library as
+the guide tags it.
+
+**Agent.** Start it by its slug: `agent_start({canvas, agent: "<slug>", task, inputs})`.
+
+**Flavor.** Read `flavors`.
+
+Name the skill you applied in the nodes' `context` or the edit's `message` (`"Scenes in
+flat-finance"`), so a later session can apply the same look.
+
+## Rules
+
+- Global skills can't be changed (`FORBIDDEN`); to build on one, save a new Private skill (see
+  `writing-skills`).
+- What the person says beats a skill. If a skill seems to stop you doing what they asked, do what
+  they asked and mention the conflict.
+- Use only the skills this session points to (the flavor's, what the person names or tags);
+  don't bring in another team's look.

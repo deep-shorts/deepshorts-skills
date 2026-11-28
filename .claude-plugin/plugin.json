@@ -1,0 +1,22 @@
+{
+  "name": "deepshorts",
+  "description": "DeepShorts Studio for coding agents: make information and learning videos (reels, explainers, product demos, tutorials) on a DeepShorts canvas, with the skill that teaches each tool and the MCP connection.",
+  "author": {
+    "name": "DeepShorts",
+    "url": "https://deepshorts.ai"
+  },
+  "homepage": "https://deepshorts.ai",
+  "repository": "https://github.com/deep-shorts/deepshorts-skills",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "reels",
+    "shorts",
+    "explainers",
+    "mcp",
+    "skills"
+  ],
+  "displayName": "DeepShorts",
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://deepshorts.ai/privacy"
+}

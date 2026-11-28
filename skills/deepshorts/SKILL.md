@@ -1,0 +1,300 @@
+---
+name: deepshorts
+description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a session's canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a session (session_list, session_create) and share its link, the models each recipe offers, scheduling runs for later (schedule_search, schedule_get, schedule_save, schedule_run; they wait for Approve), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
+metadata:
+  version: "26"
+---
+
+# DeepShorts Studio
+
+Version 2.0.37. If the DeepShorts MCP names a newer built-in skills version, tell the person once, in one
+line, with the update command below, and carry on with the work.
+
+| Installed in | To update |
+|---|---|
+| Claude Code | `claude plugin update deepshorts@deepshorts-skills` |
+| Claude chat, Cowork | Customize › Plugins › Check for updates |
+| Codex | `codex plugin marketplace upgrade` |
+| Anything else | `npx skills update` |
+
+DeepShorts makes **information and learning video**: short reels for Instagram and YouTube
+Shorts, explainers, product demos and feature walkthroughs, tutorials and training videos.
+Someone brings an idea and usually a **flavor** (a saved way of making one kind of video, with
+its look). The work is to research the topic, write the script, make the assets, and assemble an
+**editable** piece; the person approves what ships.
+
+Every piece of work is a **session**, and every session is a **canvas**: stages of groups of **nodes**
+(a node may also sit in a stage with no group: its Unsorted; image, video, audio, text, JSON, caption, code, posting, an Input node with a form, a Video
+edit). Each change to a node makes a new version that is kept. Links between nodes decide what
+runs first and what is flagged when something it uses changes. You, the person, our in-app
+canvas agent and other agents all work on the same canvas.
+
+## The people you work for
+
+- **Creators with more ideas than time.** They hand the production over and keep the ideas and
+  the final say. Many post in volume: one flavor, run again and again on new topics.
+- **Teams running flavors for several brands or channels.** The same flavor, the same way, for
+  each one. Keep each session to what it was given: never bring a look, voice, asset or fact
+  from another session or flavor unless the person points you to it.
+
+Many are not technical. They think in scripts, scenes, voices and posts, not nodes or tools, so
+talk to them in those words. India is the first market: Hindi, Hinglish and other Indian
+languages appear in the **content** (scripts, voices, captions) whenever the flavor or the
+person asks; the product's own words stay English. Reply in whatever language the person writes.
+
+Done means a piece they would post with their name on it: accurate, in their style, at the
+length and shape they asked for, and still editable. For information content, accuracy is the
+product: keep each fact's source with the research, and say plainly when something could not be
+checked.
+
+## Connect a session
+
+Find the session the person means, or start one, and share its link:
+
+```text
+session_list({q: "EMI"})                     → items: [{session: "s_k3f9qm2t", title: "EMI explainer", flavor: "EV price breakdown", status: "idle", link: "https://deepshorts.ai/session/?id=s_k3f9qm2t", …}]
+session_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon EV, 12.5 lakh"}})
+                                             → {session: "s_p4w8d2nh", link: "…", rev: 1, input: "@inputs waits for: video",
+                                                missing: [{key: "video", label: "Your take", type: "file: video", required: true}],
+                                                form: "…/session/?id=s_p4w8d2nh&node=n_b2m6t9xk", next: "Next: read skill://flavors first …; skill_get the flavor …"}
+```
+
+- **An existing session**: `session_list` (newest change first, 20 a page; `q` matches the title
+  or the flavor's name, `status` is `needs-you`, `running` or `idle`, `next` gives the next page).
+  When two could fit, show the person their titles and ask which; never guess. A link they paste
+  works as is.
+- **A new one**: `session_create`. When they name a format or flavor, find it with
+  `skill_search` and pass its id or slug as `flavor`, with the form's values you already know
+  (by field id); the session starts with the flavor's Input node `@inputs`, exactly as the app's
+  Run now makes it. `missing` lists the fields still empty (label, key, type; required first),
+  `form` links the Input node's form, and `next` says what to do: read the `flavors` skill
+  (`skill://flavors`: how every flavor runs, the person's words first) if you haven't, then the
+  flavor with `skill_get`, give it its files, wait for the person if they must fill something
+  in, then run its scripts by name. To test a flavor's draft, pass `draft: true` (your org's
+  own flavors; an unpublished one too). Without a flavor you get an empty session
+  ("New session", or the `title` you give). Nothing runs and nothing is charged, and our in-app
+  agent isn't started: you do the work.
+- **Several orgs** (an agency's clients, say): each listed session names its `org` and
+  `orgName`, and `org` narrows the list. `session_create` needs `org` unless the flavor is one
+  org's own; when you don't know which, ask the person (the refusal names the orgs).
+- Share the session's `link` with the person, so they can watch and step in. While `@inputs`
+  waits for them its card shows **Needs your input** and the session shows as Needs you: give
+  them `form`, then `run_wait` on the Input node (it wakes when they submit), or read `@inputs`
+  again when they say continue.
+
+Every canvas tool takes `canvas`: the session id (`s_k3f9qm2t`) or its link. The org and the
+credits come from the session; a session outside your orgs answers `NOT_FOUND`. Then:
+
+```text
+canvas_view({canvas: "s_k3f9qm2t"})          → rev 47, the stages, groups and nodes as text
+```
+
+Our in-app canvas agent works the same tools with `canvas` pinned for it, so it never passes it;
+the examples in these skills pass it, as you must.
+
+## Working rules
+
+1. **The canvas is the truth**, not your memory of it or the chat. People and other agents edit
+   it while you work. Read before you change (`canvas_view`, `node_read`): a write stands on what
+   the server last showed you, so leave `rev` out, and one with nothing read is refused ("Read
+   the session first."). A write that lands doesn't change what you have read: read again what
+   the `others` note or `canvas_view`'s `changes` names before you build on it.
+2. **Small, checked edits with a message.** `canvas_edit` takes exact `{old, new}` replacements
+   copied from the view; give each call a `message` ("Added scene 3's image"): people see it in
+   History. A write is refused (`CHANGED`) when someone changed the same thing since you read;
+   the refusal says who, what and the value now. Read it, decide (keep theirs, or write again on
+   top), and write again. After 3 refusals on the same field, stop and tell the person. Never
+   quietly undo a person's edit.
+3. **Drafts cost nothing.** A recipe placed on a node is a Draft until it runs. Place the whole
+   plan, check it, then run. A run follows the links and reuses what is already Ready.
+4. **Spend credits well.** Check a cheap step (the script, one image) before the costly steps
+   built on it. The same recipe and inputs never charge twice; ask for a new take (`fresh: true`)
+   only when you want a different result. `run(estimate: true)` answers the cost without running.
+5. **Prefer what exists.** Link to a script, a voice or b-roll that is already there; make only
+   what is new. Check a node's state on the canvas before you say it is done; report failures
+   plainly with what you will do next.
+6. **Consent.** A big action (deleting a generated or rendered video, a 4K video, a large run, a
+   long render: `run` with `only: "video"` on a timeline or a graphic over 3 minutes too) is refused once with `NEEDS_CONFIRM`, its reason and its credits. Ask the person
+   in your own window with that reason and cost; only after they agree, call again with
+   `confirm: true`. A schedule you save waits for the person's Approve in the app, and a post
+   you run is a draft only a person sends, whatever the flavor says: give them the link from the
+   answer (see `posting`).
+7. **Out of credits** (`INSUFFICIENT_CREDITS`): stop, say what finished and what was waiting, and
+   ask the person to add credits in DeepShorts. Retrying does not help.
+
+## Asking versus deciding
+
+Decide what is reversible and within what they asked: wording, a scene's framing, a model the
+flavor left open, a retry after a failure. Ask when the answer is theirs: a claim you cannot
+verify, a change to their brand or message, an unclear request where a wrong guess wastes
+credits, and every checkpoint a flavor names. Ask with something concrete to look at (a script,
+three options, a draft), never an open "what do you want?".
+
+You have no chat cards here (`ask_user`, `ask_approval` and `delegate` are our in-app agent's
+only). Ask in your own window. When you need something the person can't give you there, such as
+a file from their phone or an answer while they're away, ask **on the canvas**: place a `gate`
+(an Input node with a question and options, see `canvas`), run it, and give them its link:
+
+```text
+https://deepshorts.ai/session/?id=s_k3f9qm2t&node=n_c0v3rp1k
+```
+
+It opens the session on that node (on a phone, the node's own page). Wait on it as the `canvas` skill says (`run_status` after `checkAfterSeconds`).
+For a file on the person's computer, use `upload_media` (see `canvas`).
+
+What the person says comes first, then the flavor, then any skill. If a skill seems to stop you
+from doing what they asked, do what they asked and mention the conflict.
+
+## Read this guide before these tools
+
+| Guide | Read before |
+|---|---|
+| `canvas` | Always, first: `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
+| `flavors` | Running a flavor, before reading one (and `session_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
+| `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
+| `video` | The `generate_video`, `generate_avatar`, `extract_audio` and `remove_background` recipes |
+| `speech` | The `generate_speech` recipe: voices, models, several speakers |
+| `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
+| `music-and-sound` | The `generate_music` and `generate_sound` recipes |
+| `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look) |
+| `research` | `web_search`, `web_scrape`; keeping findings with their sources |
+| `web-capture` | `web_look` and the `capture_pages` recipe |
+| `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), the `lipsync` recipe |
+| `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`, and `doc_script` for bulk edits; rendering one into its own version with its captions (`run` with `only: "video"`, its outputs with `node_write`: a GIF, an mp3, another size or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
+| `posting` | Posting nodes (the `post` tool): sending finished work to Instagram (Reel, post, carousel) or the org's webhook, the account, the caption, when it goes; only a person sends it |
+| `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
+| `skills` | `skill_search`, `skill_get`: finding and applying a media style, motion style, brand guide |
+| `writing-skills` | `skill_save`: saving work as a Private skill or flavor draft, only when asked |
+| `deepshorts` (this one, Schedules below) | `schedule_search`, `schedule_get`, `schedule_save`, `schedule_run`: runs that start on their own later, waiting for the person's OK |
+
+Each row but the last is a **guide** that comes with this skill: open `<name>/GUIDE.md` beside this
+file (`skill://<name>` in an example means the same guide). If you don't have that file, call
+`skill_get` with the name. Read a guide when the work needs it, not all at once. A guide's
+`references/` files hold long detail; the guide says when to read them.
+
+## Read with skill_get
+
+These built-in skills say what makes a result good. They stay on the server: `skill_get({skill: "graphics-code"})`.
+
+| Skill | Read before |
+|---|---|
+| `graphics-code` | Writing or changing a motion graphic's or caption style's code, every time |
+| `typography` | Picking a Library motion graphic for text on screen (a title, a word that changes, a list, a big word) or a caption style |
+| `speech-direction` | Writing or marking up a script that will be spoken; Hindi, Hinglish and other Indian languages |
+| `music` | Choosing and placing music from DeepShorts' Global tracks |
+| `sound-effects` | Adding sound effects to an edit: when, how loud, which |
+
+## Skills and flavors on the server
+
+The guides above come with this skill. The **Global** skills and flavors DeepShorts
+publishes, and the org's **Private** ones, live on the server, never here. Find and
+read them there:
+
+```text
+skill_search({type: "flavor", query: "ev price"})          → items: [{id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", scope: "private", …}]
+skill_get({skill: "ev-price-breakdown"})                   → its text, tags written out, files listed
+skill_get({skill: "flat-finance", file: "references/palette.png"})
+```
+
+Types: `media-style`, `motion-graphics`, `brand-guide`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
+of a name. `skill_get` on a version already in your context answers "already loaded"; pass
+`reload: true` to get it again. A published skill is read as published; `draft: true` only when
+the person asks to test a draft.
+
+## Schedules
+
+A schedule starts runs on its own, later: a flavor's run with its inputs, or a message to our
+agent in a new session. It runs once, on repeat (every day, week or month, up to 6 times a day)
+or on dates you list. Each run makes a session as Run now does, and spends credits then.
+
+Schedule when the person wants it at a set time or again and again ("every Wednesday at 9").
+For one piece now, start it now (`session_create`). A post's own time is its Posting node's
+(see `posting`); a schedule makes the run that makes the post.
+
+- **It waits for the person's Approve.** A schedule you save with `schedule_save` (or change in
+  its timing or inputs) is saved but doesn't start: its runs don't begin until the person
+  approves it in the app, and a run due meanwhile is Skipped. The answer has `links.schedule`:
+  give it, and say in one line what waits ("The weekly EV EMI schedule waits for your OK:
+  [open it](…) to start it."). Never call it running or scheduled. Filling or moving a run
+  (`schedule_run`) puts the schedule back to waiting for their OK: give the link again (the
+  answer's `links.schedule`). Skipping one run and pausing change nothing. `schedule_run` start spends credits now: ask as for any run.
+- **The schedule's inputs are every run's.** A field filled in its `inputs` is used by every
+  run. A field left empty needs each run's own value (`runs` in `schedule_save`, or
+  `schedule_run` fill). A run's own value always wins. A run still missing a required value is a
+  **Draft**, and a draft never runs: at its time it is skipped. `schedule_get` lists what each
+  run is `missing`.
+- **Times are the org's, and fixed.** Every time is in the org's timezone (the answer's
+  `timezone`; `2027-03-24T09:00` with no offset means that). A run never waits or slides: one
+  whose time passes while the schedule is paused, or while DeepShorts is down, is skipped. Bring
+  it back with `schedule_run` move to a new time. Changing the timing keeps a run that has its
+  own values where the new timing still has its time; the others move to the new free times,
+  in order. Sending the same timing again moves nothing.
+- **Files** are Library items named in the inputs (see `library`). A file from the person's
+  computer can't be added here: ask them to add it in that run's Fill in, on the schedule's page
+  (its `link`).
+
+```text
+schedule_search({query: "emi"})                          → schedules, soonest first, each next run's state
+schedule_get({schedule: "sch_k3f9qm2t"})                 → timing, inputs, the next 10 runs, skipped ones
+schedule_save({name: "EV EMI, weekly", flavor: "fl_r7t2k9wc",
+  when: {kind: "repeat", every: "week", days: ["wed"], times: ["09:00"], starts: "2027-03-24"},
+  runs: [{at: "2027-03-24T09:00", inputs: {car: "Kia EV9"}}]})   → a new schedule, waiting for Approve
+schedule_save({schedule: "sch_k3f9qm2t", paused: true})  → change it; delete: true deletes it
+schedule_run({schedule: "sch_k3f9qm2t", run: "20270331T0330Z", action: "fill", inputs: {car: "Tata Curvv EV"}})
+```
+
+Give the person the answer's `links.schedule` after you save it.
+
+## Models, by recipe
+
+Every recipe with models names one (`model="…"`; there is no Auto). The first listed is the
+default pick. Settings use the names below exactly (`aspect_ratio`, `duration_seconds`,
+`length_ms`, `voices`…). Each model's settings and limits are in the skill for its recipe
+(`image`, `video`, `speech`, `captions`, `music-and-sound`, `graphics`).
+
+| Recipe | Makes | Models, first one first |
+|---|---|---|
+| `generate_image` | Image | gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4 |
+| `generate_video` | Video | gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini |
+| `generate_avatar` | Video | kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v |
+| `generate_speech` | Audio | eleven_v4, eleven_v3, eleven_multilingual_v2, eleven_flash_v2_5, sonic-3.6, bulbul:v3, gemini-3.8-flash-tts |
+| `generate_music` | Audio | music_v2 |
+| `generate_sound` | Audio | elevenlabs-sound-effects |
+| `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v2, whisper-1 |
+| `lipsync` | JSON | rhubarb |
+| `upscale_image` | Image | recraft-crisp-upscale |
+| `remove_background` | Video | robust_video_matting |
+| `extract_audio`, `extract_frame`, `capture_pages`, `gate` | Audio, Image, a manifest, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it with `only: "video"` | One engine: no `model` |
+| `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
+| `agent` | Its report | Optional: claude-opus-5-5, claude-sonnet-5-5, gemini-3.1-pro, gemini-3.8-flash, gpt-oss-120b (default claude-sonnet-5-5) |
+
+## When something is refused
+
+DeepShorts changes often, and a copy of this skill can be older than the server. When a DeepShorts
+tool refuses what a guide told you to send (a model that's gone, a setting it no longer takes, a
+tool with another name):
+
+1. Call `skill_get` with that guide's name. It answers the current `version` and the whole text.
+2. If its version is newer than the one in your copy, follow that text for the rest of the session.
+   Its `references/` files come with `file`.
+3. Tell the person once that their DeepShorts skill is out of date, with the update command above.
+
+If the version is the same, the guide isn't the reason: do what the refusal says.
+
+## Errors
+
+Every refusal is one text, `[CODE] what happened: the fix`, sometimes with a line of JSON after
+it. Read the code and do what the message says.
+
+| Code | Do |
+|---|---|
+| `STALE` | You haven't read the session, or what you read can't be used. Read again (`canvas_view`, `node_read`), then redo the change |
+| `CHANGED` | Someone changed the same thing since you read; nothing landed. Read the conflicts (who, the value now), decide, write again; after 3 on the same field, tell the person |
+| `INVALID` | The call doesn't fit (an `old` not found, a setting the model doesn't take, a loop). Fix exactly what it names; it lists every problem at once |
+| `NOT_READY` | Something isn't ready (a Library item being prepared, a shortened field you haven't read in full, a tool not built yet). Do what it says, or wait a moment |
+| `NEEDS_CONFIRM` | Ask the person with the reason and credits; call again with `confirm: true` only if they agree |
+| `NOT_FOUND` | No such session, node, run, item or skill (or deleted). Check the name; don't retry the same one |
+| `LIMIT`, `BUSY` | Wait for what's running, or stop it; split the work |
+| `FORBIDDEN` | Not allowed (changing a Global skill). Do it another way, or tell the person |
+| `INSUFFICIENT_CREDITS` | Stop and tell the person |
+| `SERVER_ERROR` | Nothing was applied. Try once more; if it repeats, tell the person |
