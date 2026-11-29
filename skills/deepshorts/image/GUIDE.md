@@ -7,7 +7,7 @@ metadata:
 
 # Images
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 An image is a node with a `generate_image` recipe, placed as a Draft with `canvas_edit` and run
 with `run` (read `canvas` first). It lands as an `image` node with a link, its size and a 540-wide

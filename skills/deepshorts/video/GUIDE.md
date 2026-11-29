@@ -7,7 +7,7 @@ metadata:
 
 # Video
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A clip is a node with a `generate_video` recipe, placed as a Draft with `canvas_edit` and run
 (read `canvas` first). Video takes one to three minutes a clip, so place every clip of a scene

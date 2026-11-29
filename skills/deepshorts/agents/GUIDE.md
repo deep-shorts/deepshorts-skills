@@ -7,7 +7,7 @@ metadata:
 
 # Agents
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 Two kinds of helper (read `canvas` first):
 

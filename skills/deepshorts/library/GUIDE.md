@@ -7,7 +7,7 @@ metadata:
 
 # The Library
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 The Library holds the team's own files (Private) and DeepShorts' (Global): `image`, `video`,
 `music`, `sound-effect`, `voice`, `caption-style` and `motion-graphic`. Placing an item makes a **Library node**

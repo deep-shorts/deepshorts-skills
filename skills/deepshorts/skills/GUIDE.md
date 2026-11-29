@@ -7,7 +7,7 @@ metadata:
 
 # Finding and applying skills
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 Besides these built-in skills, DeepShorts (**Global**) and the person's team (**Private**)
 publish skills on the server. They are read only through the tools, never stored in this plugin.

@@ -7,7 +7,7 @@ metadata:
 
 # Research with sources
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 For information content, accuracy is the product. Research before the script, keep every
 claim's source with it, and show the person the sources at the script checkpoint. Say plainly

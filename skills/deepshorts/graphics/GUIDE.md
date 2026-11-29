@@ -8,7 +8,7 @@ metadata:
 
 # Motion graphics
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A graphic is a **Code node**: one component, compiled and drawn frame by frame, that a person
 can still edit in the editor: every piece you **name** (its words, type, place, fill, file). It is a simple **overlay**

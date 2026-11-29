@@ -7,7 +7,7 @@ metadata:
 
 # Running a flavor
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A **flavor** is how one kind of video gets made, saved so it can run again and again: "EV price
 breakdown", "Numbered tips reel", "Talking head edit". It holds:

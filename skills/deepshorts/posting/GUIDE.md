@@ -8,7 +8,7 @@ metadata:
 
 # Posting
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A post is a **Posting node** on the canvas (`<posting …>`): the `post` tool, run like any recipe.
 Running it sends the finished work to where it goes. Read `canvas` first: a Posting node is

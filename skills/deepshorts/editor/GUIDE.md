@@ -8,7 +8,7 @@ metadata:
 
 # Video editor
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A **timeline** is a document node on the canvas, `<timeline name="edit" />` in the canvas text:
 the live, editable video, with scenes, tracks, clips, text, graphics and captions. A person can open it in

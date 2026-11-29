@@ -7,7 +7,7 @@ metadata:
 
 # Speech
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A voice-over is a node with a `generate_speech` recipe (read `canvas` first). Speech is quick
 (a few seconds), so a run of speech alone usually comes back done in the same call.

@@ -7,8 +7,8 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.38. If the DeepShorts MCP names a newer built-in skills version, tell the person once, in one
-line, with the update command below, and carry on with the work.
+Version 2.0.39. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
 |---|---|
@@ -286,21 +286,22 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 
 ## When something is refused
 
-DeepShorts changes often, and a copy of this skill can be older than the server. When a DeepShorts
-tool refuses what a guide told you to send (a model that's gone, a setting it no longer takes, a
+DeepShorts changes often, and an installed copy of this skill can be older than the server. When a
+DeepShorts tool refuses what a guide told you to send (a model that's gone, a setting it no longer takes, a
 tool with another name):
 
-1. Call `skill_get` with that guide's name. It answers the current `version` and the whole text.
-2. If its version is newer than the one in your copy, follow that text for the rest of the session.
+1. Call `skill_get` with that guide's name. It answers the whole current text and
+   `skillsVersion`, the current version.
+2. If that's newer than the version at the top of this file, follow that text for the rest of the session.
    Its `references/` files come with `file`.
 3. Tell the person once that their DeepShorts skill is out of date, with the update command above.
 
-If the version is the same, the guide isn't the reason: do what the refusal says.
+If the versions are the same, the guide isn't the reason: do what the refusal says.
 
 ## Errors
 
 Every refusal is one text, `[CODE] what happened: the fix`, sometimes with a line of JSON after
-it. Read the code and do what the message says.
+it, and on `INVALID` a line about older installed copies. Read the code and do what the message says.
 
 | Code | Do |
 |---|---|

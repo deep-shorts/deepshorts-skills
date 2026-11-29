@@ -7,7 +7,7 @@ metadata:
 
 # Looking at and capturing web pages
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 For a product demo, a feature explainer or a site tour: look at the pages, plan the shots,
 capture them as images, then move a camera over them in the edit. Read `canvas` first.

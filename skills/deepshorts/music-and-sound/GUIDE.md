@@ -7,7 +7,7 @@ metadata:
 
 # Music and sound
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 Read `canvas` first. Music and sound effects are audio nodes. Look in the Library first (see
 `library`): a team's or DeepShorts' track costs nothing and is already approved for use. **Read

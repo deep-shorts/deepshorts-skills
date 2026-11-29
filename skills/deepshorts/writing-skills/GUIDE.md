@@ -7,7 +7,7 @@ metadata:
 
 # Saving work as a skill
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A person iterates on a session until something comes out right; a skill keeps what worked so the
 whole team can use it again on another video. Your job is the part a form can't do: read what

@@ -8,7 +8,7 @@ metadata:
 
 # Captions and transcripts
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 Words with their times, which the editor uses to cut on words, place b-roll on a line and draw
 captions (read `canvas` first). They live in one of two places:

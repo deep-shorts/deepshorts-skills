@@ -7,7 +7,7 @@ metadata:
 
 # The canvas
 
-If a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A session is a canvas: ordered **stages** (the steps of the work) holding **groups** (the kinds of
 thing inside a step) holding **nodes**. A node has a
