@@ -2,7 +2,7 @@
 name: editor
 description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />` in a group) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_save, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run with only "video"; outputs for a GIF, a size, a frame rate; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; references for the timeline text and scripts. Read when a timeline is attached or you need to assemble or change an edit.
 metadata:
-  version: "51"
+  version: "52"
   taggable: "true"
 ---
 
@@ -282,7 +282,8 @@ Unless the person or the flavor asks for something else:
   Each one that moves comes with its own sound at 40% (`sound`; `null` turns it off): it replaces
   placing a sound effect by hand at that cut. Which sound, and how to change it, trim it or turn it
   off: `references/transitions.md` "Its sound".
-- **A script makes scenes once.** The kit can't remake a scene that's already there
+- **A script makes scenes once.** A new timeline's one empty scene is replaced by the first you
+  make; after that the kit can't remake a scene that's already there
   (`scene-001 already has its timing`): to rebuild an edit from its plan, add a fresh timeline
   (`edit_2`) and build it there, and say the old one keeps any hand changes.
 - **Captions readable on the pictures** (choosing a caption style: `captions`).

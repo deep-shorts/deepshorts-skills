@@ -2,7 +2,7 @@
 name: library
 description: Finding and placing the team's and DeepShorts' Library items on a canvas - images, video, music, sound effects, voices, caption styles (caption style graphics with role caption), motion graphics (a card says how to use one - inputs, layers, behaviour; library_get is its view, the code) and their looks (a graphic's saved input values) - with library_search (by name, or a tagged item's card), library_get, library_use (by id or a random pick) and library_save_look, what a Library node is and how recipes link to it, voices and their providers, items still being prepared, and items removed from the Library. Read before using any library tool, or when the person names their own footage, voice, logo, music or caption style.
 metadata:
-  version: "17"
+  version: "18"
 ---
 
 # The Library
@@ -22,6 +22,11 @@ at once. Read `canvas` first.
 | `library_save_look` | Saves a motion graphic's look, `{name, base, values, elements?}`, Private to the team, only when the person asks (see "Looks") |
 
 ## Search, then place
+
+Search narrowly: a `type`, a word of the name in `query`, and `limit: 5`. A search gives each motion
+graphic's whole card, so a `motion-graphic` search with no `query` can answer 200,000 characters.
+Looking for a job rather than a name ("a word that changes")? The `typography` skill names the
+graphic; then search that name.
 
 ```text
 library_search({type: "voice", query: "narrator"})

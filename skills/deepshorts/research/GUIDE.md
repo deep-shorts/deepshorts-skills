@@ -1,8 +1,8 @@
 ---
 name: research
-description: Web research for information videos, with sources - web_search (web, images, news; location, recency, domains, reading each hit) and web_scrape (a page as Markdown, links or images, an answer to a question, data into a JSON Schema, long pages in parts), choosing primary sources for Indian finance, education and product facts, and keeping findings on the canvas as a research node with a source for every claim so the person can check them at the script. Read before any web_search or web_scrape, and before writing a script that makes factual claims.
+description: Web research for information videos, with sources - web_search (web, images, news; location, recency, domains, reading each hit) and web_scrape (a page as Markdown, links or images, an answer to a question, data into a JSON Schema, long pages in parts), when to use your own search instead, choosing primary sources for Indian finance, education and product facts, and keeping findings on the canvas as a research node with a source for every claim so the person can check them at the script. Read before any web_search or web_scrape, and before writing a script that makes factual claims.
 metadata:
-  version: "1"
+  version: "2"
 ---
 
 # Research with sources
@@ -13,7 +13,19 @@ For information content, accuracy is the product. Research before the script, ke
 claim's source with it, and show the person the sources at the script checkpoint. Say plainly
 what you couldn't verify.
 
-The research tools answer you; they place nothing on the canvas. What you keep, you write as a
+## Whose search
+
+| You have | Use |
+|---|---|
+| Your own web search, a browser, a research tool or MCP | **Yours.** It costs the person no credits |
+| None, or yours failed or ran out | `web_search`, `web_scrape` (credits) |
+| You are DeepShorts' in-app agent | `web_search`, `web_scrape` |
+
+Either way the findings go in the same research node with their sources (below), and a found
+image comes in by `node_write(fromUrl)`. If `web_search` or `web_scrape` fails twice, carry on with
+your own; with none, tell the person what you couldn't check.
+
+Our research tools answer you; they place nothing on the canvas. What you keep, you write as a
 node (below). A found image or video goes on the canvas with `node_write(fromUrl)` (see `canvas`).
 
 ## web_search

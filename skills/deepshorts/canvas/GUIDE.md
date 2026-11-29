@@ -2,7 +2,7 @@
 name: canvas
 description: How a DeepShorts session's canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), node_find, node_frames, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "35"
+  version: "36"
 ---
 
 # The canvas
@@ -212,7 +212,8 @@ A recipe node is a **Draft** (a plan) until it runs. `run` takes targets:
   reused, never run again.
 - **The same recipe and inputs on the same node never charge twice** (the answer says
   `reused: true`). `fresh: true` asks for a new take and charges again.
-- `estimate: true` answers the credits without running anything.
+- `estimate: true` answers the credits and runs nothing, though its answer says `state: "running"`
+  (What a run will cost, below).
 - Running a Ready node makes its next version; what uses it is flagged "Input changed", not
   rerun, unless the target was `n_…+`. Nothing reruns by itself.
 - **A change for one run travels with the run**: `changes` changes a node's recipe for this run
@@ -321,12 +322,31 @@ node_write({canvas: "s_k3f9qm2t", node: "n_8t3kq7w2", baseVersion: 3,
 node from others (a script from the research), pass `context: ["@n_f6v2s8gm"]` (ids). Uploads, outside
 links and JSON views: `references/nodes.md`.
 
+## What a run will cost
+
+`run({canvas, target: […], estimate: true})`: free, and nothing runs. `target` is as for a run (up
+to 50: nodes, `n_…+`, `group:Visuals`), so a plan in several groups is one call naming them; a stage
+isn't a target. Each node is counted once, with the inputs it needs that aren't Ready.
+
+| Work | Its estimate |
+|---|---|
+| Image, video, music, sound | From the model, size and seconds |
+| Speech | From its words; words linked from another node count as 600 characters, whatever they are |
+| Captions, lip sync, background removal | As 60 seconds, whatever the length is |
+| A render, an agent, a page capture | 0: charged by use, so say "plus the render" (our web search is charged as you call it) |
+
+- Ask once the plan is placed, when the person asks, gave a budget, or the drafts hold several
+  videos. Again only when the plan changes. A small run needs none: its answer has `credits`.
+- It's a guess: say "about". What was really charged is `credits.charged` when the run is done.
+- A budget the person gave is yours to keep: add up what was charged, and stop and ask before a
+  run that would pass it.
+
 ## Finding and looking
 
 - `node_find` filters by `group`, `kind`, `tool` (`tool: "agent"` finds agent nodes), `state`,
   `flag`, `name` (a part: `scene_`), `maker` (`you`, `agent`, `claude-code`, `person`), `uses`,
   `usedBy` (those two take a node's id). It answers text-view lines, each with the node's id. It doesn't search content.
-- `node_frames` shows you a video's frames (a render's too) or an image, to you only. A video
+- `node_frames` shows you a video's frames or an image, to you only. A video
   gives 4 frames evenly across it by default as one contact sheet, each frame's time under it
   (`frames` lists them): `node_frames({canvas, node: "n_w3q9h4rj"})`, `count: 2`, or the moments
   you need, `atMs: [0, 4200, 9800]` (not both). Look when a question needs pixels (a crop, text
@@ -335,14 +355,35 @@ links and JSON views: `references/nodes.md`.
   you keep only a line naming the node, its version and the times (`Looked at @clip v2 at 0 s,
   4.2 s`); to see it again, ask again with those `atMs`.
 - A video over 200 MB or 30 minutes answers LIMIT: place an `extract_frame` recipe at the moment
-  you need and look at that image. A graphic answers NOT_READY: work from `doc_check`, or look at
-  its render.
+  you need and look at that image. A graphic or a timeline answers NOT_READY:
+  work from `doc_check`, and look at its render when pixels matter, by a copy of it:
+
+```text
+node_read({canvas, node: "n_eeeeeeee"})                                → renders: [{id: "rd_…", state: "ready", url: "https://…"}]
+node_write({canvas, name: "render_check", fromUrl: "<that url>"})      → @render_check, n_w3q9h4rj
+node_frames({canvas, node: "n_w3q9h4rj", atMs: [500, 6000, 12000]})
+```
+
+  The next render's check writes a new version of that node (`node`, `baseVersion`). The copy is
+  only to look at: the piece is the render (`@edit.video`).
 
 ## Bulk changes: canvas_script
 
-For many similar nodes (ten scenes, a node per claim), write a short JavaScript instead of
-edits. It runs once over the latest canvas (no network, no files, up to 10 s) and every change
-it makes lands as **one change**. It never calls a provider: name what should run
+One call for a whole plan (stages, groups, drafts and their links) or for many similar nodes.
+
+| You have | Use |
+|---|---|
+| Three or more changes you already know, and nobody has to answer between them | One `canvas_script` |
+| One or two changes, or a change to something a person is working on | `canvas_edit` |
+| A step the person must OK first | Stop there; a second script after their answer |
+| A Library item, a text's content, frames, a search | Their own tools: a script can't (`library_use`, `node_write`) |
+
+In a new session: one script for the stages and groups, the texts and Library items into them, then
+one script for everything that links them. Log what you'll need next (`console.log(node.name, node.id)` comes back as `log`), not another
+`node_find`.
+
+A script is a short JavaScript. It runs once over the latest canvas (no network, no files, up to
+10 s) and every change it makes lands as **one change**. It never calls a provider: name what should run
 with `run(...)` at the end, or pass `run: true` to run the Drafts it placed or touched and the
 nodes that have run whose recipe it changed. A node that has run changes its recipe only in a
 script that runs it, as in `canvas_edit`.

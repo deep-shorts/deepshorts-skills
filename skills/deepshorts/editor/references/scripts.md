@@ -49,7 +49,7 @@ that version (`ds://node/<id>@<version>`), so a newer version later doesn't move
 | Timeline (its renders) | `outputs.video` (each output by name): its newest ready render, read as a video is, with its captions as `words`: `kit.node('cut').outputs.video`. A timeline can't play its own render |
 | Caption (a transcript) | `words`: `[{id, word, start, end}]` in **seconds** (`id` is the word's, what a link names), and `ref` |
 | JSON (a word list) | `json`, the node's content |
-| Motion graphic | a graphic for `scene.graphic(...)` |
+| Motion graphic | a graphic for `scene.graphic(...)` (below) |
 | Caption style (a Library caption style placed with `library_use`: a graphic node with role `caption`) | a graphic: `v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })` draws the captions with it and follows the node; `v.captions({ style: "ds://library/li_…", inputs, text, keywords })` a Library one by its ref. Left out, Subtitle. Another style later: `v.op("caption.setGraphic", …)` (the skill, "Caption style graphics") |
 
 Cut a talking head by its words, then caption it:
@@ -125,6 +125,33 @@ function render({ video, kit, log }) {
   log(board.scenes.length, 'scenes')
 }
 ```
+
+With no storyboard, name the word each scene starts at (read them with `node_read` on the voice);
+the rest is the same:
+
+```js
+const starts = [0, 14, 31]                           // each scene's first word
+const pictures = ['scene_1', 'scene_2', 'scene_3']
+starts.forEach((from, i) => {
+  const at = i === 0 ? 0 : Math.round(said.words[from].start * 1000)
+  const end = i + 1 < starts.length ? Math.round(said.words[starts[i + 1]].start * 1000) : voice.durationMs
+  const scene = v.scene(i + 1)
+  scene.hold(end - at)
+  scene.media(kit.node(pictures[i]), { slot: 'full', volume: 0, effect: 'zoomIn' })
+})
+```
+
+A graphic over a scene: `scene.graphic(graphic, { box?, slot?, layer?, words? })`.
+
+```js
+const title = v.scene(1).graphic(kit.node('title_card'), { box: { x: 90, y: 300, width: 900, height: 360 }, layer: 'overlay' })
+if (title.placed) title.item.inputs.set({ look: 'pop' })    // its inputs; its layers' words: set={{ … }} in doc_edit
+```
+
+- For the whole scene, full frame, unless `box` (in the canvas's pixels) or `slot` says where.
+  `layer: 'overlay'` puts it over the pictures. One for a whole scene; a second goes in by `doc_edit`.
+- `words: v.words(12, 18)` plays it while they're said, only in a scene **cut** from a source: on a
+  `hold` (a voice-over's scene) it's refused. There, place it with `doc_edit` at the words' times.
 
 `scene.media(…, { effect: 'zoomIn' })` pushes a still in slowly; a clip longer than its scene is
 trimmed, a shorter one slowed (not below 0.25×). Storytelling's `assemble` script is this, with

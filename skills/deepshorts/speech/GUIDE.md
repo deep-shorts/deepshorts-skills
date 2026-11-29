@@ -2,7 +2,7 @@
 name: speech
 description: Making voice-overs and dialogue on a DeepShorts canvas with the generate_speech recipe - voices as [{voice_id, text}], Library voices and their providers, choosing among eleven_v4, eleven_v3, eleven_multilingual_v2, eleven_flash_v2_5, sonic-3.6, bulbul:v4-flash, bulbul:v3 and gemini-3.8-flash-tts, several speakers, language and instructions, checking a voice cheaply. Read before placing your first speech recipe; before writing a script that will be spoken, read speech-direction with skill_get.
 metadata:
-  version: "3"
+  version: "4"
 ---
 
 # Speech
@@ -37,6 +37,7 @@ library_use({canvas: "s_k3f9qm2t", item: "li_v8k2m4qa", name: "narrator", group:
   <audio name="voiceover" tool="generate_speech" voices={[{voice_id: @narrator, text: "{@script}"}]} />
 ```
 
+- A voice or a provider the person prefers, or rules out, comes before any choice of yours.
 - Choose by the description (what it's like, what it's best for) and the card line; `library_get`
   gives the whole setting. There are no use-case, gender or accent fields.
 - The voice's provider, id, model and settings are used. A field you write on the node (`model`,
@@ -97,6 +98,12 @@ ear, expressive delivery, Hindi, Hinglish and other Indian languages. Whoever wr
 - Square-bracket audio tags (`[laughs]`, `[whispers]`) work **only on eleven_v3 and eleven_v4**.
   Every other model reads them aloud: remove them.
 - Numbers, currency and abbreviations are read as written: write them as they are said.
+- **The words shown and the words said may differ.** Keep `@script` as the person reads and approves
+  it ("₹5 lakh at 9%") and, when it has numbers or abbreviations, `@script_spoken` as it's said
+  ("five lakh rupees at nine percent"), written from it (`context: ["<@script's id>"]`). Voice
+  `@script_spoken`; titles and graphics use `@script`. Change both when a word changes.
+- The voice's captions are what was heard, and may write a number as digits or as words: read them
+  (`node_read`) before you style or cut by them, and fix a word there (see `captions`).
 - The result's `media.durationMs` is the truth. If the voice runs long, trim words and run again;
   never squeeze timing by guessing.
 
