@@ -1,13 +1,13 @@
 ---
 name: deepshorts
-description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a session's canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a session (session_list, session_create) and share its link, the models each recipe offers, scheduling runs for later (schedule_search, schedule_get, schedule_save, schedule_run; they wait for Approve), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
+description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a session's canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a session (session_list, session_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (routine_search, routine_get, routine_save, calendar_item; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "26"
+  version: "27"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.37. If the DeepShorts MCP names a newer built-in skills version, tell the person once, in one
+Version 2.0.38. If the DeepShorts MCP names a newer built-in skills version, tell the person once, in one
 line, with the update command below, and carry on with the work.
 
 | Installed in | To update |
@@ -116,9 +116,9 @@ the examples in these skills pass it, as you must.
 6. **Consent.** A big action (deleting a generated or rendered video, a 4K video, a large run, a
    long render: `run` with `only: "video"` on a timeline or a graphic over 3 minutes too) is refused once with `NEEDS_CONFIRM`, its reason and its credits. Ask the person
    in your own window with that reason and cost; only after they agree, call again with
-   `confirm: true`. A schedule you save waits for the person's Approve in the app, and a post
-   you run is a draft only a person sends, whatever the flavor says: give them the link from the
-   answer (see `posting`).
+   `confirm: true`. What you put on the Calendar is a draft until the person approves it in the
+   app, and a post you run is a draft only a person sends, whatever the flavor says: give them the
+   link from the answer (see Routines and the Calendar, below, and `posting`).
 7. **Out of credits** (`INSUFFICIENT_CREDITS`): stop, say what finished and what was waiting, and
    ask the person to add credits in DeepShorts. Retrying does not help.
 
@@ -165,7 +165,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
 | `skills` | `skill_search`, `skill_get`: finding and applying a media style, motion style, brand guide |
 | `writing-skills` | `skill_save`: saving work as a Private skill or flavor draft, only when asked |
-| `deepshorts` (this one, Schedules below) | `schedule_search`, `schedule_get`, `schedule_save`, `schedule_run`: runs that start on their own later, waiting for the person's OK |
+| `deepshorts` (this one, Routines and the Calendar below) | `routine_search`, `routine_get`, `routine_save`, `calendar_item`: work that starts on its own later, drafts until the person approves them |
 
 Each row but the last is a **guide** that comes with this skill: open `<name>/GUIDE.md` beside this
 file (`skill://<name>` in an example means the same guide). If you don't have that file, call
@@ -201,49 +201,65 @@ of a name. `skill_get` on a version already in your context answers "already loa
 `reload: true` to get it again. A published skill is read as published; `draft: true` only when
 the person asks to test a draft.
 
-## Schedules
+## Routines and the Calendar
 
-A schedule starts runs on its own, later: a flavor's run with its inputs, or a message to our
-agent in a new session. It runs once, on repeat (every day, week or month, up to 6 times a day)
-or on dates you list. Each run makes a session as Run now does, and spends credits then.
+The Calendar holds everything with a time. A flavor's run with its inputs, or a message to our
+agent in a new session, goes on it in one of two ways:
 
-Schedule when the person wants it at a set time or again and again ("every Wednesday at 9").
-For one piece now, start it now (`session_create`). A post's own time is its Posting node's
-(see `posting`); a schedule makes the run that makes the post.
+| The person wants it | Make | With |
+|---|---|---|
+| Again and again ("every Wednesday at 9"), or on dates they'll change as one | A **routine**: a rule, on repeat (every day, week or month, up to 6 times a day) or on the dates you list. Each of its **runs** is an item on the Calendar | `routine_save` |
+| Once, later ("Friday at 9") | A **one-off** item | `calendar_item`, `create` |
 
-- **It waits for the person's Approve.** A schedule you save with `schedule_save` (or change in
-  its timing or inputs) is saved but doesn't start: its runs don't begin until the person
-  approves it in the app, and a run due meanwhile is Skipped. The answer has `links.schedule`:
-  give it, and say in one line what waits ("The weekly EV EMI schedule waits for your OK:
-  [open it](…) to start it."). Never call it running or scheduled. Filling or moving a run
-  (`schedule_run`) puts the schedule back to waiting for their OK: give the link again (the
-  answer's `links.schedule`). Skipping one run and pausing change nothing. `schedule_run` start spends credits now: ask as for any run.
-- **The schedule's inputs are every run's.** A field filled in its `inputs` is used by every
-  run. A field left empty needs each run's own value (`runs` in `schedule_save`, or
-  `schedule_run` fill). A run's own value always wins. A run still missing a required value is a
-  **Draft**, and a draft never runs: at its time it is skipped. `schedule_get` lists what each
-  run is `missing`.
-- **Times are the org's, and fixed.** Every time is in the org's timezone (the answer's
-  `timezone`; `2027-03-24T09:00` with no offset means that). A run never waits or slides: one
-  whose time passes while the schedule is paused, or while DeepShorts is down, is skipped. Bring
-  it back with `schedule_run` move to a new time. Changing the timing keeps a run that has its
-  own values where the new timing still has its time; the others move to the new free times,
-  in order. Sending the same timing again moves nothing.
+For one piece now, start it now (`session_create`). Each item makes a session at its time, as Run
+now does, and spends credits then. A post's own time is its Posting node's (see `posting`) and only
+a person moves, skips or sends it: these tools never touch a post; an item makes the session that
+makes the post.
+
+- **You only leave drafts.** What you save or change (a routine, a one-off, one run's inputs or
+  time) is a draft until the person approves it in the app: nothing of it runs before then, and
+  what's due meanwhile is Skipped. The answer says `needsOk: true` and has the link: `links.routine`
+  for a routine (and for a run while its routine needs the OK), else `links.item`. Give it in one
+  line, so they can open it and approve it ("The weekly EV EMI routine is a draft: [open it](…) to
+  approve it."). Never call it scheduled, ready or running. A run you change in an approved routine
+  needs their OK on its own; the routine and its other runs go on. Skipping, deleting and pausing
+  need no OK. Only a person approves.
+- **Starting and deleting.** `calendar_item` `start` runs an item now, and spends credits now: ask
+  as for any run. It takes only one that is **Ready**: complete, and needing no OK (a person made or
+  approved it, and you changed nothing since). A skipped or failed one is the person's to run again:
+  ask them, or `move` it to a new time. `delete` takes only what needs an OK, or was skipped or
+  failed, and `routine_save` `delete: true` only a routine that needs an OK: ask the person to
+  delete anything else (you may pause a routine).
+- **A routine's inputs are every run's.** A field filled in its `inputs` is used by every run. A
+  field left empty needs each run's own value (`runs` in `routine_save`, or `calendar_item` `fill`).
+  A run's own value always wins. A run still missing a required value is a **Draft** too, and a
+  draft never runs: at its time it is skipped. `routine_get` lists what each run is `missing`. A
+  one-off has only its own inputs.
+- **Times are the org's, and fixed.** Every time is in the org's timezone (`2027-03-24T09:00` with
+  no offset means that). A run never waits or slides: one whose time passes while its routine is
+  paused, or while DeepShorts is down, is skipped. Bring it back with `calendar_item` `move` to a
+  new time, or ask the person to run it. Changing a routine's timing keeps a run that has its own
+  values where the new timing still has its time; the others move to the new free times, in order.
+  Sending the same timing again moves nothing.
+- **Look before you make.** `routine_search` finds the routines; `calendar_item` `list` what's still
+  to come, theirs and one-offs. Change what's there rather than making it twice.
 - **Files** are Library items named in the inputs (see `library`). A file from the person's
-  computer can't be added here: ask them to add it in that run's Fill in, on the schedule's page
-  (its `link`).
+  computer can't be added here: ask them to add it in the item's Fill in (its link).
 
 ```text
-schedule_search({query: "emi"})                          → schedules, soonest first, each next run's state
-schedule_get({schedule: "sch_k3f9qm2t"})                 → timing, inputs, the next 10 runs, skipped ones
-schedule_save({name: "EV EMI, weekly", flavor: "fl_r7t2k9wc",
+routine_search({query: "emi"})                           → routines, soonest first, each next run's state
+routine_get({routine: "rt_k3f9qm2t"})                    → timing, inputs, the next 10 runs, skipped ones
+routine_save({name: "EV EMI, weekly", flavor: "fl_r7t2k9wc",
   when: {kind: "repeat", every: "week", days: ["wed"], times: ["09:00"], starts: "2027-03-24"},
-  runs: [{at: "2027-03-24T09:00", inputs: {car: "Kia EV9"}}]})   → a new schedule, waiting for Approve
-schedule_save({schedule: "sch_k3f9qm2t", paused: true})  → change it; delete: true deletes it
-schedule_run({schedule: "sch_k3f9qm2t", run: "20270331T0330Z", action: "fill", inputs: {car: "Tata Curvv EV"}})
+  runs: [{at: "2027-03-24T09:00", inputs: {car: "Kia EV9"}}]})   → a new routine, a draft to approve
+routine_save({routine: "rt_k3f9qm2t", paused: true})     → change it; delete: true, one that needs an OK
+calendar_item({action: "create", name: "Kia EV9 EMI", at: "2027-03-26T09:00",
+  flavor: "fl_r7t2k9wc", inputs: {car: "Kia EV9"}})      → a one-off, a draft to approve
+calendar_item({action: "list", from: "2027-03-22", to: "2027-03-28"})   → what's still to come
+calendar_item({action: "fill", item: "rt_k3f9qm2t.20270331T0330Z", inputs: {car: "Tata Curvv EV"}})
 ```
 
-Give the person the answer's `links.schedule` after you save it.
+Give the person the answer's link after you save, fill or move.
 
 ## Models, by recipe
 

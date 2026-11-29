@@ -1,8 +1,8 @@
 ---
 name: flavors
-description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a session - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, session_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a schedule, a flavor tagged in a message); over MCP, read it before the flavor.
+description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a session - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, session_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "34"
+  version: "35"
 ---
 
 # Running a flavor
@@ -121,9 +121,9 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
 
 ## The Input node
 
-When the person presses **Run now** or **Try draft** (or a schedule runs), DeepShorts makes the
-session, its canvas and an Input node `@inputs` holding the answers (first in the Input stage, with
-no group of its own: the stage's Unsorted; sessions made before 2026-11-12 have it in a group called
+When the person presses **Run now** or **Try draft** (or a routine or a one-off item runs),
+DeepShorts makes the session, its canvas and an Input node `@inputs` holding the answers (first in
+the Input stage, with no group of its own: the stage's Unsorted; sessions made before 2026-11-12 have it in a group called
 Inputs), then our in-app agent starts with the flavor loaded. Over MCP, start it yourself with
 `session_create({flavor, values})` (see **Over MCP** and `deepshorts`): the same Input node, filled with
 the values you passed, and nothing else starts. Its `missing` says what the node still waits for;
@@ -300,9 +300,9 @@ skill_get({skill: "ev-price-breakdown", file: "references/script.js"})
 - Refer to a flavor by its id or slug exactly as search gives it; if several match, show the
   person their names and ask which. If none match, say so; never run one from memory.
 
-Every flavor starts a session the same way, in the app (Run now, Try draft, a schedule) and over
-MCP: the Input node `@inputs` is made first with the answers, then the work starts from the
-flavor at the version that node records. The steps:
+Every flavor starts a session the same way, in the app (Run now, Try draft, a routine or a one-off
+item) and over MCP: the Input node `@inputs` is made first with the answers, then the work starts
+from the flavor at the version that node records. The steps:
 
 1. **Read it**: `skill_get({skill})`: its page, its form (the fields and which are required) and
    the scripts it ships (`scripts`).

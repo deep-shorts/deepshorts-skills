@@ -2,7 +2,7 @@
 
 Make information and learning videos (reels, explainers, product demos, tutorials) with DeepShorts Studio from your own agent: Claude, Codex, Cursor or any agent that reads [Agent Skills](https://agentskills.io/specification). Your agent places recipes on a DeepShorts canvas, runs them and edits the result; you approve what ships.
 
-This plugin holds one skill, `deepshorts`, and the connection to DeepShorts' MCP server. The skill teaches the tools: the canvas, images, video, voice, captions, music, motion graphics, the timeline editor, flavors, schedules and posting. How to make the result good (motion graphics code, typography, speech direction, music and sound choices) stays on DeepShorts, as do your team's flavors, skills and looks: your agent reads them once you sign in.
+This plugin holds one skill, `deepshorts`, and the connection to DeepShorts' MCP server. The skill teaches the tools: the canvas, images, video, voice, captions, music, motion graphics, the timeline editor, flavors, routines and posting. How to make the result good (motion graphics code, typography, speech direction, music and sound choices) stays on DeepShorts, as do your team's flavors, skills and looks: your agent reads them once you sign in.
 
 You need a DeepShorts account with a plan. The connection signs in with Google in your browser the first time a tool is used.
 
@@ -47,7 +47,7 @@ Only `https://mcp.deepshorts.ai/mcp`. The plugin runs no scripts and no hooks. S
 
 - "Start a DeepShorts session and make a 30 second explainer on how EMIs work."
 - "Which image models does DeepShorts offer?"
-- "Schedule my weekly market flavor for Wednesdays at 9."
+- "Run my weekly market flavor every Wednesday at 9."
 
 ## For maintainers
 
