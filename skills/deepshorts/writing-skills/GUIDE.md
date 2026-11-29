@@ -2,7 +2,7 @@
 name: writing-skills
 description: Saving work from a DeepShorts session as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (media-style, motion-graphics, brand-guide, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form, setup and flow in words or a diagram, the scripts it ships (scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "18"
+  version: "19"
 ---
 
 # Saving work as a skill
@@ -13,6 +13,9 @@ A person iterates on a session until something comes out right; a skill keeps wh
 whole team can use it again on another video. Your job is the part a form can't do: read what
 happened, work out what made it good, and write it down as a method. A copy of one video is not
 a skill.
+
+**A flavor isn't saved by `skill_save`** (`type: flavor` is refused): write its page as below, and give
+the person the text to paste into a new flavor in DeepShorts, with the form's fields listed.
 
 `skill_save` saves a **Private draft** only. It never publishes: the person reviews the draft in
 DeepShorts and publishes it there. Read `skills` first: what you write is what a later agent

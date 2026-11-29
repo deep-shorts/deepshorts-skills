@@ -66,10 +66,13 @@ attaches what's there.
 
 ## Save and hand over
 
-`skill_save({markdown})`, styles first: a page can only tag what is published before it's published
-itself. The text is at most 60,000 characters (the old limit was higher): move long parts into a
+**A style** (`media-style`, `motion-graphics`): `skill_save({markdown})`. **A flavor**: `skill_save` refuses
+it. Write `deepshorts-migration/<name>/page.md` (the body, no frontmatter) with its name and description on
+top for the person to copy out, and `form.md` (each field: label, kind, required, default). They make
+a new flavor in DeepShorts, paste the page and add the fields; with no files in your client, give
+them the text in the chat. Styles first: a page can only tag what is published before it's published itself. The text is at most 60,000 characters (the old limit was higher): move long parts into a
 reference file. Refused for several teams: make a call on a session of the right team first, as it says.
 
-Then tell the person, for each: the draft's link, the files to attach and where they are on disk, a
+Then tell the person, for each: the draft's link (or the flavor's page file), the files to attach and where they are on disk, a
 flavor's form fields (label, kind, required, default), its model, and that it's theirs to review and publish.
-Offer to try a flavor's draft with them (`session_create` with `draft: true`).
+Once a flavor is saved in the app, offer to try its draft (`session_create` with `draft: true`).
