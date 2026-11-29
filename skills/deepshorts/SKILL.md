@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.39. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.40. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -224,7 +224,7 @@ makes the post.
   approve it."). Never call it scheduled, ready or running. A run you change in an approved routine
   needs their OK on its own; the routine and its other runs go on. Skipping, deleting and pausing
   need no OK. Only a person approves.
-- **Starting and deleting.** `calendar_item` `start` runs an item now, and spends credits now: ask
+- **Running and deleting.** `calendar_item` `run` runs an item now, and spends credits now: ask
   as for any run. It takes only one that is **Ready**: complete, and needing no OK (a person made or
   approved it, and you changed nothing since). A skipped or failed one is the person's to run again:
   ask them, or `move` it to a new time. `delete` takes only what needs an OK, or was skipped or
