@@ -10,7 +10,7 @@ for something that really varies), built from the wording the kept prompts share
 moves when it becomes a clip (camera, motion, pace); leave it out for a look used only for
 images. `## Guidance`
 gives the palette, the composition, the model that worked and, from the rejected takes, what to
-avoid. Reference images are files the person attaches in the editor: say which to attach.
+avoid. Reference images go in `files`.
 
 ```markdown
 ---
@@ -171,9 +171,9 @@ A flavor's page is its steps and stops, written for the agent that runs it:
 - `## Checkpoints`: each stop for approval, the node under review, and what a change there would
   waste.
 - `## Message to agent`: how approvals and posting are handled.
-- The inputs it needs, by name, with a default where one makes sense. The person sets the form
-  (Fill in), the Setup (tools, skills, references, Allow edit) and the model in the flavor
-  editor: list what you suggest so they can.
+- The inputs it needs, by name, with a default where one makes sense; the form itself goes in
+  `form` (`forms.md`). The person sets the Setup's Allow edit and the model in the flavor editor: say
+  what you suggest.
 - One input per job. When the job is the same and only the file type differs, suggest one file
   input that takes several kinds ("B-roll: images or videos") rather than two inputs; keep a
   file input to file kinds (image, video, audio), never mixed with text or a choice.

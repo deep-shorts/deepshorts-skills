@@ -10,7 +10,7 @@ get_skill(id: "51820377")        → {type: "FLAVOR", version, frontmatter, mark
 get_skill(id: "51820377", file: "references/look.json")
 ```
 
-Download every file now, into `deepshorts-migration/<name>/`, with its path kept. For a `FLAVOR`, also
+Keep each file's `url`: it's what you send in `files`. For a `FLAVOR`, also
 read the format and the style its `metadata.format` and `metadata.style` name (names, not ids: the
 org's first, then the global one).
 
@@ -21,7 +21,7 @@ org's first, then the global one).
 | `name` | `name` (the slug); a taken one gets an id, so say the slug you got |
 | `metadata.title` | `title` |
 | `description` | `description`: one paragraph, at most 1,024 characters, what it is and when to use it |
-| `metadata.type` | `type`: `media-style`, `motion-graphics`, `flavor` (from `FORMAT` or `FLAVOR`) |
+| `metadata.type` | `type`: `media-style`, `motion-graphics`, `flavor` (from `FORMAT`, `FLAVOR`, or a skill the person says is one), `general` for what's neither |
 | `metadata.tags` | Left out: put the words people search by in the description |
 | `metadata.model` | On a flavor, one line for the person: the model to set in the editor |
 | `metadata.agents` | A step that uses an agent node, in words (`agents`) |
@@ -31,9 +31,9 @@ org's first, then the global one).
 
 | Old type | Keep | Change |
 |---|---|---|
-| `IMAGE_STYLE` | `## Prompt template` with `{subject}`, `## Guidance` | Reference links out: list the files the person attaches under References. A model not offered here (`image`): the nearest, said |
+| `IMAGE_STYLE` | `## Prompt template` with `{subject}`, `## Guidance` | Reference links out: their pictures go in `files`. A model not offered here (`image`): the nearest, said |
 | `MOTION_GRAPHICS_STYLE` | `## Instructions` in full | Sample code in the new form (`references/sessions.md`, "Graphics"), else leave the code out and keep the numbers |
-| `FORMAT` | `## Approach`, `## Checkpoints` | Old tools to recipes and tools (below). Inputs listed as the form's fields. "Read the canvas", and how to ask, come from the `flavors` skill: leave them out |
+| `FORMAT` | `## Approach`, `## Checkpoints` | Old tools to recipes and tools (below). Its inputs become the form (`writing-skills`, `references/forms.md`), tagged in the page. "Read the canvas", and how to ask, come from the `flavors` skill: leave them out |
 | `FLAVOR` | Its `## Instructions` and look | One page: the format's steps, then this flavor's own. A format of ours that has a flavor here (`skill_search`): tell the person a remix of it in the app may be quicker |
 | Workflow flavor | The values it saved | A flavor whose page gives them as defaults; what the workflow did is in `get_workflow` and its context, if those tools answer |
 
@@ -53,26 +53,25 @@ org's first, then the global one).
 
 ## Its files
 
+Send them with the save, in `files` (`writing-skills`, "Files it ships"):
+
 | Old file | Here |
 |---|---|
-| `assets/*.png`, reference images | `references/`, attached by the person (up to 2 MB each; audio and video 10 MB) |
-| `references/look.json`, `*.md` | `references/`, the same file; a short one may be written in the page instead |
+| `assets/*.png`, reference images | `{path: "references/look.png", fromUrl: "<its url>"}` (2 MB; a sound or video 10 MB) |
+| `references/look.json`, `*.md` | The same path, `fromUrl`, or `content` when you change it |
 | `references/render.js` | `scripts/<name>.timeline.js`, only once rewritten and tried on a session (`references/sessions.md`, "Edits"); else the rules it follows, in words |
 | `references/*.tsx` | `references/<name>.graphic.tsx` once converted, or a code block in the page |
-| `previewUrl`, samples | Samples, added by the person (pictures and videos up to 1.5 MB) |
+| `previewUrl`, samples | Samples: the person adds them |
 
-At most 20 files; paths in lower case. Write the converted files into the same folder, so the person
-attaches what's there.
+Paths in lower case, 20 at most. A picture over the limit: the person makes it smaller, or leave it
+out and say so. A link that no longer answers is an expired file: say which.
 
 ## Save and hand over
 
-**A style** (`media-style`, `motion-graphics`): `skill_save({markdown})`. **A flavor**: `skill_save` refuses
-it. Write `deepshorts-migration/<name>/page.md` (the body, no frontmatter) with its name and description on
-top for the person to copy out, and `form.md` (each field: label, kind, required, default). They make
-a new flavor in DeepShorts, paste the page and add the fields; with no files in your client, give
-them the text in the chat. Styles first: a page can only tag what is published before it's published itself. The text is at most 60,000 characters (the old limit was higher): move long parts into a
-reference file. Refused for several teams: make a call on a session of the right team first, as it says.
-
-Then tell the person, for each: the draft's link (or the flavor's page file), the files to attach and where they are on disk, a
-flavor's form fields (label, kind, required, default), its model, and that it's theirs to review and publish.
-Once a flavor is saved in the app, offer to try its draft (`session_create` with `draft: true`).
+1. Styles first, then the flavors that use them: a page can be published only after what it tags is.
+2. `skill_save` with the text, the `files` and a flavor's `form`. Fix what `problems` lists. The text
+   is at most 60,000 characters (the old limit was higher): move long parts into a reference file.
+3. Refused for several teams: make a call on a session of the right team first, as it says.
+4. Give the person each draft's link. They read it, change what they like and **publish it
+   themselves**: you can't. Offer to try a flavor's draft with them first (`session_create` with
+   `draft: true`).

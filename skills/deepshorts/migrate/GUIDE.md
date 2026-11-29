@@ -2,7 +2,7 @@
 name: migrate
 description: Moving a person's work from the old DeepShorts Studio (its own MCP at mcp.studio.deepshorts.ai, with list_canvases, get_canvas, read_node, search_skills, get_skill, get_timeline, search_library) into this one - their skills (image styles, motion graphics styles, formats, flavors), canvases into sessions, media, scripts, captions, graphics, edits, Library files and voices. What each old thing is called here, what can be moved, what the person does by hand, and what can't come. Read when the person asks to migrate, move, bring over, import or copy something from the old studio, old account or old DeepShorts.
 metadata:
-  version: "1"
+  version: "2"
 ---
 
 # Moving from the old studio
@@ -45,9 +45,10 @@ first and let them choose (below): most old work is tests nobody needs.
 | `IMAGE_STYLE` skill | `media-style` skill |
 | `MOTION_GRAPHICS_STYLE` skill | `motion-graphics` skill |
 | `FORMAT` skill (steps and checkpoints) | `flavor` |
-| `FLAVOR` skill (a format plus a style) | `flavor`: one page with the steps, its look tagged or written in |
+| `FLAVOR` skill (a format plus a style) | `flavor`: one page with the steps, its look tagged or written in, a form |
+| A style or any skill that **reads like a flavor** | Ask: a flavor, or the skill as it is (below) |
 | Flavor of a workflow (`list_flavors`, saved form values) | `flavor`: its values become the page's defaults |
-| A saved style, live at once | A **draft** the person publishes |
+| A saved skill, live at once | A **draft** the person publishes |
 | `generate_image` and other generate tools | **Recipes** on nodes: `canvas_edit` places, `run` runs |
 | `captions` node | A Caption node, or a voice's own captions |
 | `voice`, `caption_style` node | A Library voice, a Library caption style (a graphic) |
@@ -61,9 +62,8 @@ first and let them choose (below): most old work is tests nobody needs.
 
 | | How |
 |---|---|
-| Styles' text | You, by `skill_save` (a draft): `references/skills.md` |
-| Flavors (old formats and flavors) | You write the page and its form's fields into a file; **the person** makes the flavor in the app and pastes it (`skill_save` refuses a flavor) |
-| Skills' files and samples | **The person**, in the skill's editor: you download them into a folder |
+| Skills and flavors: text, files, a flavor's form | You, by `skill_save` (a draft): `references/skills.md` |
+| Samples, publishing | **The person**, in the editor |
 | Media, text, JSON, captions of a canvas | You, free: `references/sessions.md` |
 | Graphics, edits | You, rebuilt: `references/sessions.md`. Close, not identical; the finished video comes as it is |
 | Library files and voices | **The person**, in Library: you list them and download the files. What a session needs comes into it directly |
@@ -85,11 +85,19 @@ and offer to make it again (that costs credits).
 4. **In this order**, because later things point at earlier: Library files and voices, styles (and
    the person publishes them), flavors, sessions.
 5. **One of each first.** Move one skill or one canvas, give its link, and go on when they say it's right.
-6. **Report at the end**: what came (with links), what they must do (publish, attach files, fill in
-   the form, upload to the Library), what couldn't come and why.
+6. **Report at the end**: what came (with links), what they must do (read and publish the drafts, add
+   samples, upload to the Library), what couldn't come and why.
 
 Copying, writing and drafts cost nothing. Generating and rendering do: never regenerate or render
 to migrate unless the person agrees to its price.
+
+**A skill that's really a flavor.** Many people kept a whole way of making a video as a style or another
+skill, because the old studio let them. Signs: numbered steps from a topic to a finished video,
+places to stop and check, a script's shape, scene counts and lengths, voice, captions and music
+choices, "ask for the topic first". A look alone (palette, prompt template, motion rules) is a style.
+When you see the signs, ask, with what you saw: "*Founder reels* has steps, checkpoints and a voice,
+not only a look. Shall I make it a **flavor** you can run with a short form, with its look as its own
+style? Or keep it as one skill?" Their answer decides; the look is split out only if they say so.
 
 **Never keep an old link.** A `ds-cdn.deepshorts.ai` or old `https://…` link in a skill's text, a
 graphic's code or a note stops with the old studio. Copy the file in, or take the link out.

@@ -1,8 +1,8 @@
 ---
 name: writing-skills
-description: Saving work from a DeepShorts session as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (media-style, motion-graphics, brand-guide, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form, setup and flow in words or a diagram, the scripts it ships (scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
+description: Saving work from a DeepShorts session as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (media-style, motion-graphics, brand-guide, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "19"
+  version: "20"
 ---
 
 # Saving work as a skill
@@ -13,9 +13,6 @@ A person iterates on a session until something comes out right; a skill keeps wh
 whole team can use it again on another video. Your job is the part a form can't do: read what
 happened, work out what made it good, and write it down as a method. A copy of one video is not
 a skill.
-
-**A flavor isn't saved by `skill_save`** (`type: flavor` is refused): write its page as below, and give
-the person the text to paste into a new flavor in DeepShorts, with the form's fields listed.
 
 `skill_save` saves a **Private draft** only. It never publishes: the person reviews the draft in
 DeepShorts and publishes it there. Read `skills` first: what you write is what a later agent
@@ -146,9 +143,8 @@ Another shape is plain JSON, described on the page. A tag only
 points: the agent that runs the page reads a tagged skill with `skill_get` when it reaches that
 step, so never paste a skill's text into the page.
 
-A save holds text only. Reference files, scripts and samples are added by the person in the skill's
-or flavor's editor (Files); write what the skill needs into the text, and tell them which files to
-attach. What to write per
+Reference files and scripts go with the save (Files it ships, below); samples, a flavor's model and
+its Allow edit marks are the person's, in the editor. What to write per
 type, with full examples: `references/examples.md`.
 
 A flavor's page holds only what's its own: the rules every run shares (the person's message
@@ -183,10 +179,32 @@ skill_save({markdown: "…Open with [@Word swap · Staircase, red](ds://li_c4fy3
   send back only the items you change (the rest keep what's saved). A renamed variation gets a new
   key: read the skill again before editing it.
 
+### Files it ships
+
+`files` adds, replaces or removes the files it names; the others stay. Each has one source:
+
+```text
+skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n…",
+  files: [{path: "references/look.json", content: "{\"accent\": \"#EAB308\"}"},
+          {path: "references/look.png", fromUrl: "<a node's media.url>"},
+          {path: "scripts/setup.canvas.js", content: "/**\n * @use At the start…\n */\n…"},
+          {path: "references/old.md", remove: true}]})
+```
+
+| File | Path | Source |
+|---|---|---|
+| Notes, a look, a list | `references/*.md`, `.txt`, `.json` (up to 1 MB) | `content`, or `fromUrl` |
+| A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a file on the person's computer (`upload_media`, as in `canvas`) |
+| A script | `scripts/{name}.canvas.js` or `.timeline.js` | `content` |
+| A motion graphic | `references/{name}.graphic.tsx` (200 KB) | `content` |
+
+Up to 20 files, lower-case paths, no folders under `scripts/`. A file that breaks a rule refuses the
+whole save, naming it: nothing is saved.
+
 ### Scripts it ships
 
 When the work has a script worth running again (the board a flavor builds, a first cut), write it
-as a file for the person to add in the editor's Files, in `scripts/`:
+as a file in `scripts/`:
 
 - **A script is for bulk work or logic**: many nodes at once, a loop over a list (scenes, assets,
   files), choices made from params, or a sequence that must come out the same every run. Never
@@ -226,7 +244,7 @@ if (params.research) { /* … */ }
 
 A Motion graphics skill can carry its graphics as files, so it works without a Library item: a
 graphic from the session worth keeping in the look. Write it as `references/{name}.graphic.tsx`
-for the person to add in the editor's References (as scripts; `skill_save` takes no files): the
+in `files`: the
 graphic's source with its card as a header comment (`graphics-code`, its skill graphic file reference).
 
 - One file per graphic, a lowercase name; its tag is `[@Caret swap](ds://graphic/caret-swap)`.
@@ -242,6 +260,10 @@ graphic's source with its card as a header comment (`graphics-code`, its skill g
 ```text
 skill_save({markdown: "---\nname: bold-stat-cards\ntitle: Bold stat cards\n…"})
 → {id: "sk_p4w7c2ne", slug: "bold-stat-cards", draftVersion: 1, url: "https://deepshorts.ai/skills/view/?id=sk_p4w7c2ne"}
+
+skill_save({markdown: "---\nname: numbered-tips-reel\n…type: flavor\n---\n…", form: {type: "object", properties: {…}, required: ["topic"]}, files: […]})
+→ {id: "fl_t4w8k2ne", slug: "numbered-tips-reel", draftVersion: 1, url: "https://deepshorts.ai/flavors/edit/?id=fl_t4w8k2ne",
+   problems: ["[@Topic] isn't in this flavor's form. Add it or remove the tag."]}
 ```
 
 To change an existing Private skill's draft, read the draft first and pass its version:
@@ -253,10 +275,13 @@ skill_save({skill: "bold-stat-cards", baseVersion: 2, markdown: "---\nname: bold
 ```
 
 - Write the whole text back, frontmatter included; change what the person asked and leave the rest.
+- `problems` came with the answer: it's saved, but can't be published until they're fixed. Fix them and
+  save again, or tell the person what only they can fix.
+- The published one with no draft has `baseVersion` 0.
 - `STALE`: someone saved the draft since you read it. Read it again, merge your change into
   theirs, and save with the new version. Never save your old text over theirs.
 - `INVALID` lists every problem (a slug not in the format, a missing field): fix them all, save once.
-- `FORBIDDEN`: a Global skill. Save a new Private skill instead, with a slug of its own (a
+- `FORBIDDEN`: a Global skill or flavor. Save a new Private skill instead, with a slug of its own (a
   Private skill can't take a Global skill's slug). Bring what matters from the Global one into
   the text: its files don't come along.
 - `NOT_FOUND`: the skill was deleted or isn't in this org: tell the person.
@@ -264,5 +289,5 @@ skill_save({skill: "bold-stat-cards", baseVersion: 2, markdown: "---\nname: bold
 ## After saving
 
 Tell the person in a line or two what you saved (the type, the name, what it keeps, what you left
-out on purpose), give them the `url`, and say it's a draft: they review it, attach any files, and
+out on purpose), give them the `url`, and say it's a draft: they review it and
 publish it in DeepShorts; it reaches the team only then.

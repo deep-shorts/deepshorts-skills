@@ -2,12 +2,12 @@
 name: deepshorts
 description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a session's canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a session (session_list, session_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (routine_search, routine_get, routine_save, calendar_item; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "28"
+  version: "29"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.43. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.44. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -170,7 +170,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `posting` | Posting nodes (the `post` tool): sending finished work to Instagram (Reel, post, carousel) or the org's webhook, the account, the caption, when it goes; only a person sends it |
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
 | `skills` | `skill_search`, `skill_get`: finding and applying a media style, motion style, brand guide |
-| `writing-skills` | `skill_save`: saving work as a Private skill or flavor draft, only when asked |
+| `writing-skills` | `skill_save`: saving work as a Private skill or flavor draft, with its files and form, only when asked |
 | `migrate` | Moving work from the old DeepShorts Studio (`mcp.studio.deepshorts.ai`) when the person asks: skills, flavors, canvases, Library |
 | `deepshorts` (this one, Routines and the Calendar below) | `routine_search`, `routine_get`, `routine_save`, `calendar_item`: work that starts on its own later, drafts until the person approves them |
 
