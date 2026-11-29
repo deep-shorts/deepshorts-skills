@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.41. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.42. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -171,6 +171,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
 | `skills` | `skill_search`, `skill_get`: finding and applying a media style, motion style, brand guide |
 | `writing-skills` | `skill_save`: saving work as a Private skill or flavor draft, only when asked |
+| `migrate` | Moving work from the old DeepShorts Studio (`mcp.studio.deepshorts.ai`) when the person asks: skills, flavors, canvases, Library |
 | `deepshorts` (this one, Routines and the Calendar below) | `routine_search`, `routine_get`, `routine_save`, `calendar_item`: work that starts on its own later, drafts until the person approves them |
 
 Each row but the last is a **guide** that comes with this skill: open `<name>/GUIDE.md` beside this
