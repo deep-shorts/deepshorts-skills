@@ -18,7 +18,7 @@ org's first, then the global one).
 
 | Old | New |
 |---|---|
-| `name` | `name` (the slug); a taken one gets an id, so say the slug you got |
+| `name` | `name` (the slug); refused when it's taken: pick another, or leave it out and the title makes one |
 | `metadata.title` | `title` |
 | `description` | `description`: one paragraph, at most 1,024 characters, what it is and when to use it |
 | `metadata.type` | `type`: `media-style`, `motion-graphics`, `flavor` (from `FORMAT`, `FLAVOR`, or a skill the person says is one), `general` for what's neither |
@@ -69,7 +69,8 @@ out and say so. A link that no longer answers is an expired file: say which.
 ## Save and hand over
 
 1. Styles first, then the flavors that use them: a page can be published only after what it tags is.
-2. `skill_save` with the text, the `files` and a flavor's `form`. Fix what `problems` lists. The text
+2. `skill_save` with the text, the `files` and a flavor's `form`. Send a `rejected` file again alone, and fix
+   what `problems` lists. The text
    is at most 60,000 characters (the old limit was higher): move long parts into a reference file.
 3. Refused for several teams: make a call on a session of the right team first, as it says.
 4. Give the person each draft's link. They read it, change what they like and **publish it

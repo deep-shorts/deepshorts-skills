@@ -194,12 +194,19 @@ skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n�
 | File | Path | Source |
 |---|---|---|
 | Notes, a look, a list | `references/*.md`, `.txt`, `.json` (up to 1 MB) | `content`, or `fromUrl` |
-| A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a file on the person's computer (`upload_media`, as in `canvas`) |
+| A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a JPEG, PNG, WebP, MP4, MOV, WebM, MP3, WAV or M4A on the person's computer (`upload_media` on any of their sessions, as in `canvas`) |
 | A script | `scripts/{name}.canvas.js` or `.timeline.js` | `content` |
 | A motion graphic | `references/{name}.graphic.tsx` (200 KB) | `content` |
 
-Up to 20 files, lower-case paths, no folders under `scripts/`. A file that breaks a rule refuses the
-whole save, naming it: nothing is saved.
+Up to 20 files, lower-case paths, no folders under `scripts/`. **A file that can't be taken is in the
+answer's `rejected`, with the reason, and the rest is saved**: send that file again alone, with the
+answer's `draftVersion`. The file it would have replaced stays. A script or a graphic whose code is wrong is
+saved and named in `problems`: it can't be published until it's fixed.
+
+```text
+→ {id: "fl_t4w8k2ne", draftVersion: 1795…, url: "…", rejected: [{path: "references/look.png", reason: "Images can be up to 2 MB."}]}
+skill_save({skill: "fl_t4w8k2ne", baseVersion: 1795…, files: [{path: "references/look.png", fromUrl: "<a smaller one>"}]})
+```
 
 ### Scripts it ships
 
@@ -274,14 +281,17 @@ skill_save({skill: "bold-stat-cards", baseVersion: 2, markdown: "---\nname: bold
 → {id: "sk_p4w7c2ne", draftVersion: 3, url: "…"}
 ```
 
-- Write the whole text back, frontmatter included; change what the person asked and leave the rest.
+- With `skill`, send only what changes: the text, `files`, `form` or `setup`, each alone if you like. The
+  text and the form go back whole; change what the person asked and leave the rest.
 - `problems` came with the answer: it's saved, but can't be published until they're fixed. Fix them and
   save again, or tell the person what only they can fix.
-- The published one with no draft has `baseVersion` 0.
+- With no draft, `skill_get` with `draft: true` answers the published page and its `version`: start from
+  that, never from the page as a run reads it (a remix's has its base's text in it).
 - `STALE`: someone saved the draft since you read it. Read it again, merge your change into
   theirs, and save with the new version. Never save your old text over theirs.
-- `INVALID` lists every problem (a slug not in the format, a missing field): fix them all, save once.
-- `FORBIDDEN`: a Global skill or flavor. Save a new Private skill instead, with a slug of its own (a
+- `INVALID` names what's wrong (a slug not in the format or taken, a form the app can't draw): nothing was
+  saved. Fix it and save again.
+- `FORBIDDEN`: another org's, a Global one of DeepShorts' say. Save a new Private skill instead, with a slug of its own (a
   Private skill can't take a Global skill's slug). Bring what matters from the Global one into
   the text: its files don't come along.
 - `NOT_FOUND`: the skill was deleted or isn't in this org: tell the person.
