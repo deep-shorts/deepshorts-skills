@@ -291,7 +291,7 @@ skill_save({skill: "bold-stat-cards", baseVersion: 2, markdown: "---\nname: bold
   theirs, and save with the new version. Never save your old text over theirs.
 - `INVALID` names what's wrong (a slug not in the format or taken, a form the app can't draw): nothing was
   saved. Fix it and save again.
-- `FORBIDDEN`: another org's, a Global one of DeepShorts' say. Save a new Private skill instead, with a slug of its own (a
+- `FORBIDDEN`: a Global skill or flavor. Save a new Private skill instead, with a slug of its own (a
   Private skill can't take a Global skill's slug). Bring what matters from the Global one into
   the text: its files don't come along.
 - `NOT_FOUND`: the skill was deleted or isn't in this org: tell the person.
