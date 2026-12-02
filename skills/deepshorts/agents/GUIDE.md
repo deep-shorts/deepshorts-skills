@@ -57,7 +57,7 @@ agent_start({canvas: "s_k3f9qm2t", agent: "research", name: "analysis", group: "
 | `agent` | An Agent skill's slug or id (`skill_search({type: "agent"})`); General when left out |
 | `inputs` | Up to 20 links by id: the nodes it works from. It can read the rest of the canvas too |
 | `grants` | What it may use, from `research`, `library`, `skills`, `canvas` |
-| `model` | One of the chat models; the Agent skill's, else `claude-sonnet-5-5`, when left out |
+| `model` | An agent model (below); the Agent skill's, else `claude-sonnet-5-5`, when left out |
 | `name`, `group`, `stage` | The node's name and group (by default from the agent's name and the first input's group; with no input, or with `stage`, the stage's Unsorted: no group, at the top of the stage) |
 
 ## Wait, follow up, stop
@@ -92,8 +92,8 @@ A vague task gives a vague report.
 |---|---|---|
 | `claude-sonnet-5-5` | text, images, documents | The default for most jobs |
 | `claude-opus-5-5` | text, images, documents | The hardest reasoning and writing |
-| `gemini-3.1-pro` | text, images, video, audio, documents | Watching a video, listening to a recording |
-| `gemini-3.8-flash` | text, images, video, audio, documents | The same, faster and cheaper |
+| `gemini-4-neon` | text, images, video, audio, documents | Watching a video, listening to a recording |
+| `gemini-4-hydrogen` | text, images, video, audio, documents | The same, faster and cheaper |
 | `gpt-oss-120b` | text only | Fast text work; it can't look at images or video |
 
 ## Native sub-agents: delegate (our in-app agent only)

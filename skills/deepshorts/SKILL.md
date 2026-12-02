@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.46. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.47. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -289,7 +289,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `remove_background` | Video | robust_video_matting |
 | `extract_audio`, `extract_frame`, `capture_pages`, `gate` | Audio, Image, a manifest, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it with `only: "video"` | One engine: no `model` |
 | `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
-| `agent` | Its report | Optional: claude-opus-5-5, claude-sonnet-5-5, gemini-3.1-pro, gemini-3.8-flash, gpt-oss-120b (default claude-sonnet-5-5) |
+| `agent` | Its report | Optional: claude-opus-5-5, claude-sonnet-5-5, gemini-4-neon, gemini-4-hydrogen, gemini-4-argon, gemini-3.1-pro, gemini-3.8-flash, gpt-oss-120b, kimi-k3 (default claude-sonnet-5-5) |
 
 ## When something is refused
 
