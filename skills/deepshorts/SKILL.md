@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.49. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.50. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -114,7 +114,9 @@ the examples in these skills pass it, as you must.
    only when you want a different result. Ask the price
    (`estimate({canvas, target})`: free, nothing runs) when the person asks, gave a budget, or the
    drafts hold several videos; once for the whole plan, not before every run. Work priced by use
-   (a render, an agent, research, a node reading another node's output) comes back in `byUse`
+   (a speech line linked to another node, a length that comes from an input: transcribing,
+   lipsync, background removal, captions, an avatar's linked sound; renders, agent work and
+   research) comes back in `byUse`
    with its rate: say "plus" it, never that it's free (see `canvas`, "What a run will cost").
 5. **Prefer what exists.** Link to a script, a voice or b-roll that is already there; make only
    what is new. Check a node's state on the canvas before you say it is done; report failures

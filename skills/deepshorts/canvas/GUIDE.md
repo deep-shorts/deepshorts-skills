@@ -330,9 +330,9 @@ one is priced as a new take); `n_…+` it and everything after it. `by` splits t
 (default), `stage`, `group` or `node`; at most 20 rows, then `more`.
 
 ```text
-estimate({canvas: "s_k3f9qm2t", target: "n_8t3kq7w2+"})
+estimate({canvas: "s_k3f9qm2t", target: ["n_8t3kq7w2+"]})
 → {credits: 412, nodes: 9, by: [{tool: "generate_video", credits: 360, nodes: 4}, …],
-   byUse: [{tool: "speech", nodes: 1, rate: "0.96 credits per 100 characters"}, {tool: "agent", nodes: 1, rate: "by tokens"}]}
+   byUse: [{tool: "generate_speech", nodes: 1, rate: "0.96 credits per 100 characters"}, {tool: "agent", nodes: 1, rate: "by tokens"}]}
 ```
 
 `credits` is priced from each node's own request. `byUse` is what the request doesn't settle, each
