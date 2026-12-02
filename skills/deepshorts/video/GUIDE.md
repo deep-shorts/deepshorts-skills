@@ -73,7 +73,7 @@ Use its Video prompt and its guidance for the clip's `prompt`, and start from th
 canvas_edit({canvas: "s_k3f9qm2t", run: true, message: "Clips for scenes 1 and 3", edits: [{
   old: '    <image name="scene_3" id="n_r6v3m8tz" tool="generate_image"',
   new: '    <video name="scene_1_clip" tool="generate_video" model="gemini-omni-1.2-flash" prompt="Slow push-in on the SUV, spotlights flicker on one by one" start_image={@scene_1} aspect_ratio="9:16" duration_seconds={5} />\n    <video name="scene_3_clip" tool="generate_video" model="gemini-omni-1.2-flash" prompt="The family closes the boot and walks off frame, camera holds" start_image={@scene_3} aspect_ratio="9:16" duration_seconds={5} />\n    <image name="scene_3" id="n_r6v3m8tz" tool="generate_image"'}]})
-→ {rev: 62, run: {state: "running", credits: {estimate: 70}, etaSeconds: 110, checkAfterSeconds: 110, …}}
+→ {rev: 62, run: {state: "running", etaSeconds: 110, checkAfterSeconds: 110, …}}
 ```
 
 If a scene image is still a Draft, it joins the run and goes first. Wait `checkAfterSeconds`,

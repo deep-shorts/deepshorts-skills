@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.48. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.49. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -112,10 +112,10 @@ the examples in these skills pass it, as you must.
 4. **Spend credits well.** Check a cheap step (the script, one image) before the costly steps
    built on it. The same recipe and inputs never charge twice; ask for a new take (`fresh: true`)
    only when you want a different result. Ask the price
-   (`run` with `estimate: true`: nothing runs) when the person asks, gave a budget, or the drafts
-   hold several videos; once for the whole plan, not before every run. What a render, an agent
-   or research costs is known only after it: an estimate counts them 0, so name
-   them as charged by use and never say they're free (see `canvas`, "What a run will cost").
+   (`estimate({canvas, target})`: free, nothing runs) when the person asks, gave a budget, or the
+   drafts hold several videos; once for the whole plan, not before every run. Work priced by use
+   (a render, an agent, research, a node reading another node's output) comes back in `byUse`
+   with its rate: say "plus" it, never that it's free (see `canvas`, "What a run will cost").
 5. **Prefer what exists.** Link to a script, a voice or b-roll that is already there; make only
    what is new. Check a node's state on the canvas before you say it is done; report failures
    plainly with what you will do next.

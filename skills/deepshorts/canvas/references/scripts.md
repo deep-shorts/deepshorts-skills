@@ -140,7 +140,7 @@ run(canvas.find({ group: "Visuals", state: "draft" }));
 
 `run(...)` takes a handle, `"n_…"`, `"n_…+"` (it and everything after it), `"group:Name"`, a
 group handle, or a list of these. Nothing runs inside the script: once the change lands, the
-targets run as `run` would (what they use and isn't Ready joins, credits are estimated first,
+targets run as `run` would (what they use and isn't Ready joins, 
 consent rules ask first). Each node runs its recipe in force with the script's changes; a failed
 node's rerun sends the same request again. A target the script deletes is refused.
 

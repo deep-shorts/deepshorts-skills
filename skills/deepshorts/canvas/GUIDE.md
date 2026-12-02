@@ -45,7 +45,7 @@ it. `upload_media`, `canvas_changes` and the session tools exist over MCP only.
    only that part).
 2. Read the content you'll build on: `node_read` the script, the form (`@inputs`), the research.
 3. Place the plan as Drafts with `canvas_edit` (nothing is charged), with a `message`.
-4. Run it: `run: true` on the edit, or `run` with a target. Check the credits it shows.
+4. Run it: `run: true` on the edit, or `run` with a target. For the price, `estimate` first.
 5. Wait the `checkAfterSeconds` it gives, then `run_status` (see Waiting); fix what failed.
 6. Check the result on the canvas (`canvas_view`, `node_read`, `node_frames`) before you say done.
 
@@ -212,8 +212,8 @@ A recipe node is a **Draft** (a plan) until it runs. `run` takes targets:
   reused, never run again.
 - **The same recipe and inputs on the same node never charge twice** (the answer says
   `reused: true`). `fresh: true` asks for a new take and charges again.
-- `estimate: true` answers the credits and runs nothing, though its answer says `state: "running"`
-  (What a run will cost, below).
+- The price is its own tool, `estimate` (What a run will cost, below); `run` doesn't take it, and
+  its answer carries no credits. Wait `checkAfterSeconds`, then `run_status`.
 - Running a Ready node makes its next version; what uses it is flagged "Input changed", not
   rerun, unless the target was `n_…+`. Nothing reruns by itself.
 - **A change for one run travels with the run**: `changes` changes a node's recipe for this run
@@ -239,7 +239,7 @@ run({canvas: "s_k3f9qm2t", target: ["n_k3f9qm2t"],
 
 ```text
 run({canvas: "s_k3f9qm2t", target: ["n_8t3kq7w2+"]})
-→ {run: "rn_c4h8t2qa", state: "running", credits: {estimate: 412},
+→ {run: "rn_c4h8t2qa", state: "running",
    nodes: [{node: "@script", id: "n_8t3kq7w2", state: "pending"}, {node: "@voiceover", id: "n_m5b2k8xc", state: "pending", detail: "waiting for @script"},
            {node: "@voiceover_lipsync", id: "n_w3q9h4rj", state: "pending", detail: "waiting for @voiceover"}],
    etaSeconds: 190, checkAfterSeconds: 120, next: "Still running: wait checkAfterSeconds, then run_status"}
@@ -270,7 +270,7 @@ run_status({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
 
 ```text
 run_wait({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
-→ {run: "rn_c4h8t2qa", state: "failed", settled: true, woke: "failed", credits: {estimate: 412, charged: 4},
+→ {run: "rn_c4h8t2qa", state: "failed", settled: true, woke: "failed", credits: {charged: 4},
    nodes: [{node: "@voiceover", id: "n_m5b2k8xc", state: "failed", reason: "ElevenLabs doesn't know this voice ID."},
            {node: "@voiceover_lipsync", id: "n_w3q9h4rj", state: "draft", reason: "Not run: @voiceover failed"}],
    next: "@voiceover failed: run n_m5b2k8xc+ again, changing its recipe in that run if it needs it"}
@@ -324,20 +324,31 @@ links and JSON views: `references/nodes.md`.
 
 ## What a run will cost
 
-`run({canvas, target: […], estimate: true})`: free, and nothing runs. `target` is as for a run (up
-to 50: nodes, `n_…+`, `group:Visuals`), so a plan in several groups is one call naming them; a stage
-isn't a target. Each node is counted once, with the inputs it needs that aren't Ready.
+`estimate({canvas, target?, by?})`: free, nothing runs, no wait. `target` left out is every Draft
+(and Failed or Cancelled) node on the canvas; `st_…` a stage; `g_…` a group; `n_…` a node (a Ready
+one is priced as a new take); `n_…+` it and everything after it. `by` splits the rows: `tool`
+(default), `stage`, `group` or `node`; at most 20 rows, then `more`.
 
-| Work | Its estimate |
-|---|---|
-| Image, video, music, sound | From the model, size and seconds |
-| Speech | From its words; words linked from another node count as 600 characters, whatever they are |
-| Captions, lip sync, background removal | As 60 seconds, whatever the length is |
-| A render, an agent | 0: charged by use, so say "plus the render" (our web search is charged as you call it) |
+```text
+estimate({canvas: "s_k3f9qm2t", target: "n_8t3kq7w2+"})
+→ {credits: 412, nodes: 9, by: [{tool: "generate_video", credits: 360, nodes: 4}, …],
+   byUse: [{tool: "speech", nodes: 1, rate: "0.96 credits per 100 characters"}, {tool: "agent", nodes: 1, rate: "by tokens"}]}
+```
+
+`credits` is priced from each node's own request. `byUse` is what the request doesn't settle, each
+with its rate in words, so say "about 412, plus" those:
+
+- a speech node with any line linked from another node (the whole node);
+- transcribe, lip sync, background removal, and an Audio node's captions: by the input's length;
+- a video or avatar with no `duration_seconds` of its own;
+- renders (timelines, motion graphics), agent work and research.
 
 - Ask once the plan is placed, when the person asks, gave a budget, or the drafts hold several
-  videos. Again only when the plan changes. A small run needs none: its answer has `credits`.
-- It's a guess: say "about". What was really charged is `credits.charged` when the run is done.
+  videos. Again only when the plan changes. Not before every run.
+- It's a guess: say "about". What was really charged is `credits: {charged: n}` in `run_status`
+  once the run settles.
+- A big action still refuses once with its credits (`NEEDS_CONFIRM`), and a run with any `byUse`
+  node needs credits left even when nothing in it is priced.
 - A budget the person gave is yours to keep: add up what was charged, and stop and ask before a
   run that would pass it.
 

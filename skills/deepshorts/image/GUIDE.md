@@ -51,7 +51,7 @@ Place every scene in one edit and run them together; scenes with no links betwee
 canvas_edit({canvas: "s_k3f9qm2t", run: true, message: "Scene images 1 to 3", edits: [{
   old: '  <group name="Visuals" id="g_c8w3t5ma">',
   new: '  <group name="Visuals" id="g_c8w3t5ma">\n    <image name="scene_1" tool="generate_image" model="gemini-3-pro-image" prompt="Wide shot of a Delhi showroom at dusk, one electric SUV under soft spotlights, reflections on a polished floor" aspect_ratio="9:16" reference_images={[@ev_ref]} />\n    <image name="scene_2" tool="generate_image" model="gemini-3-pro-image" prompt="Close-up over the shoulder: a hand holding a phone showing an EMI table, the total circled in red, café table, morning light" aspect_ratio="9:16" />\n    <image name="scene_3" tool="generate_image" model="gemini-3-pro-image" prompt="Top-down view of a family loading groceries into the same SUV in a housing society parking lot, late afternoon" aspect_ratio="9:16" reference_images={[@ev_ref]} />'}]})
-→ {rev: 53, applied: [...], run: {run: "rn_…", state: "running", credits: {estimate: 48}, etaSeconds: 30, checkAfterSeconds: 30, …}}
+→ {rev: 53, applied: [...], run: {run: "rn_…", state: "running", etaSeconds: 30, checkAfterSeconds: 30, …}}
 ```
 
 ## Getting variety

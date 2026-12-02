@@ -21,7 +21,7 @@ pick. Times are typical per clip; "extra" settings are passed straight to the pr
 Rough price order, cheapest first, per second at 720p: veo-3.1-lite, gemini-omni-1.2-flash,
 seedance-2.0-mini, veo-3.1-fast, seedance-2.0-fast, kling-v3, seedance-2.0, veo-3.1. Native
 audio raises the price on Veo and Kling; a 4K clip costs the most and asks for consent. The
-run's `credits.estimate` is the real figure: check it with `run(estimate: true)`.
+`estimate({canvas, target})` gives the real figure.
 
 ## generate_avatar
 
