@@ -227,7 +227,7 @@ as a file in `scripts/`:
 ```js
 /**
  * @use At the start: make the stages that are on and start the transcription.
- * @param {boolean} [research=true] Find real pictures and capture sites
+ * @param {boolean} [research=true] Find real pictures
  * @param {"en"|"hi"} [language="en"] Transcription language
  * @param {string} topic What the reel is about
  */

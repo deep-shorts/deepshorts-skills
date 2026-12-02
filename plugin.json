@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "deepshorts",
-  "version": "2.0.47",
+  "version": "2.0.48",
   "description": "DeepShorts Studio for coding agents: make information and learning videos (reels, explainers, product demos, tutorials) on a DeepShorts canvas, with the skill that teaches each tool and the MCP connection.",
   "author": {
     "name": "DeepShorts",

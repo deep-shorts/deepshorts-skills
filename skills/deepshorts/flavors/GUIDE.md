@@ -2,7 +2,7 @@
 name: flavors
 description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a session - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, session_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "36"
+  version: "37"
 ---
 
 # Running a flavor
@@ -97,8 +97,8 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
   Your run of it never sends: it's a draft a person sends in the app, whatever its time.
   Read `posting` before you write it.
 - Two tool tags aren't recipes: **web search** (`ds://tool/web-search`) means search the web
-  at that step (your own search first, else `web_search` and `web_scrape`: see `research`), with
-  `web_look` for how a page looks, and nothing to set; **agents**
+  at that step (your own search first, else `web_search` and `web_scrape`: see `research`), and
+  nothing to set; **agents**
   (`ds://tool/agents`) means hand that step to an agent node with `agent_start` (its `model`
   from the tag when one is set), then `agent_wait`.
 - What the person says in this session comes first, then the flavor, then any skill.
@@ -219,7 +219,7 @@ canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", par
 ## Checkpoints
 
 The page names the stops where the person approves before money is spent on what follows
-(typically the script before the voice, and the plan before captures). Every checkpoint counts:
+(typically the script before the voice). Every checkpoint counts:
 
 - Prepare first: the node to approve is written and readable.
 - Ask in your own window, with the node's link and the cost of what comes next:

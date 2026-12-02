@@ -2,7 +2,7 @@
 name: canvas
 description: How a DeepShorts session's canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), node_find, node_frames, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "36"
+  version: "37"
 ---
 
 # The canvas
@@ -333,7 +333,7 @@ isn't a target. Each node is counted once, with the inputs it needs that aren't 
 | Image, video, music, sound | From the model, size and seconds |
 | Speech | From its words; words linked from another node count as 600 characters, whatever they are |
 | Captions, lip sync, background removal | As 60 seconds, whatever the length is |
-| A render, an agent, a page capture | 0: charged by use, so say "plus the render" (our web search is charged as you call it) |
+| A render, an agent | 0: charged by use, so say "plus the render" (our web search is charged as you call it) |
 
 - Ask once the plan is placed, when the person asks, gave a budget, or the drafts hold several
   videos. Again only when the plan changes. A small run needs none: its answer has `credits`.
