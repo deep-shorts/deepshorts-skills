@@ -1,6 +1,6 @@
 ---
 name: video
-description: Making video on a DeepShorts canvas - the generate_video recipe (gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini) and its modes from text, start and end images, references, a video to edit; applying a Media style skill; durations, aspect ratios, resolutions and native audio; talking avatars with generate_avatar (kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v); and the extract_audio and remove_background recipes. Read before placing your first video or avatar recipe.
+description: Making video on a DeepShorts canvas - the generate_video recipe (gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini) and its modes from text, start and end images, references, a video to edit; applying a Media style skill; durations, aspect ratios, resolutions and native audio; talking avatars with generate_avatar (kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v); and the remove_background recipe. Read before placing your first video or avatar recipe.
 metadata:
   version: "9"
 ---
@@ -112,7 +112,6 @@ first (see `speech`) and link it.
 
 | Recipe | Line | Use |
 |---|---|---|
-| `extract_audio` | `<audio name="audio" tool="extract_audio" video={@inputs.video} />` | The sound of a video, for transcription or a cleaner mix |
 | `remove_background` | `<video name="speaker_cut" tool="remove_background" model="robust_video_matting" url={@inputs.video} output_type="alpha-mask" />` | The speaker without their background (a talking head over b-roll or a graphic). `output_type` green-screen (default) or alpha-mask; `trim_before`, `trim_after` in seconds. A flavor tags it as `ds://tool/background-removal`, its `output_type` set or yours |
 | `extract_frame` | see `image` | A still of a clip |
 

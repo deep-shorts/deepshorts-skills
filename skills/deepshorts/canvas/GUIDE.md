@@ -56,8 +56,7 @@ it. `upload_media`, `canvas_changes` and the session tools exist over MCP only.
 <stage name="Input" id="st_k3f9qm2t">
   <input name="inputs" id="n_b2m6t9xk" fields="video, topic, voice" state="ready" v="1" />
   <group name="Source" id="g_7cy1eawb">
-    <audio name="audio" id="n_c5r8w3ae" tool="extract_audio" video={@inputs.video} state="ready" v="1" />
-    <caption name="transcript" id="n_d7q4h2yn" tool="transcribe" model="scribe_v2" url={@audio} language="hi" state="ready" v="1" />
+    <caption name="transcript" id="n_d7q4h2yn" tool="transcribe" model="scribe_v2" url={@inputs.video} language="hi" state="ready" v="1" />
   </group>
 </stage>
 <stage name="Script" id="st_m4q8z2rw">

@@ -129,7 +129,6 @@ recipe.
 | `lipsync` | `<json name="narration_lipsync" tool="lipsync" model="rhubarb" url={@narration} text={@script} />` |
 | `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` |
 | `remove_background` | `<video name="speaker_cut" tool="remove_background" model="robust_video_matting" url={@inputs.video} output_type="alpha-mask" />` |
-| `extract_audio` | `<audio name="audio" tool="extract_audio" video={@inputs.video} />` |
 | `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` |
 | `agent` | `<text name="analysis" tool="agent" agent="research" task="…" inputs={[@transcript]} />` |
 | `gate` | `<input name="cover_pick" tool="gate" question="…" options={["Bold", "Calm"]} />` |

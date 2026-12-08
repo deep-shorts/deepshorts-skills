@@ -160,7 +160,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `canvas` | Always, first: `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
 | `flavors` | Running a flavor, before reading one (and `session_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
-| `video` | The `generate_video`, `generate_avatar`, `extract_audio` and `remove_background` recipes |
+| `video` | The `generate_video`, `generate_avatar` and `remove_background` recipes |
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
 | `music-and-sound` | The `generate_music` and `generate_sound` recipes |
@@ -288,7 +288,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `lipsync` | JSON | rhubarb |
 | `upscale_image` | Image | recraft-crisp-upscale |
 | `remove_background` | Video | robust_video_matting |
-| `extract_audio`, `extract_frame`, `gate` | Audio, Image, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it with `only: "video"` | One engine: no `model` |
+| `extract_frame`, `gate` | Image, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it with `only: "video"` | One engine: no `model` |
 | `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
 | `agent` | Its report | Optional: claude-opus-5-5, claude-sonnet-5-5, gemini-4-neon, gemini-4-hydrogen, gemini-4-argon, gemini-3.1-pro, gemini-3.8-flash, gpt-oss-120b, kimi-k3 (default claude-sonnet-5-5) |
 

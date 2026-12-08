@@ -219,7 +219,7 @@ A model's media setting takes a Library item **directly**, in quotes, with no no
 `reference_images={[@hero, "ds://library/li_m4q8z2rw"]}`, `start_image="ds://library/li_p2k8x4wd"`.
 The field's nodes come first, then its items; both count toward the model's limit. An item that is gone
 (deleted, or not this team's or Global) is refused when the edit or the run comes in: pick another. A
-built-in tool's input (render, extract_audio, cut, agent…) takes nodes only, so place the item there.
+built-in tool's input (render, extract_frame, cut, agent…) takes nodes only, so place the item there.
 
 A placed Library node is linked like any node; the recipe uses the item's file:
 

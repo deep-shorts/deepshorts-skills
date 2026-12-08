@@ -255,8 +255,8 @@ runs, then wait for it and read what came back before the next part (`canvas` sk
 For a part done with `canvas_edit`, a script's `canvas.add(...)` as a line:
 
 ```text
-canvas.add("caption", {group: "Source", name: "transcript", recipe: {tool: "transcribe", model: "scribe_v2", settings: {url: "@n_c5r8w3ae"}}})
-→ '    <caption name="transcript" tool="transcribe" model="scribe_v2" url={@audio} />'   (anchored after @audio in Source)
+canvas.add("caption", {group: "Source", name: "transcript", recipe: {tool: "transcribe", model: "scribe_v2", settings: {url: "@n_b2m6t9xk.video"}}})
+→ '    <caption name="transcript" tool="transcribe" model="scribe_v2" url={@inputs.video} />'   (the first line in Source)
 ```
 
 ## A worked run: "EV price breakdown"
@@ -265,7 +265,7 @@ Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice,
 
 ```text
 1. node_read the inputs node (its id from the view); skill_get the tagged brand guide and caption style.
-2. canvas_edit (Source): extract_audio from {@inputs.video}, transcribe it (scribe_v2, language="hi"), run: true.
+2. canvas_edit (Source): transcribe {@inputs.video} directly (scribe_v2, language="hi"), run: true.
 3. web_search / web_scrape the on-road price and loan rates; write @research with sources (see research).
 4. node_write name "script" (context: the research and transcript nodes' ids); checkpoint: the script.
 5. canvas_edit (Voice, Visuals): generate_speech with voice_id {@voice}, text {@script}, and
