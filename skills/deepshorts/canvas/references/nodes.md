@@ -57,7 +57,7 @@ Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromV
 
 ## Files from the web: fromUrl
 
-- http or https, an image, video or audio file (not a web page), up to 500 MB, answering within
+- http or https, an image, video or audio file (not a web page), up to 2 GB, answering within
   40 s. A link already ours is kept without a copy. It costs no credits.
 - `[INVALID] fromUrl is a web page, not a file: use web_scrape, or give the image link.`
 - Bring in a file you found (an image search result, a link the person pasted) before you build
@@ -71,7 +71,7 @@ upload_media({canvas: "s_k3f9qm2t", contentType: "video/mp4", sizeBytes: 4810000
 ```
 
 1. Get the exact size in bytes and the type: `image/png`, `image/jpeg`, `image/webp`,
-   `video/mp4`, `video/quicktime`, `video/webm`, `audio/mpeg`, `audio/wav`, `audio/mp4`. Up to 500 MB.
+   `video/mp4`, `video/quicktime`, `video/webm`, `audio/mpeg`, `audio/wav`, `audio/mp4`. Up to 2 GB.
 2. PUT the bytes to `url` with exactly the `headers` given, before `expiresAt`:
    `curl -X PUT -H "Content-Type: video/mp4" --data-binary @take2.mp4 "<url>"`.
 3. `node_write({canvas, name: "input_video", group: "Source", fromUpload: "up_t5w9k2md"})`.

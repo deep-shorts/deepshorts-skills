@@ -300,7 +300,7 @@ the newest 10). Write it with `node_write`, from exactly one source:
 |---|---|
 | `content` | The whole text or JSON (a new script) |
 | `edits` | Exact `{old, new}` changes inside a text (copied from `node_read`), or JSON Patch on a JSON node |
-| `fromUrl` | A public image, video or audio link, copied in (≤500 MB, answering within 40 s). Its kind is what the file is, by its own bytes: a link with no extension or a generic type works; a web page is refused |
+| `fromUrl` | A public image, video or audio link, copied in (≤2 GB, answering within 40 s). Its kind is what the file is, by its own bytes: a link with no extension or a generic type works; a web page is refused |
 | `fromUpload` | An `upload_media` id, once its bytes are PUT |
 | `fromVersion` | An older version, to go back |
 | `outputs` | A timeline's or a motion graphic's outputs (its render settings by name), the whole map, with `node` alone: no `baseVersion`, no version made (`editor`, "Outputs"; `graphics`, "Looking and rendering") |

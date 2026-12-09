@@ -26,7 +26,7 @@ version only. Leave out drafts, failed nodes and what nothing uses, unless asked
 
 | Old node | Here |
 |---|---|
-| `image`, `video`, `audio` | `node_write({canvas, name, group, fromUrl: "<media.url>"})`: copied in, free, up to 500 MB |
+| `image`, `video`, `audio` | `node_write({canvas, name, group, fromUrl: "<media.url>"})`: copied in, free, up to 2 GB |
 | `text` | `node_write`, `kind: "text"` |
 | `json` | `kind: "json"`; a `segments` view has the same shape: `schema: "segments"` |
 | `captions` of a video | `kind: "caption"`, the JSON as it is (`{text, duration, words: [{word, start, end}]}`, seconds); each word gets its id |
