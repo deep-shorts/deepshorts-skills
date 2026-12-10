@@ -15,11 +15,27 @@ pick. Times are typical per clip; "extra" settings are passed straight to the pr
 | `seedance-2.0` | ~150 s | `start_image`, `end_image`, `reference_images` ≤9, `reference_videos` ≤3, `reference_audios` | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9, 9:21 | 480p, 720p (default), 1080p, 4k | 4 to 15 | `generate_audio`, `seed` |
 | `seedance-2.0-fast` | ~90 s | as Seedance 2.0 | as Seedance 2.0 | 480p, 720p (default) | 4 to 15 | as Seedance 2.0 |
 | `seedance-2.0-mini` | ~60 s | as Seedance 2.0 | as Seedance 2.0 | 480p, 720p (default) | 4 to 15 | as Seedance 2.0 |
+| `seedance-2.5` | ~180 s | `start_image`, `end_image`, `reference_images` ≤30, `reference_videos` ≤10, `reference_audios` ≤10 | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 | 480p, 720p (default), 1080p, 4k | 4 to 30 | `generate_audio` (default on), `seed` |
+| `minimax-h3` | ~120 s | `start_image`, `end_image`, `reference_images` ≤9, `reference_videos` ≤3 (15 s in all), `reference_audios` ≤3 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 768p, 2K (default) | 4 to 15 | `generate_audio` (default on) |
+| `happywan` | ~90 s | `start_image`, `end_image`, `reference_images` ≤50, `reference_videos` ≤10, `reference_audios` ≤10 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 480p, 720p (default), 1080p | 2 to 45 | `task`: generate (default), edit, extend (both need one `reference_videos`); `generate_audio` (default on), `seed` |
 
 `prompt` is required on every generate_video model.
 
+Some settings are served by one provider only, so they narrow where a clip can run; a mix no
+provider makes is refused before anything is charged ("Seedance 2.5 can't make 1080p with … on
+any provider"): pick another value or another model.
+
+- `seedance-2.5`: 1080p and 4k come from different providers, both fine on their own. A start or
+  end frame doesn't mix with references on one of them; keep frames and references apart.
+- `minimax-h3`: 768p, 4 s, and audio off are each served by one provider, so 768p with audio
+  off is refused.
+- `happywan`: a `seed` narrows it to one provider. A start or end frame doesn't mix with
+  references; `edit` and `extend` need exactly the clip in `reference_videos`.
+
 Rough price order, cheapest first, per second at 720p: veo-3.1-lite, gemini-omni-1.2-flash,
-seedance-2.0-mini, veo-3.1-fast, seedance-2.0-fast, kling-v3, seedance-2.0, veo-3.1. Native
+seedance-2.0-mini, happywan, veo-3.1-fast, minimax-h3 (at 2K), seedance-2.0-fast, seedance-2.0,
+seedance-2.5, kling-v3, veo-3.1. HappyWan and MiniMax H3 also bill each second of a
+reference video. Native
 audio raises the price on Veo and Kling; a 4K clip costs the most and asks for consent. The
 `estimate({canvas, target})` gives the real figure.
 
