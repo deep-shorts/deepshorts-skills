@@ -1,6 +1,6 @@
 ---
 name: image
-description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2 and seedream-4, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Media style skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
+description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2 and seedream-4, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Media style skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
 metadata:
   version: "6"
 ---
@@ -21,10 +21,10 @@ still.
 |---|---|
 | `prompt` | Required. Words with tags to other nodes' text in braces, filled when the run starts: `prompt="Watercolor, soft light. {@prompts.scene_1}, wide shot."`. A whole link still reads: `prompt={@prompts.scene_1}` |
 | `aspect_ratio` | `9:16` for reels and Shorts, `16:9` for YouTube and slides, `1:1` or `4:5` for feed posts. Each model has its own list |
-| `resolution` | `1K`, `2K`, `4K` (Flash also `512`). Left out: the model's default |
+| `resolution` | `1K`, `2K`, `4K` (Flash also `512`, Nano Banana 3 also `8K`). Left out: the model's default |
 | `reference_images` | Image nodes and Library images, nodes first: `{[@hero, "ds://library/li_m4q8z2rw"]}` (a Library item by its id, no node placed). Both count: Gemini up to 14, Seedream up to 10. Any other file: `upload_media`, then link its node; a web link is refused |
 | `quality` | GPT Image models: `low`, `medium` (default), `high` |
-| `background` | `gpt-image-2` only: `auto` or `opaque`. No model makes a transparent background yet: for a cut-out, make it on a plain background |
+| `background` | `gemini-nano-banana-3`: `auto`, `opaque` or `transparent` (a cut-out PNG). `gpt-image-2`: `auto` or `opaque` only |
 
 A setting the model doesn't take is refused before the Draft exists, naming the allowed values.
 Every model's list: `references/models.md`.
@@ -35,6 +35,7 @@ Every model's list: `references/models.md`.
 |---|---|
 | The default: quality, legible text, product shots, many references | `gemini-3-pro-image` |
 | Many quick drafts, `512` previews, very wide or tall banners (`4:1`, `1:8`) | `gemini-3.1-flash-image` |
+| The cheapest Google image; up to `8K`; a transparent background (stickers, cut-out products, logos) | `gemini-nano-banana-3` |
 | Fast everyday images from OpenAI | `gpt-image-2.6-flare` |
 | Precise edits to an image across several rounds | `gpt-image-2.6-sunburst` |
 | Text in the image | `gpt-image-2` |
@@ -95,7 +96,7 @@ skill_get({skill: "flat-finance"})                     → its Prompt template, 
 
 | Recipe | Line | Use |
 |---|---|---|
-| `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` | A sharper, larger copy of a finished image (a thumbnail, a 4K frame) |
+| `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` | A sharper, larger copy of a finished image (a thumbnail, a 4K frame). `gemini-nano-banana-3-upscale` with `resolution="2K"`, `"4K"` or `"8K"` picks the size |
 | `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` | One frame of a video as an image: a start image for the next clip, a thumbnail, something to look at or draw boxes on. `at_ms` is from the clip's start, before its `durationMs` |
 
 ## Looking at results

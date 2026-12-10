@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.51. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.52. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -278,7 +278,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 
 | Recipe | Makes | Models, first one first |
 |---|---|---|
-| `generate_image` | Image | gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4 |
+| `generate_image` | Image | gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4 |
 | `generate_video` | Video | gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini |
 | `generate_avatar` | Video | kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v |
 | `generate_speech` | Audio | eleven_v4, eleven_v3, eleven_multilingual_v2, eleven_flash_v2_5, sonic-3.6, bulbul:v3, gemini-3.8-flash-tts |
@@ -286,7 +286,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `generate_sound` | Audio | elevenlabs-sound-effects |
 | `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v2, whisper-1 |
 | `lipsync` | JSON | rhubarb |
-| `upscale_image` | Image | recraft-crisp-upscale |
+| `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale |
 | `remove_background` | Video | robust_video_matting |
 | `extract_frame`, `gate` | Image, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it with `only: "video"` | One engine: no `model` |
 | `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
