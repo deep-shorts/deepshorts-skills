@@ -1,6 +1,6 @@
 ---
 name: image
-description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2 and seedream-4, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Media style skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
+description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro, flux-3.1 and flux-3-klein, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Media style skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
 metadata:
   version: "6"
 ---
@@ -21,9 +21,10 @@ still.
 |---|---|
 | `prompt` | Required. Words with tags to other nodes' text in braces, filled when the run starts: `prompt="Watercolor, soft light. {@prompts.scene_1}, wide shot."`. A whole link still reads: `prompt={@prompts.scene_1}` |
 | `aspect_ratio` | `9:16` for reels and Shorts, `16:9` for YouTube and slides, `1:1` or `4:5` for feed posts. Each model has its own list |
-| `resolution` | `1K`, `2K`, `4K` (Flash also `512`). Left out: the model's default |
-| `reference_images` | Image nodes and Library images, nodes first: `{[@hero, "ds://library/li_m4q8z2rw"]}` (a Library item by its id, no node placed). Both count: Gemini up to 14, Seedream up to 10. Any other file: `upload_media`, then link its node; a web link is refused |
-| `quality` | GPT Image models: `low`, `medium` (default), `high` |
+| `resolution` | `1K`, `2K`, `4K` (Flash also `512`; FLUX models also steps between, such as `1.5K`, about 2 megapixels). Left out: the model's default |
+| `reference_images` | Image nodes and Library images, nodes first: `{[@hero, "ds://library/li_m4q8z2rw"]}` (a Library item by its id, no node placed). Both count: Gemini up to 14, Seedream, FLUX 3.1 and FLUX.3 Klein up to 10, FLUX.2 Pro up to 8. Any other file: `upload_media`, then link its node; a web link is refused |
+| `quality` | GPT Image models: `low`, `medium` (default), `high`; `gpt-image-2.5-sunburst` also `xhigh` and `max` |
+| `mode` | `flux-3.1`: `quality` (default) or `fast` (quicker, about half the price) |
 | `background` | `gemini-nano-banana-3`: `auto`, `opaque` or `transparent` (a cut-out PNG). `gpt-image-2`: `auto` or `opaque` only |
 
 A setting the model doesn't take is refused before the Draft exists, naming the allowed values.
@@ -40,8 +41,12 @@ Every model's list: `references/models.md`.
 | Precise edits to an image across several rounds | `gpt-image-2.6-sunburst` |
 | Text in the image | `gpt-image-2` |
 | The cheapest good image; editing one image while keeping it recognisable | `seedream-4` |
+| The most detail OpenAI gives: dense layouts, a hero image (`quality="xhigh"` or `"max"`) | `gpt-image-2.5-sunburst` |
+| Photoreal images and edits from several references (up to 8) | `flux-2-pro` |
+| The newest FLUX: fine detail and typography up to `4K`, up to 10 references, a `fast` mode | `flux-3.1` |
+| The cheapest image of all: drafts and many variations | `flux-3-klein` |
 
-Images take 15 to 45 seconds each and always come back running: place the set, run it, wait
+Images take 5 to 45 seconds each and always come back running: place the set, run it, wait
 `checkAfterSeconds`, then `run_status`.
 
 ## A set of scene images
