@@ -1,6 +1,6 @@
 ---
 name: video
-description: Making video on a DeepShorts canvas - the generate_video recipe (gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini, seedance-2.5, minimax-h3, happywan) and its modes from text, start and end images, references, a video to edit; applying a Media style skill; durations, aspect ratios, resolutions and native audio; talking avatars with generate_avatar (kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v); and the remove_background recipe. Read before placing your first video or avatar recipe.
+description: Making video on a DeepShorts canvas - the generate_video recipe (gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini, seedance-2.5, minimax-h3) and its modes from text, start and end images, references, a video to edit; applying a Media style skill; durations, aspect ratios, resolutions and native audio; talking avatars with generate_avatar (kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v); and the remove_background recipe. Read before placing your first video or avatar recipe.
 metadata:
   version: "10"
 ---
@@ -26,8 +26,7 @@ set, run them together, and do other work while they render.
 | `start_image` + `end_image` | From one frame to another (a before and after, a transition) |
 | `reference_images`, `reference_videos` | A character, product or style held across the clip |
 | `video` | Edit a video (Omni): "make the background a Mumbai street at night" |
-| `task="edit"` or `"extend"` + one `reference_videos` | Edit or continue a video (HappyWan) |
-| `reference_audios` | Motion and timing guided by audio (Seedance, MiniMax H3, HappyWan) |
+| `reference_audios` | Motion and timing guided by audio (Seedance, MiniMax H3) |
 
 With `start_image` set, most models follow the image's shape; still set `aspect_ratio` to match.
 Media settings take node links first (see `canvas` "Inputs"). A timeline's render is a video too:
@@ -46,7 +45,6 @@ link `@edit.video` (`video={@edit.video}`), never the timeline itself.
 | Seedance up to 720p, cheaper | `seedance-2.0-fast`, then `seedance-2.0-mini` (the cheapest) |
 | Top quality from references (up to 30 images, 10 videos, 10 audio), one take up to 30 s, 4K | `seedance-2.5` |
 | Sharp 2K for little: about a third of Veo's 720p price a second | `minimax-h3` |
-| The cheapest a second; one long take up to 45 s; edit or extend a video (`task`) | `happywan` |
 
 Limits per model (durations, resolutions, references): `references/models.md`.
 
@@ -54,9 +52,9 @@ Limits per model (durations, resolutions, references): `references/models.md`.
 
 - **`duration_seconds`**: Veo takes 4, 6 or 8 (only 8 with `reference_images`); Kling and Omni 3
   to 15 (an Omni edit keeps its clip's length, so leave it out); Seedance 2.0 4 to 15, Seedance
-  2.5 4 to 30, MiniMax H3 4 to 15, HappyWan 2 to 45. B-roll
+  2.5 4 to 30, MiniMax H3 4 to 15. B-roll
   under a voice is usually 4 to 6 s a shot; plan the clip to the line it covers.
-- **`generate_audio`**: on by default for Veo, Kling, Seedance, MiniMax H3 and HappyWan. Set `generate_audio={false}`
+- **`generate_audio`**: on by default for Veo, Kling, Seedance and MiniMax H3. Set `generate_audio={false}`
   whenever a voice-over or music goes under it: the clip's own sound would fight it, and on Veo
   it doubles the price.
 - **`resolution`**: 720p is the default and enough for most reels; 1080p for a hero shot. A 4K

@@ -173,7 +173,7 @@ Unsorted, before its groups). A `<group>` line outside any
 | `[INVALID] Line 12: reference_images takes images; @script is a text node.` | Link a node of the right kind |
 | `[INVALID] Line 9: @scene_3 would use itself through @prompt_3: links can't make a loop.` | Remove the link that closes the loop |
 | `[INVALID] seedance-2.0-fast goes up to 720p.` | Use a value the model takes, or another model |
-| `[INVALID] MiniMax H3 can't make 768p with no generated audio.` | Each setting is fine alone, not together: change one of those named, or pick another model |
+| `[INVALID] MiniMax H3 can't make 768p without generated audio.` | Each setting is fine alone, not together: change one of those named, or pick another model |
 | `[INVALID] @clip: Veo 3.1 on openrouter can't take 1 reference image.` | That provider (or every provider, with no `on`) takes fewer links with these settings: remove a link, change the setting named, or pick another model |
 | `[STALE] Read the session first.` | `canvas_view` the canvas, then send the same edits |
 | `[CHANGED] Sumeet changed @scene_4 · prompt just now.` (with `conflicts`, `headline`, `lines`, `patch`) | Someone changed the same thing since you read; nothing landed. Read the conflicts (who, the value now), decide: keep theirs, or edit again on top of theirs (you have now read up to its `rev`). After 3 refusals on the same field, stop and tell the person |

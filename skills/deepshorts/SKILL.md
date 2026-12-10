@@ -279,7 +279,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | Recipe | Makes | Models, first one first |
 |---|---|---|
 | `generate_image` | Image | gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro, flux-3.1, flux-3-klein |
-| `generate_video` | Video | gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini, seedance-2.5, minimax-h3, happywan |
+| `generate_video` | Video | gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini, seedance-2.5, minimax-h3 |
 | `generate_avatar` | Video | kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v |
 | `generate_speech` | Audio | eleven_v4, eleven_v3, eleven_multilingual_v2, eleven_flash_v2_5, sonic-3.6, bulbul:v3, gemini-3.8-flash-tts |
 | `generate_music` | Audio | music_v2 |
