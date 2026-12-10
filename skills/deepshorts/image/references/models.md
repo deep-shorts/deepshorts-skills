@@ -24,12 +24,16 @@ Notes:
 - `gpt-image-2` at `quality="high"` is slower and costs more; use it for a hero image, not a
   whole set.
 - A 4K image costs more than 2K on every model; 2K is plenty for a 1080×1920 reel.
+- GPT Image at `4K` in `1:1`, `2:3`, `3:4` or `4:5` (and their turns) comes out a little under 4K,
+  the largest OpenAI makes at that shape (2880×2880 at `1:1`).
 - `background="transparent"` (`gemini-nano-banana-3`) gives a cut-out PNG: a sticker, a
   product or a logo to lay over video.
 - `gpt-image-2.5-sunburst` at `xhigh` or `max` is the most detailed GPT image and the slowest:
   `max` costs about four times `high`. Keep it for a hero image or a dense layout.
 - FLUX sizes go in steps between 1K and 4K: `1.5K` is about 2 megapixels, enough for a reel.
   `flux-2-pro` above 1K and at `5:4`, and `21:9` only at 1K, are each served by one provider.
+- `flux-2-pro` charges each reference image too (about half a 1K image's price each); FLUX 3.1
+  and Klein don't.
 - `flux-3-klein` is the cheapest image (about a cent at 1.5K): drafts and many quick
   variations.
 
