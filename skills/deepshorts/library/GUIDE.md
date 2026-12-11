@@ -287,12 +287,13 @@ node's ··· menu › **Save to Library** (or **Update in Library** for one pla
 tell you "save it", and you call `library_save`.
 
 `library_save` takes `name` for a new item (two items may share a name), or `item: "li_…"` to
-update one of the team's Private items in place: its id, type and role stay, and places that
-already used it keep what they took. Never both. The source is exactly one of:
+update one of the team's Private items in place: its id, type and role stay. A session's graphic
+node keeps the copy it placed; a timeline that uses the item follows its updates. Never both. The
+source is exactly one of:
 
 | Source | Give | Notes |
 |---|---|---|
-| A node | `canvas`, `node` (`v` for another version) | Its Ready version: an image, video, audio, motion graphic, caption style or a timeline's render. An audio node also needs `type`: `music` or `sound-effect`. A graphic is saved as it plays: its code with its current input values as the defaults |
+| A node | `canvas`, `node` (`v` for another version) | Its Ready version: an image, video, audio, motion graphic or caption style, or a timeline's newest render (render it first if it has none). An audio node also needs `type`: `music` or `sound-effect`. A graphic is saved as it plays: its code with its current input values as the defaults |
 | A file the person has | `uploadId` and `type` | `image`, `video`, `music` or `sound-effect`; see below |
 | Graphic code | `code` and `type` | `motion-graphic` or `caption-style`: the `/* graphic {…} */` header, then the code, as `graphics-code` writes it. It is checked before anything is saved |
 | A voice | `provider`, `voiceId` | A new voice needs both; then any of `model`, `language`, `speed`, `instructions`, `settings`, `sampleText`, `description` |
@@ -300,7 +301,14 @@ already used it keep what they took. Never both. The source is exactly one of:
 A **new motion graphic** needs its card, whole or not at all: `description` (what it is and when to
 use it) and `behaviour` (a line each on its timing, voice, background and wrapping), and
 optionally `vibe` (`clean`, `premium`, `tech`, `data`, `playful`, `social` or `paper`). On an
-update, leave them out to keep the item's. On a voice update, give only what changes: fields you
+update, leave them out to keep the item's.
+
+**A card alone:** an item the person saved from the node's menu may have a thin card (no
+description, little behaviour), which leaves other agents nothing to go on. On a motion graphic or
+caption style, `library_save({item, description, behaviour, vibe?})` with no source replaces only
+its card, whole: its code and files stay. A description alone isn't a card.
+
+On a voice update, give only what changes: fields you
 leave out keep their values, and the sample is spoken again only when what the provider hears
 changed.
 
