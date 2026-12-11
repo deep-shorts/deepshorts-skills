@@ -12,7 +12,8 @@ In an installed copy: if a tool refuses something this guide says, see *When som
 The Library holds the team's own files (Private) and DeepShorts' (Global): `image`, `video`,
 `music`, `sound-effect`, `voice`, `caption-style` and `motion-graphic`. Placing an item makes a **Library node**
 on the canvas that uses the item's own file; nothing is copied or charged, and the node is Ready
-at once. Read `canvas` first.
+at once. Read `canvas` first. With several orgs, a tool given an item's id works in that item's
+org; a search, a look or an upload takes `org` (the refusal names the orgs).
 
 | Tool | Does |
 |---|---|

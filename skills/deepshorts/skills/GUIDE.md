@@ -42,7 +42,8 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: 
 ```
 
 - `skill_search` filters by `type`, `query` (words in the name, slug and description) and
-  `scope` (`private`, `global`, `all`). Without `type` it searches every type.
+  `scope` (`private`, `global`, `all`). Without `type` it searches every type. With several
+  orgs, pass `org` (o_…); `skill_get` by id needs none.
 - If several match, show the person the names and descriptions and ask which. If none match,
   say so rather than working from memory.
 - `slug` is the skill's lowercase-hyphen handle, `name` is what people see. `skill_get` takes

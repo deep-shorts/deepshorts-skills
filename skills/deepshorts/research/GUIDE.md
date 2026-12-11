@@ -18,7 +18,7 @@ what you couldn't verify.
 | You have | Use |
 |---|---|
 | Your own web search, a browser, a research tool or MCP | **Yours.** It costs the person no credits |
-| None, or yours failed or ran out | `web_search`, `web_scrape` (credits) |
+| None, or yours failed or ran out | `web_search`, `web_scrape` (credits; with several orgs, `org` says whose) |
 | You are DeepShorts' in-app agent | `web_search`, `web_scrape` |
 
 Either way the findings go in the same research node with their sources (below), and a found

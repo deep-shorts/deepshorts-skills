@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.54. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.55. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -77,6 +77,9 @@ session_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexo
 - **Several orgs** (an agency's clients, say): each listed session names its `org` and
   `orgName`, and `org` narrows the list. `session_create` needs `org` unless the flavor is one
   org's own; when you don't know which, ask the person (the refusal names the orgs).
+  The Library, skill, routine, Calendar and web tools work in an item's own org when given its
+  id (`li_…`, `fl_…`, `rt_…`, `cal_…`), and `skill_get` and `library_save` in the session's when
+  given `canvas`; otherwise pass `org` (o_…, from `session_list`).
 - Share the session's `link` with the person, so they can watch and step in. While `@inputs`
   waits for them its card shows **Needs your input** and the session shows as Needs you: give
   them `form`, then `run_wait` on the Input node (it wakes when they submit), or read `@inputs`
