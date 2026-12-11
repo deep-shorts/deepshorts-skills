@@ -1,8 +1,8 @@
 ---
 name: library
-description: Finding and placing the team's and DeepShorts' Library items on a canvas - images, video, music, sound effects, voices, caption styles (caption style graphics with role caption), motion graphics (a card says how to use one - inputs, layers, behaviour; library_get is its view, the code) and their looks (a graphic's saved input values) - with library_search (by name, or a tagged item's card), library_get, library_use (by id or a random pick) and library_save_look, what a Library node is and how recipes link to it, voices and their providers, items still being prepared, and items removed from the Library. Read before using any library tool, or when the person names their own footage, voice, logo, music or caption style.
+description: Finding and placing the team's and DeepShorts' Library items on a canvas - images, video, music, sound effects, voices, caption styles (caption style graphics with role caption), motion graphics (a card says how to use one - inputs, layers, behaviour; library_get is its view, the code) and their looks (a graphic's saved input values) - with library_search (by name, or a tagged item's card), library_get, library_use (by id or a random pick), library_save_look, library_save and library_upload (saving to the Library when the person asks), what a Library node is and how recipes link to it, voices and their providers, items still being prepared, and items removed from the Library. Read before using any library tool, or when the person names their own footage, voice, logo, music or caption style.
 metadata:
-  version: "18"
+  version: "19"
 ---
 
 # The Library
@@ -20,6 +20,8 @@ at once. Read `canvas` first.
 | `library_get` | One item in full, its **view**: its file and stills, a motion graphic's or caption style graphic's code (`graphic.sourceFile`, to copy), a voice's provider, voice id and settings, a failed item's reason |
 | `library_use` | Places a Library node (a motion graphic or a caption style graphic becomes a graphic node, saved as v1; a motion graphic's look becomes its base with the look's values and element settings): by `item` id, or a random `pick` among Ready items matching a type and words. A motion graphic also takes `inputs` and `overrides` (below) |
 | `library_save_look` | Saves a motion graphic's look, `{name, base, values, elements?}`, Private to the team, only when the person asks (see "Looks") |
+| `library_save` | Saves a node, an upload, graphic code or a voice to the Library, or updates an item, Private to the team, only when the person asks (see "Adding to the Library") |
+| `library_upload` | A one-time link to send a file from the person's computer, before `library_save` (see "Adding to the Library") |
 
 ## Search, then place
 
@@ -275,7 +277,47 @@ from the next run.
 
 ## Adding to the Library
 
-You can't add files, voices or graphics from these tools: people add them in DeepShorts (Library
-› Add). The one thing you can save is a motion graphic's look (`library_save_look`, above), when
-the person asks. A file the person gives you for one session goes on the canvas instead (`upload_media` or
-`node_write(fromUrl)`, see `canvas`).
+Save only when the person asks ("save this", "put it in our Library"). Never save on your own, and
+never to tidy up. A saved item is **Private** to the team, the person its author; saving costs
+nothing. DeepShorts' own (Global) items can't be saved over or changed.
+
+**The usual path for a motion graphic or caption style:** make it on a canvas (`graphics`), give
+the person the session's link, and ask them to check that it plays right. Then they either use the
+node's ··· menu › **Save to Library** (or **Update in Library** for one placed from the Library), or
+tell you "save it", and you call `library_save`.
+
+`library_save` takes `name` for a new item (two items may share a name), or `item: "li_…"` to
+update one of the team's Private items in place: its id, type and role stay, and places that
+already used it keep what they took. Never both. The source is exactly one of:
+
+| Source | Give | Notes |
+|---|---|---|
+| A node | `canvas`, `node` (`v` for another version) | Its Ready version: an image, video, audio, motion graphic, caption style or a timeline's render. An audio node also needs `type`: `music` or `sound-effect`. A graphic is saved as it plays: its code with its current input values as the defaults |
+| A file the person has | `uploadId` and `type` | `image`, `video`, `music` or `sound-effect`; see below |
+| Graphic code | `code` and `type` | `motion-graphic` or `caption-style`: the `/* graphic {…} */` header, then the code, as `graphics-code` writes it. It is checked before anything is saved |
+| A voice | `provider`, `voiceId` | A new voice needs both; then any of `model`, `language`, `speed`, `instructions`, `settings`, `sampleText`, `description` |
+
+A **new motion graphic** needs its card, whole or not at all: `description` (what it is and when to
+use it) and `behaviour` (a line each on its timing, voice, background and wrapping), and
+optionally `vibe` (`clean`, `premium`, `tech`, `data`, `playful`, `social` or `paper`). On an
+update, leave them out to keep the item's. On a voice update, give only what changes: fields you
+leave out keep their values, and the sample is spoken again only when what the provider hears
+changed.
+
+```text
+library_save({canvas: "s_k3f9qm2t", node: "n_c4v8r2pa", name: "Launch cover"})
+→ {id: "li_q7m3x9ta", type: "image", scope: "private", name: "Launch cover", status: "ready", link: "https://deepshorts.ai/library/?item=li_q7m3x9ta", …}
+```
+
+**A file on the person's computer:** `library_upload({contentType: "audio/mpeg", sizeBytes: 3400000})`
+(no session needed, up to 2 GB; PNG, JPEG, WebP, MP4, QuickTime, WebM, MP3, WAV or M4A) answers
+`{uploadId, url, method: "PUT", headers, expiresAt}`. PUT the file's bytes to `url` with exactly
+those headers before it expires, then `library_save({uploadId, type, name})`.
+
+**You never delete.** There is no delete tool. Give the person the answer's `link`: they open the
+item in the Library and rename or delete it there. Do the same when they ask you to remove or
+undo a save.
+
+If a tool refuses (`[NOT_READY] @cover has no Ready version to save yet.`), fix what it names and
+try again. A file the person gives you for one session only goes on the canvas instead
+(`upload_media` or `node_write(fromUrl)`, see `canvas`).

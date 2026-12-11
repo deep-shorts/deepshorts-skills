@@ -350,5 +350,10 @@ the value to `v.captions({ style })` as it is. A look whose base is gone is refu
 the look (leave `look` out). Keywords are never part of a look: set them on the track. If
 `baseMissing` is true, the base is gone: pick another style.
 
+To keep a caption style you wrote in the Library, only when the person asks: give them the session's
+link to check it, then they use the node's ··· menu › Save to Library, or tell you to save it
+(`library_save`, see `library`, "Adding to the Library"). You never delete one: give the person the
+item's `link`.
+
 The captions editor's own tools (`caption_*`) come with the captions editor; until then, captions
 are placed and styled in the timeline (see `editor`).

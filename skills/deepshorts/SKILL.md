@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.52. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.53. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -164,7 +164,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
 | `music-and-sound` | The `generate_music` and `generate_sound` recipes |
-| `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look) |
+| `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look), `library_save` and `library_upload` (saving to the Library, only when asked) |
 | `research` | Any web research (your own search first; `web_search`, `web_scrape`); keeping findings with their sources |
 | `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), the `lipsync` recipe |
 | `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`, and `doc_script` for bulk edits; rendering one into its own version with its captions (`run` with `only: "video"`, its outputs with `node_write`: a GIF, an mp3, another size or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |

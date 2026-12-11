@@ -56,7 +56,7 @@ lowest level that does the job:
 | Level | Changes | How |
 |---|---|---|
 | 1. **Inputs** | How it moves and which variant plays: Style, By, From, Speed, an amount of the motion (strength, depth, wobble) | `library_use` takes `inputs`; on a timeline, the clip's `inputs` (`editor`) |
-| 2. **Elements** | A layer's words or rows, its type, its box, its place, size and turn, or hiding it (the kinds below) | `library_use` takes `overrides` by layer name; on a timeline, the clip's `set` (`editor`). A **look** (`library`, "Looks") keeps a graphic's input values and element styling (never words) as its own item; save one with `library_save_look` only when the person asks. A look's styling sits under what a clip sets itself |
+| 2. **Elements** | A layer's words or rows, its type, its box, its place, size and turn, or hiding it (the kinds below) | `library_use` takes `overrides` by layer name; on a timeline, the clip's `set` (`editor`). A **look** (`library`, "Looks") keeps a graphic's input values and element styling (never words) as its own item; save one with `library_save_look` only when the person asks. To keep a finished graphic itself in the Library, see `library`, "Adding to the Library". A look's styling sits under what a clip sets itself |
 | 3. **Code** | Anything else: a new move, a new piece, a new layout. Only you; a person uses levels 1 and 2 | Copy it: `library_get` gives `graphic.sourceFile`; write that source into a new graphic node with `source.replace`, then change it with `source.edit` |
 
 Never copy a graphic to change a colour, a word or a speed: that is level 1 or 2. Never change a
