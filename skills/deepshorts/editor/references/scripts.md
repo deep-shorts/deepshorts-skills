@@ -34,11 +34,11 @@ function render({ video, kit, params, log }) {
 - No network, files or clock, at most 10 s: a script that runs over is stopped ("The script ran
   over 10 s: split it into parts."). `Math.random()` and `new Date()` are seeded, so a rerun
   gives the same change.
-- `kit.node('name')` reads a node of the session (below); a file can also be named by its ref
+- `kit.node('name')` reads a node of the canvas (below); a file can also be named by its ref
   (`ds://node/<id>@<version>`, the media `doc_print` lists).
 - A thrown error comes back with your line number; nothing lands.
 
-## Reading the session's nodes: `kit.node`
+## Reading the canvas's nodes: `kit.node`
 
 `kit.node('name')` reads a node at its current version, and every clip made from it points at
 that version (`ds://node/<id>@<version>`), so a newer version later doesn't move the edit.
@@ -99,7 +99,7 @@ A narrated video (a voice-over, no recording with a picture): the voice is sound
 first from 0, the last to the voice's end), its visual full frame and silent, and the voice plays
 whole on a Voice track. `source()` is still called, only so the captions know the words. The
 voice carries its captions (`captions` on its recipe), so it gives its own `words`; an old
-session's voice with a Caption node beside it reads that node's instead (`kit.node('voice_words')`):
+canvas's voice with a Caption node beside it reads that node's instead (`kit.node('voice_words')`):
 
 ```js
 function render({ video, kit, log }) {

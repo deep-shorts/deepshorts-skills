@@ -86,7 +86,7 @@ it's made when a node first lands in it and goes when its last node leaves; it c
 moved or deleted, no group can be called Unsorted (`Unsorted is kept for the nodes with no group:
 pick another name.`), and it counts toward no limit. A node line straight inside `<canvas>` is
 refused (`<text> goes inside a <stage>: straight in (the stage's Unsorted), or in a <group> there.`).
-Names: a stage's is 1 to 40 characters, unique in the session. A session holds a limited number of
+Names: a stage's is 1 to 40 characters, unique in the canvas. A canvas holds a limited number of
 stages and groups; when an add is refused for that, merge two first.
 
 **Links.** A link names the node by its name (`{@script}`, `{@script.scenes[1]}`). It is stored by

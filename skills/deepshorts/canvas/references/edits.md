@@ -123,7 +123,7 @@ A stage is one step of the work, a group is one kind of thing inside it. **One s
 named by what happens there (Input, Research, Analysis, Planning, Assets, Edit, Publish…); one
 group per kind of thing inside a step (by source, by asset type, by scene).** Add a stage (a short
 plain name) before you put anything in it; add a step in the middle only when the work needs it,
-never a new session.
+never a new canvas.
 
 Stage and group lines match by `id`, as node lines do. A new line has no `id`; an `id` on the canvas
 is that stage or group, so a changed name is a rename and where the line sits is where it goes.
@@ -136,7 +136,7 @@ edits: [{old: '<stage name="Publish" id="st_q9v4b6ne" groups="0" />',
 → applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
 ```
 
-The first edit in an empty session is anchored on `</canvas>` (an empty canvas prints only its `<canvas …>` line and `</canvas>`):
+The first edit in an empty canvas is anchored on `</canvas>` (an empty canvas prints only its `<canvas …>` line and `</canvas>`):
 
 ```text
 edits: [{old: '</canvas>',
@@ -158,7 +158,7 @@ Unsorted, before its groups). A `<group>` line outside any
   `canvas.stage("Assets").move({ to: 2 })`, `canvas.group("Visuals").move({ stage: "Assets", to: 1 })`.
 - **Delete**: a stage must have no groups and a group no nodes. Delete the inner lines in the same
   call (or move them out first).
-- A session holds a limited number of stages and groups. When an add is refused for that, merge two
+- A canvas holds a limited number of stages and groups. When an add is refused for that, merge two
   first: move the nodes and groups of one into another, delete the empty one, and add again.
 
 ## Refusals and the fix
@@ -175,7 +175,7 @@ Unsorted, before its groups). A `<group>` line outside any
 | `[INVALID] seedance-2.0-fast goes up to 720p.` | Use a value the model takes, or another model |
 | `[INVALID] MiniMax H3 can't make 768p without generated audio.` | Each setting is fine alone, not together: change one of those named, or pick another model |
 | `[INVALID] @clip: Veo 3.1 on openrouter can't take 1 reference image.` | That provider (or every provider, with no `on`) takes fewer links with these settings: remove a link, change the setting named, or pick another model |
-| `[STALE] Read the session first.` | `canvas_view` the canvas, then send the same edits |
+| `[STALE] Read the canvas first.` | `canvas_view` the canvas, then send the same edits |
 | `[CHANGED] Sumeet changed @scene_4 · prompt just now.` (with `conflicts`, `headline`, `lines`, `patch`) | Someone changed the same thing since you read; nothing landed. Read the conflicts (who, the value now), decide: keep theirs, or edit again on top of theirs (you have now read up to its `rev`). After 3 refusals on the same field, stop and tell the person |
 | `[CHANGED] Sumeet changed @scene_2 just now.` (a node your `new` names) | The name may mean another node now (renamed or added since you read): read the view again, check the link, then edit |
 | ``[INVALID] Line 11: @scene_1 has run: change its recipe with a run (`run: true`), or it stays as v2 made it.`` | Send the same edits with `run: true`, or leave the recipe as it is |

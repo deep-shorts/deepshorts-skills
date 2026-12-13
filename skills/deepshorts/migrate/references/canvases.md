@@ -1,4 +1,4 @@
-# Old canvases into sessions
+# Old canvases into new ones
 
 Part of the `migrate` guide. Read `canvas` first; `graphics` and `editor` before those parts.
 
@@ -19,7 +19,7 @@ version only. Leave out drafts, failed nodes and what nothing uses, unless asked
 
 ## Make it
 
-1. `session_create({title})`, the canvas's title.
+1. `canvas_create({title})`, the canvas's title.
 2. One `canvas_script`: stages (`Source`, `Assets`, `Edit`, or what fits) and in them the old groups, by
    label, each group's context as its `note`.
 3. The nodes, under their old names:

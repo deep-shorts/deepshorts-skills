@@ -44,10 +44,10 @@ is fixed to the call's time.
 | `canvas.agent(skill, {name, task, group?, stage?, inputs?, grants?})` | An agent node (tool `agent`), in `group`; left out, in the group "Agents" when there is one, else in the Unsorted of `stage` (or the first stage) |
 
 Groups and stages are never made on the fly. A name that isn't there is refused (`There's no group
-called Visuals: add it first, like canvas.addGroup("Visuals", { stage }).`); a new session has
+called Visuals: add it first, like canvas.addGroup("Visuals", { stage }).`); a new canvas has
 neither, so add a stage first. A node with no group goes in its stage's Unsorted (made when it first
 holds a node, at the top of the column with no frame; it can't be renamed, moved or deleted, and
-`stage.groups()` leaves it out). A session holds a limited number of stages and groups;
+`stage.groups()` leaves it out). A canvas holds a limited number of stages and groups;
 when an add is refused for that, merge two first.
 
 A `recipe` is `{tool, model?, prompt?, settings?, captions?}`, the same recipe a text-view line
@@ -177,7 +177,7 @@ canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", para
 ```
 
 - `script` is `"{flavor or skill}/scripts/{file}"` (its slug or id), read from the version this
-  session runs: the published one (a flavor or skill never published: its draft).
+  canvas runs: the published one (a flavor or skill never published: its draft).
 - `params` is checked against the script's comment: an unknown param, a wrong type or a missing
   required one is refused, naming what the script takes; params you leave out take their
   defaults. Types: `boolean`, `number`, `string`, `text` (long text; @tags in it go as written),

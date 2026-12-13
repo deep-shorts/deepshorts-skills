@@ -1,15 +1,15 @@
 ---
 name: writing-skills
-description: Saving work from a DeepShorts session as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (media-style, motion-graphics, brand-guide, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
+description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (media-style, motion-graphics, brand-guide, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "20"
+  version: "21"
 ---
 
 # Saving work as a skill
 
 In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
-A person iterates on a session until something comes out right; a skill keeps what worked so the
+A person iterates on a canvas until something comes out right; a skill keeps what worked so the
 whole team can use it again on another video. Your job is the part a form can't do: read what
 happened, work out what made it good, and write it down as a method. A copy of one video is not
 a skill.
@@ -70,7 +70,7 @@ checkpoint.
 | `tip_2_image`, prompted "a red bicycle in the rain, cut-paper style" | `{subject}`, plus the wording the kept prompts shared |
 | "Make the title bigger", said on three graphics | "titles fill at least 60% of the frame width" |
 | A headline, a person's name, a client's logo | A placeholder, or left out |
-| Session ids, node versions, credit counts, dates | Left out |
+| Canvas ids, node versions, credit counts, dates | Left out |
 
 - A correction repeated across nodes is a rule; one made to fit one headline is not.
 - Keep the numbers that define the look or flow: colours, fonts, timings, ratios, a model that worked.
@@ -98,7 +98,7 @@ type: motion-graphics
 |---|---|
 | `name` | The skill's **slug**, its handle for agents: lowercase words joined by hyphens, up to 64 characters, unique; locked after the first publish. Leave it out and the server makes it from the title |
 | `title` | The skill's **name**, what people see: any words, up to 120 characters. Name the method, not the video |
-| `description` | What it is and when to use it, for someone who never saw this session (up to 1,024 characters): search and people choose by it |
+| `description` | What it is and when to use it, for someone who never saw this canvas (up to 1,024 characters): search and people choose by it |
 | `type` | One of the six; it can't move to or from `flavor` later |
 
 The frontmatter is the one place these two words differ from the tools' answers: here `name` is
@@ -194,7 +194,7 @@ skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n�
 | File | Path | Source |
 |---|---|---|
 | Notes, a look, a list | `references/*.md`, `.txt`, `.json` (up to 1 MB) | `content`, or `fromUrl` |
-| A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a JPEG, PNG, WebP, MP4, MOV, WebM, MP3, WAV or M4A on the person's computer (`upload_media` on any of their sessions, as in `canvas`) |
+| A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a JPEG, PNG, WebP, MP4, MOV, WebM, MP3, WAV or M4A on the person's computer (`upload_media` on any of their canvases, as in `canvas`) |
 | A script | `scripts/{name}.canvas.js` or `.timeline.js` | `content` |
 | A motion graphic | `references/{name}.graphic.tsx` (200 KB) | `content` |
 
@@ -250,7 +250,7 @@ if (params.research) { /* … */ }
 ### Graphics it ships
 
 A Motion graphics skill can carry its graphics as files, so it works without a Library item: a
-graphic from the session worth keeping in the look. Write it as `references/{name}.graphic.tsx`
+graphic from the canvas worth keeping in the look. Write it as `references/{name}.graphic.tsx`
 in `files`: the
 graphic's source with its card as a header comment (`graphics-code`, its skill graphic file reference).
 

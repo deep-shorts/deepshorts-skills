@@ -11,7 +11,7 @@ styles"): it draws one segment at a time in the captions' box. On the `<captions
 ```
 
 - `graphic={{ ref, inputs, text }}`: the track's style, its settings and its Text style (below). `ref` is the style's name in
-  the header's `media`, or its address (`ds://library/li_…`, a session graphic node
+  the header's `media`, or its address (`ds://library/li_…`, a canvas graphic node
   `ds://node/n_…`). `inputs` as written are all its settings (a key left out plays its default);
   left out, the same style keeps its values. Captions always have one: `graphic={null}` is
   refused.

@@ -45,7 +45,7 @@ Only `https://mcp.deepshorts.ai/mcp`. The plugin runs no scripts and no hooks. S
 
 ## Try
 
-- "Start a DeepShorts session and make a 30 second explainer on how EMIs work."
+- "Start a DeepShorts canvas and make a 30 second explainer on how EMIs work."
 - "Which image models does DeepShorts offer?"
 - "Run my weekly market flavor every Wednesday at 9."
 

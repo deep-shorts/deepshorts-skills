@@ -32,7 +32,7 @@ org's first, then the global one).
 | Old type | Keep | Change |
 |---|---|---|
 | `IMAGE_STYLE` | `## Prompt template` with `{subject}`, `## Guidance` | Reference links out: their pictures go in `files`. A model not offered here (`image`): the nearest, said |
-| `MOTION_GRAPHICS_STYLE` | `## Instructions` in full | Sample code in the new form (`references/sessions.md`, "Graphics"), else leave the code out and keep the numbers |
+| `MOTION_GRAPHICS_STYLE` | `## Instructions` in full | Sample code in the new form (`references/canvases.md`, "Graphics"), else leave the code out and keep the numbers |
 | `FORMAT` | `## Approach`, `## Checkpoints` | Old tools to recipes and tools (below). Its inputs become the form (`writing-skills`, `references/forms.md`), tagged in the page. "Read the canvas", and how to ask, come from the `flavors` skill: leave them out |
 | `FLAVOR` | Its `## Instructions` and look | One page: the format's steps, then this flavor's own. A format of ours that has a flavor here (`skill_search`): tell the person a remix of it in the app may be quicker |
 | Workflow flavor | The values it saved | A flavor whose page gives them as defaults; what the workflow did is in `get_workflow` and its context, if those tools answer |
@@ -59,7 +59,7 @@ Send them with the save, in `files` (`writing-skills`, "Files it ships"):
 |---|---|
 | `assets/*.png`, reference images | `{path: "references/look.png", fromUrl: "<its url>"}` (2 MB; a sound or video 10 MB) |
 | `references/look.json`, `*.md` | The same path, `fromUrl`, or `content` when you change it |
-| `references/render.js` | `scripts/<name>.timeline.js`, only once rewritten and tried on a session (`references/sessions.md`, "Edits"); else the rules it follows, in words |
+| `references/render.js` | `scripts/<name>.timeline.js`, only once rewritten and tried on a canvas (`references/canvases.md`, "Edits"); else the rules it follows, in words |
 | `references/*.tsx` | `references/<name>.graphic.tsx` once converted, or a code block in the page |
 | `previewUrl`, samples | Samples: the person adds them |
 
@@ -72,7 +72,7 @@ out and say so. A link that no longer answers is an expired file: say which.
 2. `skill_save` with the text, the `files` and a flavor's `form`. Send a `rejected` file again alone, and fix
    what `problems` lists. The text
    is at most 60,000 characters (the old limit was higher): move long parts into a reference file.
-3. Refused for several teams: make a call on a session of the right team first, as it says.
+3. Refused for several teams: make a call on a canvas of the right team first, as it says.
 4. Give the person each draft's link. They read it, change what they like and **publish it
-   themselves**: you can't. Offer to try a flavor's draft with them first (`session_create` with
+   themselves**: you can't. Offer to try a flavor's draft with them first (`canvas_create` with
    `draft: true`).

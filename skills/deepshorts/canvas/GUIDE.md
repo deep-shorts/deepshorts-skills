@@ -1,15 +1,15 @@
 ---
 name: canvas
-description: How a DeepShorts session's canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), node_find, node_frames, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
+description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), node_find, node_frames, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "37"
+  version: "38"
 ---
 
 # The canvas
 
 In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
-A session is a canvas: ordered **stages** (the steps of the work) holding **groups** (the kinds of
+A canvas holds ordered **stages** (the steps of the work) holding **groups** (the kinds of
 thing inside a step) holding **nodes**. A node has a
 name (`@scene_3`, unique in the canvas), a kind (`image`, `video`, `audio`, `text`, `json`,
 `caption`, `code`, `posting`, `input`, `timeline`), optionally a **recipe** (what it runs: a
@@ -34,9 +34,9 @@ n_p4w8d2nh.`). The id stays the same when someone renames the node.
 | What others changed (MCP) | `canvas_changes` |
 | A file from the person's computer (MCP) | `upload_media`, then `node_write(fromUpload)` |
 
-Every tool takes `canvas` over MCP: `"s_k3f9qm2t"` or the session's link (`session_list` and
-`session_create` answer both; see `deepshorts`). Our in-app agent has it pinned and never passes
-it. `upload_media`, `canvas_changes` and the session tools exist over MCP only.
+Every tool takes `canvas` over MCP: `"s_k3f9qm2t"` or the canvas's link (`canvas_list` and
+`canvas_create` answer both; see `deepshorts`). Our in-app agent has it pinned and never passes
+it. `upload_media`, `canvas_changes`, `canvas_list` and `canvas_create` exist over MCP only.
 
 ## Every task
 
@@ -356,7 +356,9 @@ with its rate in words, so say "about 412, plus" those:
 - `node_find` filters by `group`, `kind`, `tool` (`tool: "agent"` finds agent nodes), `state`,
   `flag`, `name` (a part: `scene_`), `maker` (`you`, `agent`, `claude-code`, `person`), `uses`,
   `usedBy` (those two take a node's id). It answers text-view lines, each with the node's id. It doesn't search content.
-- `node_frames` shows you a video's frames or an image, to you only. A video
+- `node_frames` shows you a video's frames or an image, to you only. It is the one way to look:
+  **never place a node just to see something** (no `extract_frame`, no copy of a render). The
+  canvas is the person's, and a node you placed to look at is clutter in their work. A video
   gives 4 frames evenly across it by default as one contact sheet, each frame's time under it
   (`frames` lists them): `node_frames({canvas, node: "n_w3q9h4rj"})`, `count: 2`, or the moments
   you need, `atMs: [0, 4200, 9800]` (not both). Look when a question needs pixels (a crop, text
@@ -364,18 +366,15 @@ with its rate in words, so say "about 412, plus" those:
   is no link: write down what you saw where the work needs it (a node, your reply), because later
   you keep only a line naming the node, its version and the times (`Looked at @clip v2 at 0 s,
   4.2 s`); to see it again, ask again with those `atMs`.
-- A video over 200 MB or 30 minutes answers LIMIT: place an `extract_frame` recipe at the moment
-  you need and look at that image. A graphic or a timeline answers NOT_READY:
-  work from `doc_check`, and look at its render when pixels matter, by a copy of it:
+- Any size and length works. `LIMIT` on a video means its frames took too long to find: ask for
+  one moment at a time (`atMs: [42000]`).
+- A graphic or a timeline: work from `doc_check`, and when pixels matter look at one of its
+  renders, where it is:
 
 ```text
-node_read({canvas, node: "n_eeeeeeee"})                                → renders: [{id: "rd_…", state: "ready", url: "https://…"}]
-node_write({canvas, name: "render_check", fromUrl: "<that url>"})      → @render_check, n_w3q9h4rj
-node_frames({canvas, node: "n_w3q9h4rj", atMs: [500, 6000, 12000]})
+node_read({canvas, node: "n_eeeeeeee"})                                → renders: [{id: "rd_…", state: "ready", …}]
+node_frames({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [500, 6000, 12000]})
 ```
-
-  The next render's check writes a new version of that node (`node`, `baseVersion`). The copy is
-  only to look at: the piece is the render (`@edit.video`).
 
 ## Bulk changes: canvas_script
 
@@ -388,7 +387,7 @@ One call for a whole plan (stages, groups, drafts and their links) or for many s
 | A step the person must OK first | Stop there; a second script after their answer |
 | A Library item, a text's content, frames, a search | Their own tools: a script can't (`library_use`, `node_write`) |
 
-In a new session: one script for the stages and groups, the texts and Library items into them, then
+On a new canvas: one script for the stages and groups, the texts and Library items into them, then
 one script for everything that links them. Log what you'll need next (`console.log(node.name, node.id)` comes back as `log`), not another
 `node_find`.
 
@@ -443,13 +442,13 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
 
 - People, our canvas agent and other agents change the same canvas. Read first: a write stands
   on what the server last showed you (`canvas_view`, `canvas_changes`, a `CHANGED` answer), so
-  leave `rev` out. Never read the session: `[STALE] Read the session first.`
+  leave `rev` out. Never read the canvas: `[STALE] Read the canvas first.`
 - A write that lands does not change what you have read. The `rev` in its answer is the
-  session's revision now, not something you have seen: don't pass it back as `rev`. To see what
+  canvas's revision now, not something you have seen: don't pass it back as `rev`. To see what
   others changed, call `canvas_changes` or `canvas_view`. A view that shows part of the canvas
   (one group or node, groups collapsed, or cut for length) counts as reading the rest only when
   you haven't read the canvas yet, or what you read is too old to check from
-  (`[STALE] Read the session again…`).
+  (`[STALE] Read the canvas again…`).
 - A write is refused when someone else changed the same thing since you read (the same field,
   the node you delete, a node your text names that was renamed or added since). Nothing of it
   lands. The refusal says who, what and the value now:
@@ -481,9 +480,9 @@ version before back as a new version. You have no undo tool: to go back on a nod
 
 ## Node links for people
 
-`https://deepshorts.ai/session/?id=s_k3f9qm2t&node=n_k3f9qm2t` (the node's id from the view; or `&group=Visuals`) opens the
-session focused on that node, its sheet open; on a phone an Input node opens its own page. Give
-people links instead of pasting content. Only members of the session's org can open them.
+`https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_k3f9qm2t` (the node's id from the view; or `&group=Visuals`) opens the
+canvas focused on that node, its sheet open; on a phone an Input node opens its own page. Give
+people links instead of pasting content. Only members of the canvas's org can open them.
 
 To ask the person something on the canvas (a choice, an answer while they're away), place a
 `gate`, run it and give its link; wait for the answer as under Waiting (`run_status` after
@@ -504,18 +503,18 @@ is a post. Your run of it never sends: it checks the draft, and a person sends i
 - **One stage per step of the work, named by what happens there (Input, Research, Analysis,
   Planning, Assets, Edit, Publish…); one group per kind of thing inside a step (by source, by asset
   type, by scene).** Add a stage (a short plain name) before you put anything in it; add a step in
-  the middle only when the work needs it, never a new session.
-- A new session is empty: add a stage before the first node. A group goes inside a stage; a node
+  the middle only when the work needs it, never a new canvas.
+- A new canvas is empty: add a stage before the first node. A group goes inside a stage; a node
   goes in an existing group, or in no group: then it's in its stage's **Unsorted** (the first
   stage's when no stage is named), at the top of the column with no frame. `node_write`,
   `library_use`, `agent_start` and the SDK never make a group for you: they name a group that is
   there, or leave it out for Unsorted. A flavor's Input node sits in the Input stage's Unsorted
-  (older sessions have it in a group called Inputs).
+  (older canvases have it in a group called Inputs).
 - `needs="clip, topic"` on the Input node: required fields still empty, waiting for the person
   (Needs your input). It goes once they're filled in, by the person or by you (`node_write`).
 - The `inputs_*` lines beside it with `form="@inputs"` hold the files of its form, each named
   `inputs_` and the person's name for the file (`inputs_product_demo`; `inputs_{field}` in older
-  sessions, and when the name has no letters a node name can take): they belong to the Input
+  canvases, and when the name has no letters a node name can take): they belong to the Input
   node and go wherever it goes. Leave them alone (moving, deleting or renaming one on its
   own is refused); move or delete `@inputs` and they follow.
 - Unsorted can't be renamed, moved or deleted (it goes by itself when its last node leaves), no
@@ -528,7 +527,7 @@ is a post. Your run of it never sends: it checks the draft, and a person sends i
   Moving blocks in `canvas_edit` is for small or empty ones (it needs every node line in full).
 - Publishing has no special place: a posting node is an ordinary node. Put it in whatever group
   fits, for example one in a stage you name Publish.
-- A session holds a limited number of stages and groups. When an add is refused for that, merge two
+- A canvas holds a limited number of stages and groups. When an add is refused for that, merge two
   first (move the nodes of one into another, delete the empty one), then add.
 - Name nodes for what they are, lowercase with `_`: `script`, `voiceover`, `scene_3_image`,
   `music`. A variation kept beside the original gets its own name (`hero_warm`).

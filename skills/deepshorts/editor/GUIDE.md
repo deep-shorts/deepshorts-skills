@@ -2,7 +2,7 @@
 name: editor
 description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />` in a group) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_save, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run with only "video"; outputs for a GIF, a size, a frame rate; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; references for the timeline text and scripts. Read when a timeline is attached or you need to assemble or change an edit.
 metadata:
-  version: "52"
+  version: "53"
   taggable: "true"
 ---
 
@@ -15,7 +15,7 @@ the live, editable video, with scenes, tracks, clips, text, graphics and caption
 the editor and change anything while you work; every change lands as one revision. Only a
 **saved** version (`doc_save`) is used anywhere else. Read `canvas` first.
 
-Every output stays editable: build the edit from the session's nodes (voice, captions, b-roll,
+Every output stays editable: build the edit from the canvas's nodes (voice, captions, b-roll,
 graphics, music), never from pasted links, so a regenerated node can be picked up and a person
 can swap any piece.
 
@@ -52,7 +52,7 @@ on a timeline is refused: its content is its document's.
 4. `doc_save` when the person should see it as a version (a Draft is the unsaved state).
 
 The text in full (elements, attributes, what an edit means): `references/timeline-text.md`.
-Scripts: `references/scripts.md` (`kit.node` reads the session's nodes: a video, its transcript's
+Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's
 words to cut by, a Library caption style).
 
 ## When it's refused
@@ -68,9 +68,9 @@ words to cut by, a Library caption style).
 
 ## What a clip may point at
 
-A clip's file is a ref: `ds://node/<nodeId>` (a node of **this session**; the names `doc_print`
+A clip's file is a ref: `ds://node/<nodeId>` (a node of **this canvas**; the names `doc_print`
 lists under `media`) or `ds://library/<id>` (a Library item). Anything else is refused: "A
-timeline uses this session's nodes or Library items."
+timeline uses this canvas's nodes or Library items."
 
 - **A clip follows its node's latest version.** A new image, a re-voiced line or a new caption
   style shows in the editor and its preview at once; nothing in the document is rewritten.
@@ -95,7 +95,7 @@ v.music(v.choice('music', kit.node('music')))
 v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })
 ```
 
-`caption_style` holds a caption style (a session graphic node holding one, or a Library one by
+`caption_style` holds a caption style (a canvas graphic node holding one, or a Library one by
 its `ds://library/` ref, or a person's saved look: `v.captions({ style: <that ref> })` copies its base, settings and
 Text style), and the track follows it through its graphic's `ref`.
 
@@ -193,11 +193,11 @@ the render's captions directly (no Caption node):
 const cut = kit.node('cut').outputs.video
 const src = v.source(cut, { durationMs: cut.durationMs, transcript: cut.words, captions: cut })
 // … scenes over src, word ranges by the captions' word numbers …
-v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })   // the session's caption style, as it is
+v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })   // the canvas's caption style, as it is
 ```
 
 `graphic` is required on a new `<captions>` line, its `ref` a caption style graphic by the name
-the header lists (a session graphic node, or a Library caption style), never a motion graphic.
+the header lists (a canvas graphic node, or a Library caption style), never a motion graphic.
 
 Render `@cut` again after the cut changes, then the edit's script: the lane points at that render.
 
@@ -487,7 +487,7 @@ a swap: lengthen the clip).
 
 `<template>` is refused.
 
-Captions go on top, made from a Caption node of the session (see `captions`), in the lower
+Captions go on top, made from a Caption node of the canvas (see `captions`), in the lower
 middle clear of the platform's buttons.
 
 ## Graphics that land on the words said

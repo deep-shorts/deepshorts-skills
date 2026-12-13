@@ -1,8 +1,8 @@
 ---
 name: flavors
-description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a session - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, session_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
+description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "37"
+  version: "38"
 ---
 
 # Running a flavor
@@ -21,7 +21,7 @@ breakdown", "Numbered tips reel", "Talking head edit". It holds:
 | **Scripts** | Files it ships (`scripts/`), run by name with params; and its **reference script**, the canvas plan written from the page's flow |
 | **Message to agent** | How this person wants approvals and posting handled |
 
-This skill comes loaded whenever a flavor runs in DeepShorts (a session started from one, or a
+This skill comes loaded whenever a flavor runs in DeepShorts (a canvas started from one, or a
 flavor tagged in a message). Over MCP, read it before the flavor (see **Over MCP** at the end).
 The rules in the next section hold for every flavor; a flavor's page holds only what's its own.
 
@@ -101,7 +101,7 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
   nothing to set; **agents**
   (`ds://tool/agents`) means hand that step to an agent node with `agent_start` (its `model`
   from the tag when one is set), then `agent_wait`.
-- What the person says in this session comes first, then the flavor, then any skill.
+- What the person says on this canvas comes first, then the flavor, then any skill.
 
 ## Its page and tags
 
@@ -123,16 +123,16 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
 ## The Input node
 
 When the person presses **Run now** or **Try draft** (or a routine or a one-off item runs),
-DeepShorts makes the session, its canvas and an Input node `@inputs` holding the answers (first in
-the Input stage, with no group of its own: the stage's Unsorted; sessions made before 2026-11-12 have it in a group called
+DeepShorts makes the canvas and an Input node `@inputs` holding the answers (first in
+the Input stage, with no group of its own: the stage's Unsorted; canvases made before 2026-11-12 have it in a group called
 Inputs), then our in-app agent starts with the flavor loaded. Over MCP, start it yourself with
-`session_create({flavor, values})` (see **Over MCP** and `deepshorts`): the same Input node, filled with
+`canvas_create({flavor, values})` (see **Over MCP** and `deepshorts`): the same Input node, filled with
 the values you passed, and nothing else starts. Its `missing` says what the node still waits for;
-the person fills that in on the session (share `form`), or tells you and you write it in. Either way, read the answers before you build on them. A file the
+the person fills that in on the canvas (share `form`), or tells you and you write it in. Either way, read the answers before you build on them. A file the
 person answered sits in a node of its own beside it, with `form="@inputs"`: it belongs to the
 Input node and goes with it, so leave it alone and use it through `@inputs`. The person may name
 each file before they submit (by default the file's name without its extension): the node is
-`inputs_` and that name (`Product demo` → `inputs_product_demo`, `_2` when taken; older sessions
+`inputs_` and that name (`Product demo` → `inputs_product_demo`, `_2` when taken; older canvases
 have `inputs_{field}`), and the answer's tag keeps their wording,
 `[@Product demo](ds://node/n_…?type=video)`: call the file what they called it. If they rename it
 later on the Input node, the tag's label changes and the node keeps its name: the tag's node id
@@ -147,10 +147,10 @@ node_read({canvas: "s_k3f9qm2t", node: "n_b2m6t9xk"})
 
 `values` holds the answers; `answered: false` (and `needs` in the view) means a required input is
 still empty; it turns true by itself once every required one has an answer, however it's written
-(whole, `edits`, a Restore). `flavor.version` is the version the session runs: a number, or
-`"draft"` for a session that tries the draft. A session keeps the version it ran even after a newer
+(whole, `edits`, a Restore). `flavor.version` is the version the canvas runs: a number, or
+`"draft"` for a canvas that tries the draft. A canvas keeps the version it ran even after a newer
 one is published: its page, scripts by name and `skill_get` inside it stay at that version (over
-MCP, `skill_get` is inside it when you pass the session's `canvas`). A
+MCP, `skill_get` is inside it when you pass its `canvas`). A
 flavor tagged in a chat message is only a reference: it doesn't start the flavor. Link parts
 of it straight into recipes: `video={@inputs.video}`, and in words: `prompt="A chalkboard sketch of {@inputs.topic}"`.
 
@@ -173,10 +173,10 @@ A file input takes one kind of file or several: the schema's `x-ds.media` is `"v
 such as `["image", "video"]` (B-roll: images or videos). With several, each file's tag says what
 it is (`?type=image`, `?type=video`), in the order the person put them: read it before you link a
 file, so a video goes where a recipe takes video and an image where it takes images. The same goes
-for the `values` you pass to `session_create`: each file one of the input's kinds. If the person asks you to run a flavor on a session with no Input
+for the `values` you pass to `canvas_create`: each file one of the input's kinds. If the person asks you to run a flavor on a canvas with no Input
 node, gather its required inputs in your conversation (ask only for what's missing), then write
 them as a JSON node `inputs` with no group (`node_write` without `group`: the first stage's
-Unsorted) so the canvas holds them; add a stage first when the session has none.
+Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 
 ## Scripts it ships
 
@@ -190,24 +190,24 @@ canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", par
 
 - Pass only the params you mean to change; the others take their defaults. A required one must be
   given. A wrong one is refused with what the script takes: fix the params and call again.
-- Run it as is, or write your own from it (`source`) when this session needs something it doesn't
+- Run it as is, or write your own from it (`source`) when this canvas needs something it doesn't
   do: it's a starting point.
 - Line numbers in a refusal count from the first line of `code`, never the comment.
 - The page names a script where a step uses it with a tag, `[@setup](ds://script/setup)`: that's
   the entry in `scripts` whose `name` is `setup` (`scripts/setup.canvas.js`). The tag only points;
-  run the script by its `script` name, with the params this session needs.
+  run the script by its `script` name, with the params this canvas needs.
 - **A remix's scripts are its chain's**: its own and its base's, down the chain, the nearer
   flavor's winning by name (a remix's `setup` replaces its base's). A base's tag in the flattened
   page points at the base's entry. Each entry's `from` says whose it is, and its "run it as is"
   names that flavor; the remix's own name works too (`remix-slug/scripts/setup.canvas.js` runs the
   base's `setup` when the remix has none).
-- A run by name reads the version the session runs: its Input node's (the current draft for a
-  session that tries the draft, else the published version it ran, even after a republish);
-  outside such a session, the published scripts (a flavor never published: its draft's). `skill_get` follows the same rule
-  inside the session (over MCP, pass its `canvas`: `skill_get({skill, canvas})` reads the page,
-  params and scripts that session runs by name; without `canvas` it reads the published one); with
-  `draft: true` outside a draft session each header says a run there reads the published one.
-- A remix's **base** has no version of its own in the session: a session at an older remix
+- A run by name reads the version the canvas runs: its Input node's (the current draft for a
+  canvas that tries the draft, else the published version it ran, even after a republish);
+  outside such a canvas, the published scripts (a flavor never published: its draft's). `skill_get` follows the same rule
+  inside the canvas (over MCP, pass its `canvas`: `skill_get({skill, canvas})` reads the page,
+  params and scripts that canvas runs by name; without `canvas` it reads the published one); with
+  `draft: true` outside a draft canvas each header says a run there reads the published one.
+- A remix's **base** has no version of its own on the canvas: a canvas at an older remix
   version runs the remix's own scripts at that version, but its base's at the base's latest
   published version (DeepShorts doesn't record which base version a remix was published
   against). If a base script refuses params the page asks for, read the base with `skill_get`
@@ -223,7 +223,7 @@ The page names the stops where the person approves before money is spent on what
 
 - Prepare first: the node to approve is written and readable.
 - Ask in your own window, with the node's link and the cost of what comes next:
-  "The script is ready: https://deepshorts.ai/session/?id=s_k3f9qm2t&node=n_scr1pt0a. The voice,
+  "The script is ready: https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_scr1pt0a. The voice,
   images and render after it cost about 410 credits. Go ahead, or change something?"
 - If the person may be away (a phone, a long run), place a `gate` with the question and give its
   link instead; check with `run_status` after `checkAfterSeconds` (`run_wait` wakes when they answer).
@@ -278,7 +278,7 @@ Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice,
 
 ## Things to avoid
 
-- Bringing in a look, voice, asset or fact from another session or flavor unless the person points you to it.
+- Bringing in a look, voice, asset or fact from another canvas or flavor unless the person points you to it.
 - Changing a fixed value because you prefer another model.
 - Skipping a checkpoint because the run "looks fine".
 - Running every part at once before the script is approved: new words mean paying for speech and every timing again.
@@ -301,17 +301,17 @@ skill_get({skill: "ev-price-breakdown", file: "references/script.js"})
 - Refer to a flavor by its id or slug exactly as search gives it; if several match, show the
   person their names and ask which. If none match, say so; never run one from memory.
 
-Every flavor starts a session the same way, in the app (Run now, Try draft, a routine or a one-off
+Every flavor starts a canvas the same way, in the app (Run now, Try draft, a routine or a one-off
 item) and over MCP: the Input node `@inputs` is made first with the answers, then the work starts
 from the flavor at the version that node records. The steps:
 
 1. **Read it**: `skill_get({skill})`: its page, its form (the fields and which are required) and
    the scripts it ships (`scripts`).
-2. **Start the session**: `session_create({flavor, values})` with the answers you already have, by
+2. **Start the canvas**: `canvas_create({flavor, values})` with the answers you already have, by
    field key. To test a flavor's **draft** (your org's own; one never published too), add
-   `draft: true`: the session then runs the current draft: its page, setup and scripts, and
+   `draft: true`: the canvas then runs the current draft: its page, setup and scripts, and
    `skill_get` inside it, read the draft each time, so edit the draft and try again (save it
-   first: with no saved draft the session runs, and records, the published version). Another
+   first: with no saved draft the canvas runs, and records, the published version). Another
    team's flavor can't be tried as a draft.
 3. **Read the answer**: `missing` lists the fields still empty (label, key, type; required first),
    `form` is the link that opens the Input node's form, `next` says what's left.
@@ -330,7 +330,7 @@ from the flavor at the version that node records. The steps:
    `run_wait({canvas, nodes: ["n_b2m6t9xk"]})`: it wakes (`woke: "answered"`) when they submit.
    If you can't hold a call, wait for them to say "continue" and read `@inputs` again.
 6. **Run it** by **This run**'s rules: read `@inputs` and the person's words, say the plan, then
-   read the flavor again as the session runs it, `skill_get({skill, canvas})` (the version
+   read the flavor again as the canvas runs it, `skill_get({skill, canvas})` (the version
    `@inputs` records, which a republish since doesn't change), and run its setup script by name
    (`canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", params})`) and
    follow the page.

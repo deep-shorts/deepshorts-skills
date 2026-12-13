@@ -1,8 +1,8 @@
 ---
 name: migrate
-description: Moving a person's work from the old DeepShorts Studio (its own MCP at mcp.studio.deepshorts.ai, with list_canvases, get_canvas, read_node, search_skills, get_skill, get_timeline, search_library) into this one - their skills (image styles, motion graphics styles, formats, flavors), canvases into sessions, media, scripts, captions, graphics, edits, Library files and voices. What each old thing is called here, what can be moved, what the person does by hand, and what can't come. Read when the person asks to migrate, move, bring over, import or copy something from the old studio, old account or old DeepShorts.
+description: Moving a person's work from the old DeepShorts Studio (its own MCP at mcp.studio.deepshorts.ai, with list_canvases, get_canvas, read_node, search_skills, get_skill, get_timeline, search_library) into this one - their skills (image styles, motion graphics styles, formats, flavors), canvases, media, scripts, captions, graphics, edits, Library files and voices. What each old thing is called here, what can be moved, what the person does by hand, and what can't come. Read when the person asks to migrate, move, bring over, import or copy something from the old studio, old account or old DeepShorts.
 metadata:
-  version: "2"
+  version: "3"
 ---
 
 # Moving from the old studio
@@ -20,7 +20,7 @@ first and let them choose (below): most old work is tests nobody needs.
 | | Old studio (read only) | This one |
 |---|---|---|
 | Server | `https://mcp.studio.deepshorts.ai/mcp`, often called `deepshorts-assets` in the client | `https://mcp.deepshorts.ai/mcp` |
-| Tool names | verb first: `list_canvases`, `get_canvas`, `read_node`, `search_skills`, `get_skill`, `get_timeline`, `search_library` | noun first: `session_list`, `canvas_view`, `node_read`, `skill_search`, `skill_get`, `library_search` |
+| Tool names | verb first: `list_canvases`, `get_canvas`, `read_node`, `search_skills`, `get_skill`, `get_timeline`, `search_library` | noun first: `canvas_list`, `canvas_view`, `node_read`, `skill_search`, `skill_get`, `library_search` |
 | Same name in both | `web_search`, `upload_media`: check which server you call | |
 | Ids | `cv_…`, `cn_…`, numbers for skills and Library items | `s_…`, `n_…`, `sk_…`, `fl_…`, `li_…` |
 
@@ -34,13 +34,13 @@ first and let them choose (below): most old work is tests nobody needs.
   A 401 is a token that's wrong or out of date. With no connection you can still move what they
   paste or download.
 - Here they need an account with a plan (a skill can't be saved without one). In several teams,
-  ask which one each thing goes to; `orgSlug` picks the old one, `org` on `session_create` the new.
+  ask which one each thing goes to; `orgSlug` picks the old one, `org` on `canvas_create` the new.
 
 ## What each thing is called here
 
 | Old | Here |
 |---|---|
-| Canvas | **Session** (its canvas). Groups sit in **stages** now |
+| Canvas | **Canvas**. Groups sit in **stages** now |
 | Node, version, `@name`, group context | The same; a group's or node's context is its `note`, and you name a node by its **id** in a tool |
 | `IMAGE_STYLE` skill | `media-style` skill |
 | `MOTION_GRAPHICS_STYLE` skill | `motion-graphics` skill |
@@ -64,9 +64,9 @@ first and let them choose (below): most old work is tests nobody needs.
 |---|---|
 | Skills and flavors: text, files, a flavor's form | You, by `skill_save` (a draft): `references/skills.md` |
 | Samples, publishing | **The person**, in the editor |
-| Media, text, JSON, captions of a canvas | You, free: `references/sessions.md` |
-| Graphics, edits | You, rebuilt: `references/sessions.md`. Close, not identical; the finished video comes as it is |
-| Library files and voices | **The person**, in Library: you list them and download the files. What a session needs comes into it directly |
+| Media, text, JSON, captions of a canvas | You, free: `references/canvases.md` |
+| Graphics, edits | You, rebuilt: `references/canvases.md`. Close, not identical; the finished video comes as it is |
+| Library files and voices | **The person**, in Library: you list them and download the files. What a canvas needs comes into it directly |
 | Older versions, chats, comments, credits, members, posts, connected accounts | No |
 
 Old generated files were kept about **85 days**: a link that no longer answers is gone. Say which,
@@ -80,10 +80,10 @@ and offer to make it again (that costs credits).
    flavors only if those tools are there.
 2. **Show a short list** (name, kind, last used, whether it can come) and ask what to bring.
    Suggest what they use; suggest leaving empty canvases and tests. Say what they'll do by hand.
-3. **Look here first** (`skill_search`, `session_list`, `library_search`), so nothing is made twice:
+3. **Look here first** (`skill_search`, `canvas_list`, `library_search`), so nothing is made twice:
    a migration is often done in several sittings.
 4. **In this order**, because later things point at earlier: Library files and voices, styles (and
-   the person publishes them), flavors, sessions.
+   the person publishes them), flavors, canvases.
 5. **One of each first.** Move one skill or one canvas, give its link, and go on when they say it's right.
 6. **Report at the end**: what came (with links), what they must do (read and publish the drafts, add
    samples, upload to the Library), what couldn't come and why.

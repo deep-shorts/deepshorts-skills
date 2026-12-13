@@ -2,7 +2,7 @@
 name: captions
 description: Transcribing speech on a DeepShorts canvas (scribe_v2, whisper-1) - a voice's own captions (`captions` on its Audio recipe, read as `@voice.captions`), a Caption node's transcribe recipe for a video or a form's recording, the language setting for Hindi and other languages, the Caption node and its word timings, reading long transcripts, fixing names and numbers before they go on screen, a render's own captions (no transcription after a cut or an edit), word ids (stable across fixes and re-transcribing), and caption styles (a Library caption style graphic on a track, a segment's own style or variation, and writing a new caption style on `useSegment()`). Read before placing your first transcribe recipe, working with word timings or choosing how captions look.
 metadata:
-  version: "21"
+  version: "22"
   taggable: "true"
 ---
 
@@ -17,7 +17,7 @@ captions (read `canvas` first). They live in one of two places:
   and link `@voice.captions` where words are needed. The Audio node holds its sound and its words
   in one version; every new sound (a run, an upload, a Library pick) makes new captions with it.
 - **A Caption node is for words with no Audio node of their own**: a video, a recording in a form.
-  It's made by a `transcribe` recipe. A session takes no SRT or VTT file.
+  It's made by a `transcribe` recipe. A canvas takes no SRT or VTT file.
 
 ```text
   <audio name="voiceover" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: @script}]} language="hi" captions={{ model: "scribe_v2", language: "hi" }} />
@@ -59,7 +59,7 @@ together (speech by characters, the transcription by seconds).
 - What uses the sound (`@voice`: a timeline clip, an avatar's audio) isn't flagged by a version
   that only changed its words; what uses `@voice.captions` (a cut's `words`, a storyboard's
   `words_from`) is.
-- An old session's voice with a Caption node made from it keeps working as it is.
+- An old canvas's voice with a Caption node made from it keeps working as it is.
 
 ## Typical chains
 
@@ -330,9 +330,9 @@ Hindi captions in Devanagari unless the creator writes Hinglish captions in Lati
 
 A flavor's form can let the person pick the caption style: a `caption-style` variable (usually
 `caption_style`) holds a caption style's ref (a Library one, `ds://library/<its id>`, or a
-session graphic node's), and a track follows it through its graphic's `ref`. In a script:
+canvas graphic node's), and a track follows it through its graphic's `ref`. In a script:
 `v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })` (a choice of the
-session's caption style graphic node), or `v.captions({ style: "ds://library/<its id>" })` for a
+canvas's caption style graphic node), or `v.captions({ style: "ds://library/<its id>" })` for a
 fixed one, with `inputs`, `text` and `keywords` as `caption.setGraphic` takes them. In the text,
 a bound track prints its `ref` as the binding: keep it as printed. Binding by hand is the op
 `variable.bind` with the path `graphic.source.ref`.
@@ -350,7 +350,7 @@ the value to `v.captions({ style })` as it is. A look whose base is gone is refu
 the look (leave `look` out). Keywords are never part of a look: set them on the track. If
 `baseMissing` is true, the base is gone: pick another style.
 
-To keep a caption style you wrote in the Library, only when the person asks: give them the session's
+To keep a caption style you wrote in the Library, only when the person asks: give them the canvas's
 link to check it, then they use the node's ··· menu › Save to Library, or tell you to save it
 (`library_save`, see `library`, "Adding to the Library"). You never delete one: give the person the
 item's `link`.

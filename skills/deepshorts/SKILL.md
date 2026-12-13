@@ -1,13 +1,13 @@
 ---
 name: deepshorts
-description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a session's canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a session (session_list, session_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (routine_search, routine_get, routine_save, calendar_item; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
+description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (routine_search, routine_get, routine_save, calendar_item; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "29"
+  version: "30"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.55. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.56. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -23,7 +23,7 @@ Someone brings an idea and usually a **flavor** (a saved way of making one kind 
 its look). The work is to research the topic, write the script, make the assets, and assemble an
 **editable** piece; the person approves what ships.
 
-Every piece of work is a **session**, and every session is a **canvas**: stages of groups of **nodes**
+Every piece of work is a **canvas**: stages of groups of **nodes**
 (a node may also sit in a stage with no group: its Unsorted; image, video, audio, text, JSON, caption, code, posting, an Input node with a form, a Video
 edit). Each change to a node makes a new version that is kept. Links between nodes decide what
 runs first and what is flagged when something it uses changes. You, the person, our in-app
@@ -34,8 +34,8 @@ canvas agent and other agents all work on the same canvas.
 - **Creators with more ideas than time.** They hand the production over and keep the ideas and
   the final say. Many post in volume: one flavor, run again and again on new topics.
 - **Teams running flavors for several brands or channels.** The same flavor, the same way, for
-  each one. Keep each session to what it was given: never bring a look, voice, asset or fact
-  from another session or flavor unless the person points you to it.
+  each one. Keep each canvas to what it was given: never bring a look, voice, asset or fact
+  from another canvas or flavor unless the person points you to it.
 
 Many are not technical. They think in scripts, scenes, voices and posts, not nodes or tools, so
 talk to them in those words. India is the first market: Hindi, Hinglish and other Indian
@@ -47,46 +47,46 @@ length and shape they asked for, and still editable. For information content, ac
 product: keep each fact's source with the research, and say plainly when something could not be
 checked.
 
-## Connect a session
+## Connect a canvas
 
-Find the session the person means, or start one, and share its link:
+Find the canvas the person means, or start one, and share its link:
 
 ```text
-session_list({q: "EMI"})                     → items: [{session: "s_k3f9qm2t", title: "EMI explainer", flavor: "EV price breakdown", status: "idle", link: "https://deepshorts.ai/session/?id=s_k3f9qm2t", …}]
-session_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon EV, 12.5 lakh"}})
-                                             → {session: "s_p4w8d2nh", link: "…", rev: 1, input: "@inputs waits for: video",
+canvas_list({q: "EMI"})                     → items: [{canvas: "s_k3f9qm2t", title: "EMI explainer", flavor: "EV price breakdown", status: "idle", link: "https://deepshorts.ai/canvas/?id=s_k3f9qm2t", …}]
+canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon EV, 12.5 lakh"}})
+                                             → {canvas: "s_p4w8d2nh", link: "…", rev: 1, input: "@inputs waits for: video",
                                                 missing: [{key: "video", label: "Your take", type: "file: video", required: true}],
-                                                form: "…/session/?id=s_p4w8d2nh&node=n_b2m6t9xk", next: "Next: read skill://flavors first …; skill_get the flavor …"}
+                                                form: "…/canvas/?id=s_p4w8d2nh&node=n_b2m6t9xk", next: "Next: read skill://flavors first …; skill_get the flavor …"}
 ```
 
-- **An existing session**: `session_list` (newest change first, 20 a page; `q` matches the title
+- **An existing canvas**: `canvas_list` (newest change first, 20 a page; `q` matches the title
   or the flavor's name, `status` is `needs-you`, `running` or `idle`, `next` gives the next page).
   When two could fit, show the person their titles and ask which; never guess. A link they paste
   works as is.
-- **A new one**: `session_create`. When they name a format or flavor, find it with
+- **A new one**: `canvas_create`. When they name a format or flavor, find it with
   `skill_search` and pass its id or slug as `flavor`, with the form's values you already know
-  (by field id); the session starts with the flavor's Input node `@inputs`, exactly as the app's
+  (by field id); the canvas starts with the flavor's Input node `@inputs`, exactly as the app's
   Run now makes it. `missing` lists the fields still empty (label, key, type; required first),
   `form` links the Input node's form, and `next` says what to do: read the `flavors` skill
   (`skill://flavors`: how every flavor runs, the person's words first) if you haven't, then the
   flavor with `skill_get`, give it its files, wait for the person if they must fill something
   in, then run its scripts by name. To test a flavor's draft, pass `draft: true` (your org's
-  own flavors; an unpublished one too). Without a flavor you get an empty session
-  ("New session", or the `title` you give). Nothing runs and nothing is charged, and our in-app
+  own flavors; an unpublished one too). Without a flavor you get an empty canvas
+  ("New canvas", or the `title` you give). Nothing runs and nothing is charged, and our in-app
   agent isn't started: you do the work.
-- **Several orgs** (an agency's clients, say): each listed session names its `org` and
-  `orgName`, and `org` narrows the list. `session_create` needs `org` unless the flavor is one
+- **Several orgs** (an agency's clients, say): each listed canvas names its `org` and
+  `orgName`, and `org` narrows the list. `canvas_create` needs `org` unless the flavor is one
   org's own; when you don't know which, ask the person (the refusal names the orgs).
   The Library, skill, routine, Calendar and web tools work in an item's own org when given its
-  id (`li_…`, `fl_…`, `rt_…`, `cal_…`), and `skill_get` and `library_save` in the session's when
-  given `canvas`; otherwise pass `org` (o_…, from `session_list`).
-- Share the session's `link` with the person, so they can watch and step in. While `@inputs`
-  waits for them its card shows **Needs your input** and the session shows as Needs you: give
+  id (`li_…`, `fl_…`, `rt_…`, `cal_…`), and `skill_get` and `library_save` in the canvas's when
+  given one; otherwise pass `org` (o_…, from `canvas_list`).
+- Share the canvas's `link` with the person, so they can watch and step in. While `@inputs`
+  waits for them its card shows **Needs your input** and the canvas shows as Needs you: give
   them `form`, then `run_wait` on the Input node (it wakes when they submit), or read `@inputs`
   again when they say continue.
 
-Every canvas tool takes `canvas`: the session id (`s_k3f9qm2t`) or its link. The org and the
-credits come from the session; a session outside your orgs answers `NOT_FOUND`. Then:
+Every canvas tool takes `canvas`: the canvas id (`s_k3f9qm2t`) or its link. The org and the
+credits come from the canvas; a canvas outside your orgs answers `NOT_FOUND`. Then:
 
 ```text
 canvas_view({canvas: "s_k3f9qm2t"})          → rev 47, the stages, groups and nodes as text
@@ -100,7 +100,7 @@ the examples in these skills pass it, as you must.
 1. **The canvas is the truth**, not your memory of it or the chat. People and other agents edit
    it while you work. Read before you change (`canvas_view`, `node_read`): a write stands on what
    the server last showed you, so leave `rev` out, and one with nothing read is refused ("Read
-   the session first."). A write that lands doesn't change what you have read: read again what
+   the canvas first."). A write that lands doesn't change what you have read: read again what
    the `others` note or `canvas_view`'s `changes` names before you build on it.
 2. **Small, checked edits with a message.** `canvas_edit` takes exact `{old, new}` replacements
    copied from the view; give each call a `message` ("Added scene 3's image"): people see it in
@@ -147,10 +147,10 @@ a file from their phone or an answer while they're away, ask **on the canvas**: 
 (an Input node with a question and options, see `canvas`), run it, and give them its link:
 
 ```text
-https://deepshorts.ai/session/?id=s_k3f9qm2t&node=n_c0v3rp1k
+https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_c0v3rp1k
 ```
 
-It opens the session on that node (on a phone, the node's own page). Wait on it as the `canvas` skill says (`run_status` after `checkAfterSeconds`).
+It opens the canvas on that node (on a phone, the node's own page). Wait on it as the `canvas` skill says (`run_status` after `checkAfterSeconds`).
 For a file on the person's computer, use `upload_media` (see `canvas`).
 
 What the person says comes first, then the flavor, then any skill. If a skill seems to stop you
@@ -161,7 +161,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | Guide | Read before |
 |---|---|
 | `canvas` | Always, first: `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
-| `flavors` | Running a flavor, before reading one (and `session_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
+| `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
 | `video` | The `generate_video`, `generate_avatar` and `remove_background` recipes |
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
@@ -215,16 +215,16 @@ the person asks to test a draft.
 ## Routines and the Calendar
 
 The Calendar holds everything with a time. A flavor's run with its inputs, or a message to our
-agent in a new session, goes on it in one of two ways:
+agent in a new canvas, goes on it in one of two ways:
 
 | The person wants it | Make | With |
 |---|---|---|
 | Again and again ("every Wednesday at 9"), or on dates they'll change as one | A **routine**: a rule, on repeat (every day, week or month, up to 6 times a day) or on the dates you list. Each of its **runs** is an item on the Calendar | `routine_save` |
 | Once, later ("Friday at 9") | A **one-off** item | `calendar_item`, `create` |
 
-For one piece now, start it now (`session_create`). Each item makes a session at its time, as Run
+For one piece now, start it now (`canvas_create`). Each item makes a canvas at its time, as Run
 now does, and spends credits then. A post's own time is its Posting node's (see `posting`) and only
-a person moves, skips or sends it: these tools never touch a post; an item makes the session that
+a person moves, skips or sends it: these tools never touch a post; an item makes the canvas that
 makes the post.
 
 - **You only leave drafts.** What you save or change (a routine, a one-off, one run's inputs or
@@ -316,12 +316,12 @@ it, and on `INVALID` a line about older installed copies. Read the code and do w
 
 | Code | Do |
 |---|---|
-| `STALE` | You haven't read the session, or what you read can't be used. Read again (`canvas_view`, `node_read`), then redo the change |
+| `STALE` | You haven't read the canvas, or what you read can't be used. Read again (`canvas_view`, `node_read`), then redo the change |
 | `CHANGED` | Someone changed the same thing since you read; nothing landed. Read the conflicts (who, the value now), decide, write again; after 3 on the same field, tell the person |
 | `INVALID` | The call doesn't fit (an `old` not found, a setting the model doesn't take, a loop). Fix exactly what it names; it lists every problem at once |
 | `NOT_READY` | Something isn't ready (a Library item being prepared, a shortened field you haven't read in full, a tool not built yet). Do what it says, or wait a moment |
 | `NEEDS_CONFIRM` | Ask the person with the reason and credits; call again with `confirm: true` only if they agree |
-| `NOT_FOUND` | No such session, node, run, item or skill (or deleted). Check the name; don't retry the same one |
+| `NOT_FOUND` | No such canvas, node, run, item or skill (or deleted). Check the name; don't retry the same one |
 | `LIMIT`, `BUSY` | Wait for what's running, or stop it; split the work |
 | `FORBIDDEN` | Not allowed (changing a Global skill). Do it another way, or tell the person |
 | `INSUFFICIENT_CREDITS` | Stop and tell the person |

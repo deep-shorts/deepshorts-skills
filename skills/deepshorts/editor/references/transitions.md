@@ -56,7 +56,7 @@ the cut. A type whose Global sound this environment hasn't published yet starts 
   every cut reads as a style. Turn it off where the cut should be quiet (under a key word, a
   calm reel).
 - **The field:** `sound: { ref, volume, trimStartMs, trimEndMs }`, or `null` for none.
-  - `ref` is a sound in this session (`ds://node/<id>` follows the node; `ds://node/<id>@<v>`
+  - `ref` is a sound in this canvas (`ds://node/<id>` follows the node; `ds://node/<id>@<v>`
     keeps a version) or in the Library (`ds://library/<id>`, Global or the team's). A Global sound
     may be named by its key, `ds://library/sound:<key>`; it's stored as that sound's own ref, and
     a key this environment hasn't got is refused, naming it. A file that isn't a sound is refused.

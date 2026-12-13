@@ -2,7 +2,7 @@
 name: image
 description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro, flux-3.1 and flux-3-klein, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Media style skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
 metadata:
-  version: "6"
+  version: "7"
 ---
 
 # Images
@@ -95,14 +95,14 @@ skill_get({skill: "flat-finance"})                     → its Prompt template, 
 2. Bring its reference images onto the canvas once (`node_write(fromUrl)` with each file's url,
    in a References group) and link them from every scene's `reference_images`.
 3. Follow its guidance (palette, composition, model, what to avoid); vary framing within it.
-4. Name the style in the nodes' `context` or the edit's `message`, so a later session can match it.
+4. Name the style in the nodes' `context` or the edit's `message`, so later work can match it.
 
 ## Other image recipes
 
 | Recipe | Line | Use |
 |---|---|---|
 | `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` | A sharper, larger copy of a finished image (a thumbnail, a 4K frame). `gemini-nano-banana-3-upscale` with `resolution="2K"` or `"4K"` picks the size |
-| `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` | One frame of a video as an image: a start image for the next clip, a thumbnail, something to look at or draw boxes on. `at_ms` is from the clip's start, before its `durationMs` |
+| `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` | One frame of a video as an image: a start image for the next clip, a thumbnail, a picture to draw boxes on. Never to look at a moment yourself: `node_frames` shows it to you and leaves nothing on the canvas. `at_ms` is from the clip's start, before its `durationMs` |
 
 ## Looking at results
 

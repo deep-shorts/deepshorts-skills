@@ -1,8 +1,8 @@
 ---
 name: posting
-description: Posting and publishing a finished video from a DeepShorts session - a Posting node (the post tool) that sends it to Instagram (a social account's Reel, one image post or a carousel; choosing the account, the caption and its limits, the cover, Made with AI) or a Facebook Page (a Reel, or a post of 1 to 10 images; choosing the Page, the description or caption, Made with AI) or a YouTube channel (a Short or a video; choosing the channel, the title, description, tags, category, privacy, made for kids, AI disclosure, thumbnail, playlist) or to the org's webhook (send it to my CMS, a Zapier or Make hook, or your own server; finding the webhook, reading its body fields, linking the video and images inside the body), when it goes (now, a time, in N days), checking it, and who sends it (only a person), since a post can't be taken back. Read before you write a posting node or post anything.
+description: Posting and publishing a finished video from a DeepShorts canvas - a Posting node (the post tool) that sends it to Instagram (a social account's Reel, one image post or a carousel; choosing the account, the caption and its limits, the cover, Made with AI) or a Facebook Page (a Reel, or a post of 1 to 10 images; choosing the Page, the description or caption, Made with AI) or a YouTube channel (a Short or a video; choosing the channel, the title, description, tags, category, privacy, made for kids, AI disclosure, thumbnail, playlist) or to the org's webhook (send it to my CMS, a Zapier or Make hook, or your own server; finding the webhook, reading its body fields, linking the video and images inside the body), when it goes (now, a time, in N days), checking it, and who sends it (only a person), since a post can't be taken back. Read before you write a posting node or post anything.
 metadata:
-  version: "11"
+  version: "12"
   taggable: "true"
 ---
 
@@ -193,7 +193,7 @@ post is sent by a person: it's ready as a draft."): don't run it again and don't
 `run_wait`). The person sends it in the app, from the Posting node: **Post now**, or
 **Schedule** for a time. From then on the post is theirs, on the Calendar.
 
-- **Give the link.** The node's answer has `links.session` (the Posting node in its session,
+- **Give the link.** The node's answer has `links.session` (the Posting node on its canvas,
   built by the server). Say in one line that it's ready as a draft: "@cms_post is ready as a
   draft: [open it](…) to Post now or Schedule."
 - **Never say "sent", "posted" or "scheduled"** for a draft.
@@ -217,7 +217,7 @@ handed over.
   it in the Calendar." and sends nothing. A write of its line (its settings or its links) is
   refused the same way while it is scheduled, skipped, going out or failed; its move, its name and
   its delete pass (a deleted node's scheduled post still goes out, and so does a deleted
-  session's).
+  canvas's).
 - **`run_cancel` leaves its send alone**: the answer names it in `kept` ("a post is a person's to
   skip, in the Calendar; it still goes out"). Tell the person; don't try to stop it another way.
 

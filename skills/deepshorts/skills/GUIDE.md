@@ -2,7 +2,7 @@
 name: skills
 description: Finding and applying the skills DeepShorts and the person's team publish - Media style, Motion graphics, Brand guide, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "10"
+  version: "11"
 ---
 
 # Finding and applying skills
@@ -19,7 +19,7 @@ publish skills on the server. They are read only through the tools, never stored
 | `brand-guide` | A brand's colours, type, voice, logo and rules | Everything for that brand: script, visuals, graphics, captions |
 | `agent` | An agent with a fixed model and instructions | `agent_start` (see `agents`) |
 | `general` | Any other instructions, such as rules for captions (words per line, position, highlight) | Whatever it says |
-| `flavor` | How one kind of video is made (see `flavors`) | The whole session |
+| `flavor` | How one kind of video is made (see `flavors`) | The whole canvas |
 
 ## When to search
 
@@ -51,7 +51,7 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: 
 - A version already in your context answers "already loaded" with where; `reload: true` sends it
   again. A newer version loads again by itself.
 - `draft: true` reads the draft instead of the published skill: only when the person asks to try
-  a draft. Inside a session started from a flavor's draft (Try draft, `session_create` with
+  a draft. Inside a canvas started from a flavor's draft (Try draft, `canvas_create` with
   `draft: true`) that flavor reads as its draft by itself; a chat tag never picks a version.
 
 ## Tags in a skill's text
@@ -97,7 +97,7 @@ the guide tags it.
 **Flavor.** Read `flavors`.
 
 Name the skill you applied in the nodes' `context` or the edit's `message` (`"Scenes in
-flat-finance"`), so a later session can apply the same look.
+flat-finance"`), so a later canvas can apply the same look.
 
 ## Rules
 
@@ -105,5 +105,5 @@ flat-finance"`), so a later session can apply the same look.
   `writing-skills`).
 - What the person says beats a skill. If a skill seems to stop you doing what they asked, do what
   they asked and mention the conflict.
-- Use only the skills this session points to (the flavor's, what the person names or tags);
+- Use only the skills this canvas points to (the flavor's, what the person names or tags);
   don't bring in another team's look.

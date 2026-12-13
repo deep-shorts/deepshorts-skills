@@ -2,7 +2,7 @@
 name: graphics
 description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit with its six operations, doc_check, doc_save; never node_write for its content), a skill's graphic file, rendering a graphic by its outputs (@card.video, a still), the lipsync recipe. Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
-  version: "32"
+  version: "33"
   taggable: "true"
 ---
 
@@ -89,7 +89,7 @@ Cloth reveal, Fluted glass): it has no elements, its colours are one to three pa
 
 A Motion graphics skill (or a flavor) may ship its own graphics as files,
 `references/{name}.graphic.tsx` (see `skills`). It is never in the Library and never placed as
-it is: you **copy** it into a new graphic node, then it is the session's own graphic.
+it is: you **copy** it into a new graphic node, then it is the canvas's own graphic.
 
 - `skill_get({skill})` lists them in `graphics` (name, description, size, length; `problems` when
   one doesn't work: don't use it, tell the person). `skill_get({skill, file})` gives one's
@@ -131,8 +131,8 @@ a saved version is used anywhere else (the board's preview, a Video edit, a rend
 6. **Check it**: `doc_check({canvas, node})` until `ok: true`; fix only the lines its
    diagnostics name, with `source.edit`.
 7. **Save it**: `doc_save({canvas, node})` makes the node's next version with its compiled
-   graphic (refused while errors remain). Frames of a graphic aren't available yet
-   (`node_frames` refuses one): you work from `doc_check`.
+   graphic (refused while errors remain). It has no frames to look at until it renders: you work
+   from `doc_check`.
 
 The six operations:
 
@@ -165,7 +165,7 @@ baseVersion, fromVersion})` restores an older version as the next one.
 
 ## Looking and rendering
 
-- Frames of a graphic aren't available yet: `node_frames` refuses one. Work from `doc_check`
+- A graphic has no frames until it renders: work from `doc_check`
   until `ok: true`, and lay out in proportions of the clip so it holds without a look.
 - A graphic is usually placed in a Video edit (see `editor`), where it plays as code. To get it
   alone as a file (a post, a download, another tool's input), it **renders its own outputs**, as a
