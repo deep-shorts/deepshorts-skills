@@ -187,7 +187,7 @@ Unsorted, before its groups). A `<group>` line outside any
 | `[INVALID] Line 5: Assets still has 2 groups: move or delete them first, a stage must be empty to delete.` (or `still has 1 node`: its Unsorted nodes) | Move or delete its groups (and nodes) in the same call |
 | `[NOT_ALLOWED] Unsorted holds the nodes with no group: it can't be renamed. …` (moved, deleted) | Leave Unsorted as it is: move its nodes into a group instead (it goes by itself once empty) |
 | `[INVALID] Unsorted is kept for the nodes with no group: pick another name.` | Name the group something else |
-| `[NOT_ALLOWED] This session holds … stages at most: merge two first.` (or `This session holds … groups at most: merge two first.`) | Merge two (move one's content into the other, delete the empty one), then add |
+| `[NOT_ALLOWED] This canvas holds … stages at most: merge two first.` (or `This canvas holds … groups at most: merge two first.`) | Merge two (move one's content into the other, delete the empty one), then add |
 | `[INVALID] Line 13: a new line can't take the place of @hero in the same edit: delete @hero in one canvas_edit, then add the new node in the next.` | To change @hero, keep its line with its `id`; to replace it (or change its kind), delete it in one `canvas_edit` and add the new node in the next |
 | `[INVALID] Line 11: @scene_1 is being made: wait for it or cancel it, then change its recipe.` | wait for it as the `canvas` skill says (or `run_cancel`), then change it with `run: true` |
 

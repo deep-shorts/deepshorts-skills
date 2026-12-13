@@ -193,7 +193,7 @@ post is sent by a person: it's ready as a draft."): don't run it again and don't
 `run_wait`). The person sends it in the app, from the Posting node: **Post now**, or
 **Schedule** for a time. From then on the post is theirs, on the Calendar.
 
-- **Give the link.** The node's answer has `links.session` (the Posting node on its canvas,
+- **Give the link.** The node's answer has `links.canvas` (the Posting node on its canvas,
   built by the server). Say in one line that it's ready as a draft: "@cms_post is ready as a
   draft: [open it](…) to Post now or Schedule."
 - **Never say "sent", "posted" or "scheduled"** for a draft.
