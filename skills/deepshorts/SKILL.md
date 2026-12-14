@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.57. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.58. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -166,7 +166,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `video` | The `generate_video`, `generate_avatar` and `remove_background` recipes |
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
-| `music-and-sound` | The `generate_music` and `generate_sound` recipes |
+| `music-and-sound` | The `generate_music` and `generate_sound` recipes; planning a video cut to its music |
 | `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look), `library_save` and `library_upload` (saving to the Library, only when asked) |
 | `research` | Any web research (your own search first; `web_search`, `web_scrape`); keeping findings with their sources |
 | `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), the `lipsync` recipe |
@@ -192,7 +192,7 @@ These built-in skills say what makes a result good. They stay on the server: `sk
 | `graphics-code` | Writing or changing a motion graphic's or caption style's code, every time |
 | `typography` | Picking a Library motion graphic for text on screen (a title, a word that changes, a list, a big word) or a caption style |
 | `speech-direction` | Writing or marking up a script that will be spoken; Hindi, Hinglish and other Indian languages |
-| `music` | Choosing and placing music from DeepShorts' Global tracks |
+| `music` | Choosing and placing music from DeepShorts' Global tracks; a track's beats, before a video is cut to its music |
 | `sound-effects` | Adding sound effects to an edit: when, how loud, which |
 
 ## Skills and flavors on the server

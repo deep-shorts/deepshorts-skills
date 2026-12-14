@@ -30,7 +30,6 @@ Not available yet: the agent tools and the `agent` recipe answer NOT_READY until
 - **Long and self-contained**: research across many pages, a fact-check of a transcript, an
   analysis of a long video.
 - **In parallel**: several independent jobs (one per scene, research while you place visuals).
-- **A model that sees what you can't**: a Gemini model watches video and listens to audio.
 
 Do quick steps yourself (one image, one fix, a rename): each handoff costs a model run and a
 round trip, and an agent works only from what you tell it.
@@ -92,9 +91,13 @@ A vague task gives a vague report.
 |---|---|---|
 | `claude-sonnet-5-5` | text, images, documents | The default for most jobs |
 | `claude-opus-5-5` | text, images, documents | The hardest reasoning and writing |
-| `gemini-4-neon` | text, images, video, audio, documents | Watching a video, listening to a recording |
+| `gemini-4-neon` | text, images, video, audio, documents | Not for watching or listening yet (below) |
 | `gemini-4-hydrogen` | text, images, video, audio, documents | The same, faster and cheaper |
 | `gpt-oss-120b` | text only | Fast text work; it can't look at images or video |
+
+No agent is sent a sound or a video yet, whatever its model reads: what reaches it is text and
+pictures. For speech, give it the captions; for music, the track's beats (`music`, "A track's
+beats").
 
 ## Native sub-agents: delegate (our in-app agent only)
 

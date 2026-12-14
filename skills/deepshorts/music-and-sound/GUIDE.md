@@ -1,6 +1,6 @@
 ---
 name: music-and-sound
-description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2, length_ms at least 3000) and the generate_sound recipe (elevenlabs-sound-effects, length_ms up to 22000), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, and mixing levels. Read before placing a music or sound recipe, or choosing music for a reel.
+description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2, length_ms at least 3000) and the generate_sound recipe (elevenlabs-sound-effects, length_ms up to 22000), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
 metadata:
   version: "4"
 ---
@@ -39,6 +39,9 @@ Generate when nothing fits, or when the flavor asks for a fresh bed.
   in parallel with them.
 - Make it once the voice-over's length is known (`node_read` the voice's `durationMs`), so the bed
   fits without a loop.
+- For a video cut to this track, add `beats={{ model: "beat-this" }}` to its line: its beats come
+  with the sound (`canvas`, "A sound's beats"). A tempo in the prompt is only asked for; the
+  beats say what was made.
 
 ## generate_sound
 
@@ -57,6 +60,27 @@ Generate when nothing fits, or when the flavor asks for a fresh bed.
 - One effect per moment it marks: a card's entrance, a number landing, a scene change. Few and
   consistent: two or three sounds reused across a reel read as a style; ten different ones read
   as noise.
+
+## When the music leads
+
+A montage, a launch film or pictures cut to a track follow the music, not a voice. You can't hear
+the track: its beats are what you plan from (`music`, "A track's beats").
+
+1. **Music first, then the scenes in bars.** Choose the track and get its beats before you plan a
+   scene. Then give each scene its length in bars ("scene 3: 2 bars"), slow shots in a `quiet`
+   part and fast ones in a `full` part. Only then cut: a timeline script places the song and cuts
+   on its beats (`editor`, `references/scripts.md`, "Cutting on the music's beats").
+2. **Cut on a beat, change the layout on a bar.** Not on every beat: that looks cheap.
+3. **A move starts 40 to 190 ms early, so it lands on the beat.** A hard cut sits on the beat
+   itself. A graphic does this from the beats it reads (`graphics-code`, "Moving on the music's
+   beats").
+4. **A word to read stays at least one beat.**
+5. **Two or three whole-screen hits in a video**, on the track's `hits`: the product, the number,
+   the logo.
+6. **Under a voice, the voice leads.** Scenes and graphics go on the words (`editor`); beats only
+   place what the words don't.
+
+A track with no steady beat still has its parts and hits: `music` says what to do then.
 
 ## Mixing
 

@@ -45,7 +45,7 @@ that version (`ds://node/<id>@<version>`), so a newer version later doesn't move
 
 | Node | What the read gives |
 |---|---|
-| Image, video, audio (a Library one placed with `library_use` too) | `src`, `durationMs`, `width`, `height`, `ref`; a voice with captions also `words`, as a Caption node's, so `captions: kit.node('voice')` lays its captions |
+| Image, video, audio (a Library one placed with `library_use` too) | `src`, `durationMs`, `width`, `height`, `ref`; a voice with captions also `words`, as a Caption node's, so `captions: kit.node('voice')` lays its captions; a sound or video whose beats were found also `beats` (seconds from the start of its file; `null` with none), read on the timeline's clock with `v.beats(clip)` (below, "Cutting on the music's beats") |
 | Timeline (its renders) | `outputs.video` (each output by name): its newest ready render, read as a video is, with its captions as `words`: `kit.node('cut').outputs.video`. A timeline can't play its own render |
 | Caption (a transcript) | `words`: `[{id, word, start, end}]` in **seconds** (`id` is the word's, what a link names), and `ref` |
 | JSON (a word list) | `json`, the node's content |
@@ -164,14 +164,68 @@ checks.
   shows on its own tracks (`scene.graphic(...)`, `scene.media(...)`).
 
 - **Name nodes in quotes** (`kit.node('transcript')`, or `'transcript'` passed to a helper): a
-  JSON or Caption node's content is sent only when the script names it, up to 256 KB each and
-  2 MB in all. `NODE_NOT_LOADED` says why it wasn't sent and what to do.
+  JSON or Caption node's content and a sound's beats are sent only when the script names it, up
+  to 256 KB each and 2 MB in all. `NODE_NOT_LOADED` says why it wasn't sent and what to do.
 - `kit.node('transcript', { version: 2 })` reads an older version (a literal number).
 - `v.words(from, to, { expect })` takes word indices from the Caption node (`node_read` it first)
   and refuses `WORDS_MISMATCH` when the words there aren't `expect`; `v.phrases(from, to)` splits
   a range at its pauses.
 - `NODE_NOT_READY`: the node has no ready version (still running, failed, or never run).
   `NODE_NOT_FOUND` lists the names there are.
+
+## Cutting on the music's beats
+
+When the music leads the video, a script cuts on the song's beats (getting them: `music`, "A
+track's beats"; planning in bars and the rules: `music-and-sound`, "When the music leads").
+`v.beats(clip)` answers where the beats of the song a clip plays fall on the timeline, in ms,
+through the clip's start, trim and speed. The order is fixed: **the song goes on the timeline
+first, then `v.beats`, then the cuts.** `v.music()` can't come first (it needs the picture), so
+place the song with `v.music.insert`:
+
+```js
+function render({ video, kit, log }) {
+  const song = kit.node('music')                       // named in quotes, so its beats are sent
+  const v = video.open()
+  const bed = v.music.insert(song, { at: 0, dur: song.durationMs, volume: 0.4 })   // 1. the song
+  const m = v.beats(bed)                               // 2. its beats on the timeline
+  if (!m) throw new Error('No steady beat under this clip')   // nothing lands
+  const shots = ['shot_1', 'shot_2', 'shot_3']
+  let at = 0
+  shots.forEach((name, i) => {                         // 3. the cuts: a new shot every second bar
+    const scene = v.scene(i + 1)
+    scene.hold(m.bar(2 * i + 2) - at)
+    scene.media(kit.node(name), { slot: 'full' })
+    at = scene.endMs
+  })
+  v.op('item.trim', { itemId: bed.id, edge: 'end', atMs: at })   // the song ends with the last shot
+  log(m.bpm, m.perBar, m.bars)
+}
+```
+
+| `v.beats(clip)` gives | Is |
+|---|---|
+| `beats`, `bars`, `hits` | Every beat, the start of every bar and the strongest moments inside the clip: lists of ms on the timeline |
+| `beat(n)`, `bar(n)` | One of them by its number, from 0. Past the last is refused: "That music has 16 beats in the timeline: beat(40) isn't one. n is a whole number from 0." |
+| `near(ms)` | The beat closest to a time |
+| `parts` | The song's stretches inside the clip, `{from, to, energy}`, energy `quiet`, `middle` or `full` |
+| `bpm`, `perBar` | The tempo as it plays (the file's, times the clip's speed) and the beats in a bar |
+
+- **`v.beats` can be `null`: check it.** The song has no steady beat under that clip, or its
+  beats were never found (`node_read` on the song says which). With no steady beat, cut on the
+  song's `parts` and `hits` instead: `kit.node('music').beats` holds them in **seconds from the
+  start of the file**, so on a clip placed at 0 with no trim a part's `from` is `from * 1000`
+  ms. Never make up beat times from a tempo.
+- **The clip** is what `v.music.insert()` or `v.music()` answered, or a song already on the
+  timeline, `v.select({ track: 'Music' })`.
+- **Count each cut from a beat's own time**, as `m.bar(n) - at` does above: a scene ends on a
+  whole frame, and lengths added up one after another drift off the music.
+- **Cuts stay where the script put them.** After another song, or a new trim or speed of this
+  one, build the edit again on a fresh timeline (the skill, "A script makes scenes once"). A
+  graphic that reads the beats follows by itself (`graphics-code`, "Moving on the music's beats").
+- **You can't hear the result: check it by its numbers and its frames.** Log `m.bars` and compare
+  them with the scene starts `doc_print` shows (each within a frame of a bar). In a render, look
+  at the frames just before and after a cut, `node_frames` with `atMs` (`canvas`, "Finding and
+  looking"): the picture changes between them.
 
 ## After it lands
 

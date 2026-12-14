@@ -44,6 +44,7 @@ outputs.").
 | `model` | The recipe's model (left out for one-engine tools) | Yes (with a run, once the node has run) |
 | a setting | Each recipe setting by the model's own name, in the model's order | Yes (with a run, once the node has run) |
 | `captions` | An Audio recipe's captions, after its settings: `captions={{ model: "scribe_v2", language: "hi" }}`. Every new sound brings its words, read as `@voiceover.captions`; taken off, a sound only (`node_write` `captions: "remove"`) | Yes (with a run, once the node has run) |
+| `beats` | An Audio or a Video recipe's beats, after its `captions`: `beats={{ model: "beat-this" }}`. Every new sound brings its beats, read as `@music.beats` (the skill, "A sound's beats") | Yes (with a run, once the node has run) |
 | `outputs` | A timeline's or a motion graphic's outputs by name, each its render settings (format, size or scale, fps, range, values…; a graphic's `png` still and its frame `at`); `video` always there. Written whole (`node_write` `outputs`, or on the line) | Yes |
 | `context` | Manual context links, dashed on the board: flag "Input changed", order a run, pass no data | Yes |
 | `after` | Manual order links: order a run only | Yes |

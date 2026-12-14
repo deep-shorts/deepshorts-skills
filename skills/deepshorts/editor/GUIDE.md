@@ -1,6 +1,6 @@
 ---
 name: editor
-description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />` in a group) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_save, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run with only "video"; outputs for a GIF, a size, a frame rate; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; references for the timeline text and scripts. Read when a timeline is attached or you need to assemble or change an edit.
+description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />` in a group) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_save, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run with only "video"; outputs for a GIF, a size, a frame rate; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
   version: "53"
   taggable: "true"
@@ -53,7 +53,7 @@ on a timeline is refused: its content is its document's.
 
 The text in full (elements, attributes, what an edit means): `references/timeline-text.md`.
 Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's
-words to cut by, a Library caption style).
+words to cut by, a Library caption style; `v.beats`, a song's beats to cut on).
 
 ## When it's refused
 
