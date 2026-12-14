@@ -69,13 +69,13 @@ A new id goes on top; one that is there is changed and keeps what you don't name
 
 **Settings** (`null` takes one off)
 - Any: `box` `[x, y, width, height]` (none: the whole picture) `rotate` (degrees, around its middle) `opacity` `blend` `clip` (shows only on the layer right below) `hidden` `locked` `name` `effects` `shadow` `{ color, blur, x, y, opacity }` `glow` `innerShadow` `innerGlow` `bevel` `overlay`, or `styles` whole
-- Text: `font` `size` `weight` `italic` `stretch` `color` `align` `valign` `upper` `curve` `outlines` `[{ width, color }]`, `line` (1.1) and `spacing` (0.05) in parts of the size, `fit: true` to fill its box, `strike` (true, or a colour) to cross the words out. `valign: "middle"` centres words in a box with a height. Otherwise leave the height out, and the width too for one line. Words may be parts: `[{ text: "₹3,499 ", strike: true }, { text: "₹2,999", color: "@accent", size: 1.4 }]`.
+- Text: `font` `size` `weight` `italic` `stretch` `color` `align` `valign` `upper` `curve` (the circle's radius in px: 350 bends gently, 100 tightly, minus the other way) `outlines` `[{ width, color }]`, `line` (1.1) and `spacing` (0.05) in parts of the size, `fit: true` to fill its box, `strike` (true, or a colour) to cross the words out. `valign: "middle"` centres words in a box with a height. Otherwise leave the height out, and the width too for one line. Words may be parts: `[{ text: "₹3,499 ", strike: true }, { text: "₹2,999", color: "@accent", size: 1.4 }]`.
 - Picture: `fit` (cover, contain, fill) `focus` `[0.5, 0.5]` `zoom` `flip` `flipY` `radius` `outlines`
 - Shape: box, oval, polygon, star (`sides` `inner`), line, path (`d` `view: [24, 24]`); `fill` `stroke` `{ width, color, dash }` `radius`. A path is SVG `d` drawn in its `view` and stretched to the box, so an icon is one path, and a picture that asks for icons gets real ones: `image.shape("clock", "path", { box: [70, 900, 48, 48], view: [24, 24], d: "M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0", stroke: { width: 4, color: "@accent" } })`
 
 **Paints:** a CSS colour, `"@accent"`, `kit.linear(180, "#111", [0.6, "#f50"], "#fff")` (180 runs down), `kit.radial([0.5, 0.5], 0.7, …)` `kit.conic(…)` `kit.mesh([x, y, colour, reach], …)` `kit.pattern("dots", { size, color })`
 
-**Effects:** `{ blur: 12 }` sets the first setting, `{ grain: { amount: 0.1, size: 2 } }` several, `false` takes it off.
+**Effects:** `{ blur: 12 }` sets the first setting, `{ grain: { amount: 0.1, size: 2 } }` several, `false` takes it off. Sizes are px; `warp` (`{ wave: 0.012, waves: 5 }`) is in parts of the whole picture, not of the layer, so keep it tiny on words.
 exposure contrast brightness clarity fade shadows-highlights levels curves glow rays vignette · saturation vibrance warmth grayscale tint two-colors color-wash color-grade keep-color one-hue hue invert posterize threshold · blur motion-blur zoom-blur sharpen grain paper printed-dots pixelate wear color-split perspective warp displace
 
 The answer: each layer changed and where it shows, the problems (words cut off, too small, overlapping) and your log; or a refusal with its line, and nothing changed.
