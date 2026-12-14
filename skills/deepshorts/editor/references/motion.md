@@ -22,6 +22,24 @@ doc_edit({canvas: "s_k3f9qm2t", node: "n_e4t7k2vb", message: "Photo pushes in sl
 In a `doc_script`, `v.item(id).animate("transform.scale", [{at: 0, value: [1, 1], ease: "cubic-out"}, {at: 4000, value: [1.12, 1.12]}])`
 does the same for scale, opacity and volume (`ease: "cubic-out"` or `hold: true` on a key).
 
+## Fading music out
+
+A sound fades by keyframes on `audio.volume`, where **1 is the source as recorded and 0 is
+silent** (a clip at `volume={40}` in the text is at 0.4 here). Two keys on the clip: its own level a
+second before the end, then 0 just inside the end (50 ms before it: a key on the end itself is
+refused, "Move the playhead onto the clip first."). For music at 40 that ends at 16.6 s:
+
+```text
+doc_edit({canvas: "s_k3f9qm2t", node: "n_e4t7k2vb", message: "The music fades out", ops: [
+  {name: "keyframe.upsert", args: {itemId: "it_music", property: "audio.volume", atMs: 15600, value: 0.4}},
+  {name: "keyframe.upsert", args: {itemId: "it_music", property: "audio.volume", atMs: 16550, value: 0}}]})
+```
+
+In a `doc_script`, `clip.animate('audio.volume', [{at: 15600, value: 0.4}, {at: 16600, value: 0}])`, on
+the clip's own clock (0 is its start), where the end itself is fine. The bed `v.music()` places
+already fades out over its last second (`fadeOutMs` changes it). Trim first, then fade: a later
+trim doesn't move the keys.
+
 ## Masks
 
 A clip shows only what's inside its mask (or outside, `invert: true`). `clip.setMask` takes a

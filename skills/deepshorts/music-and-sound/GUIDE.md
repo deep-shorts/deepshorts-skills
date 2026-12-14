@@ -76,7 +76,7 @@ the track: its beats are what you plan from (`music`, "A track's beats").
    beats").
 4. **A word to read stays at least one beat.**
 5. **Two or three whole-screen hits in a video**, on the track's `hits`: the product, the number,
-   the logo.
+   the logo. No hit in the stretch you play: the start of a bar, best where a `full` part begins.
 6. **Under a voice, the voice leads.** Scenes and graphics go on the words (`editor`); beats only
    place what the words don't.
 
@@ -96,5 +96,5 @@ Volume on a timeline is 0 to 100 (100 is the file as recorded):
 | Sound effects | 30 to 50 (see `sound-effects`) |
 | A b-roll clip's own sound under a voice | off (and make it with `generate_audio={false}`, see `video`) |
 
-Fade the music out over the last second. Keep speech and music on their own timeline tracks, not
+Fade the music out over the last second (`editor`, `references/motion.md`, "Fading music out"). Keep speech and music on their own timeline tracks, not
 inside a motion graphic, so a person can change them in the editor.

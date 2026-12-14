@@ -606,7 +606,7 @@ refused and what the check says: `references/caption-graphics.md`.
 |---|---|
 | "Cut the intro", "drop the part about X" (talking head) | On a cut: `v.cut.strike(words, from, to)` in a `doc_script`. Not cut yet: the `cut` tool with those words in `remove` (`asked`) |
 | "Tighter" | A pace (`tight`, then `fast`) on a cut not changed by hand yet; else `v.cut.pause` on the long pauses. Never cut words on your own |
-| "Swap the music" | Place another music node (see `music-and-sound`, `library`), point the Music clip at it |
+| "Swap the music" | Place another music node (see `music-and-sound`, `library`), point the Music clip at it. Cuts made on the old song's beats don't move: cut the video again (`references/scripts.md`, "Cutting on the music's beats") |
 | "Bigger title", "brand colours" | Change the graphic's values, not its code, where the timeline allows |
 | "B-roll here" | A clip or image on Layer 1 over the words it illustrates |
 | "Land each word as I say it", "in sync with the voice" | Link the graphic's words to the caption words (above) |

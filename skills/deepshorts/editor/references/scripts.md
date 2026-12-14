@@ -197,7 +197,8 @@ function render({ video, kit, log }) {
     scene.media(kit.node(name), { slot: 'full' })
     at = scene.endMs
   })
-  v.op('item.trim', { itemId: bed.id, edge: 'end', atMs: at })   // the song ends with the last shot
+  v.op('item.trim', { itemId: bed.id, edge: 'end', atMs: at })   // 4. the song ends with the last shot
+  bed.animate('audio.volume', [{ at: at - 1000, value: 0.4 }, { at, value: 0 }])   // and fades out
   log(m.bpm, m.perBar, m.bars)
 }
 ```
@@ -217,15 +218,20 @@ function render({ video, kit, log }) {
   ms. Never make up beat times from a tempo.
 - **The clip** is what `v.music.insert()` or `v.music()` answered, or a song already on the
   timeline, `v.select({ track: 'Music' })`.
+- **Start later in the song** (at its full part, past a long intro) with `trim`, the ms of the file
+  to leave out: `v.music.insert(song, { at: 0, dur: song.durationMs - from, trim: from, volume: 0.4 })`.
+  Take `from` from `firstBars` or a part's `from` in the song's map, times 1000. `v.beats` counts
+  from there, so `bar(0)` is the first bar that plays. `v.music.insert` also takes `rate` (speed).
 - **Count each cut from a beat's own time**, as `m.bar(n) - at` does above: a scene ends on a
   whole frame, and lengths added up one after another drift off the music.
-- **Cuts stay where the script put them.** After another song, or a new trim or speed of this
-  one, build the edit again on a fresh timeline (the skill, "A script makes scenes once"). A
+- **Cuts stay where the script put them.** After another song ("swap the music"), or a new trim or
+  speed of this one, build the edit again on a fresh timeline (the skill, "A script makes scenes once"). A
   graphic that reads the beats follows by itself (`graphics-code`, "Moving on the music's beats").
 - **You can't hear the result: check it by its numbers and its frames.** Log `m.bars` and compare
   them with the scene starts `doc_print` shows (each within a frame of a bar). In a render, look
   at the frames just before and after a cut, `node_frames` with `atMs` (`canvas`, "Finding and
-  looking"): the picture changes between them.
+  looking"): the picture changes between them. A time inside a frame answers the next frame, so
+  ask about 50 ms either side of the cut.
 
 ## After it lands
 

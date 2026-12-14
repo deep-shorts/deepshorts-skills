@@ -330,13 +330,14 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 | You want | Do |
 |---|---|
 | A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Every later sound of that node brings new ones |
-| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged: a fraction of a credit a song, about 15 seconds |
+| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged: a fraction of a credit a song (answers round it up to 1), about 15 seconds |
 | Its beats failed (the sound landed) | The same `run` again finds them into that version |
 | To read them | `node_read`: `beats`, the map in a few lines |
 | No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, beats: "remove"})`: the sound stays, later sounds come without them |
 
 - **Links:** `@music.beats` is the whole map and `@music.beats.times` every beat, in seconds from
-  the start of the file; the rest by name: `.bars` (places in `times`), `.bpm`, `.perBar`,
+  the start of the file; the rest by name: `.bars` (which of `times` start a bar,
+  counted from 0: places, not seconds; a script's and a graphic's `bars` are times), `.bpm`, `.perBar`,
   `.steady`, `.parts`, `.hits`, `.sure`. In a prompt, `{@music.beats.bpm}`. A run that reads them
   waits for them; with none it is refused: "@music has no beats yet: generate its beats, then run
   this again."
