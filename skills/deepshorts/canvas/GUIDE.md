@@ -2,7 +2,7 @@
 name: canvas
 description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_frames, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "38"
+  version: "39"
 ---
 
 # The canvas
@@ -12,7 +12,7 @@ In an installed copy: if a tool refuses something this guide says, see *When som
 A canvas holds ordered **stages** (the steps of the work) holding **groups** (the kinds of
 thing inside a step) holding **nodes**. A node has a
 name (`@scene_3`, unique in the canvas), a kind (`image`, `video`, `audio`, `text`, `json`,
-`caption`, `code`, `posting`, `input`, `timeline`), optionally a **recipe** (what it runs: a
+`caption`, `code`, `posting`, `input`, `timeline`, `image-editor`), optionally a **recipe** (what it runs: a
 tool, a model, its settings and links), and **versions**: every change makes a new one, kept.
 
 You see the structure as text and change it with exact text edits, like editing a file. Each node
@@ -233,7 +233,8 @@ run({canvas: "s_k3f9qm2t", target: ["n_k3f9qm2t"],
   unsaved changes are saved first ("Saved for a render") and the render lands in that version;
   the answer's node names its `output` and `render`. Run without `only`, it's refused:
   `@card renders by its outputs: run it with only: "video".` There's no render tool. Link
-  `@edit.video` or `@card.video` where a video is needed. Outputs and their settings: `editor`,
+  `@edit.video` or `@card.video` where a video is needed. An Image Editor node renders the same way with
+  `only: "image"`, read as `@cover.image`. Outputs and their settings: `editor`,
   "Rendering"; a graphic's (a PNG `still` too): `graphics`, "Looking and rendering".
 
 ```text
@@ -303,7 +304,7 @@ the newest 10). Write it with `node_write`, from exactly one source:
 | `fromUrl` | A public image, video or audio link, copied in (≤2 GB, answering within 40 s). Its kind is what the file is, by its own bytes: a link with no extension or a generic type works; a web page is refused |
 | `fromUpload` | An `upload_media` id, once its bytes are PUT |
 | `fromVersion` | An older version, to go back |
-| `outputs` | A timeline's or a motion graphic's outputs (its render settings by name), the whole map, with `node` alone: no `baseVersion`, no version made (`editor`, "Outputs"; `graphics`, "Looking and rendering") |
+| `outputs` | A timeline's, a motion graphic's or an Image Editor node's outputs (its render settings by name), the whole map, with `node` alone: no `baseVersion`, no version made (`editor`, "Outputs"; `graphics`, "Looking and rendering"; `image-editor`) |
 
 For an existing node pass `baseVersion`, the `v` you read (0 when it has no Ready version). Give
 `node` (an existing node's id) or, for a new node, `name` instead: it needs `kind` (except from a
@@ -392,6 +393,7 @@ with its rate in words, so say "about 412, plus" those:
   4.2 s`); to see it again, ask again with those `atMs`.
 - Any size and length works. `LIMIT` on a video means its frames took too long to find: ask for
   one moment at a time (`atMs: [42000]`).
+- An Image Editor node: its picture as it is now, with no render (`looks`, `size`: see `image-editor`).
 - A graphic or a timeline: work from `doc_check`, and when pixels matter look at one of its
   renders, where it is:
 
