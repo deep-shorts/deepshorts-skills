@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.62. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.63. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -118,7 +118,7 @@ the examples in these skills pass it, as you must.
    (`estimate({canvas, target})`: free, nothing runs) when the person asks, gave a budget, or the
    drafts hold several videos; once for the whole plan, not before every run. Work priced by use
    (a speech line linked to another node, a length that comes from an input: transcribing,
-   lipsync, background removal, captions, an avatar's linked sound; renders, agent work and
+   lip sync, background removal, captions, an avatar's linked sound; renders, agent work and
    research) comes back in `byUse`
    with its rate: say "plus" it, never that it's free (see `canvas`, "What a run will cost").
 5. **Prefer what exists.** Link to a script, a voice or b-roll that is already there; make only
@@ -170,7 +170,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `music-and-sound` | The `generate_music` and `generate_sound` recipes; planning a video cut to its music |
 | `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look), `library_save` and `library_upload` (saving to the Library, only when asked) |
 | `research` | Any web research (your own search first; `web_search`, `web_scrape`); keeping findings with their sources |
-| `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), the `lipsync` recipe |
+| `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), lip sync on a voice (`references/lipsync.md`) |
 | `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`, and `doc_script` for bulk edits; rendering one into its own version with its captions (`run` with `only: "video"`, its outputs with `node_write`: a GIF, an mp3, another size or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
 | `posting` | Posting nodes (the `post` tool): sending finished work to Instagram (Reel, post, carousel) or the org's webhook, the account, the caption, when it goes; only a person sends it |
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
@@ -289,7 +289,6 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `generate_music` | Audio | music_v2 |
 | `generate_sound` | Audio | elevenlabs-sound-effects |
 | `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v2, whisper-1 |
-| `lipsync` | JSON | rhubarb |
 | `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale |
 | `remove_background` | Video | robust_video_matting |
 | `extract_frame`, `gate` | Image, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it with `only: "video"` | One engine: no `model` |

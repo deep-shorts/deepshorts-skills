@@ -45,6 +45,7 @@ outputs.").
 | a setting | Each recipe setting by the model's own name, in the model's order | Yes (with a run, once the node has run) |
 | `captions` | An Audio recipe's captions, after its settings: `captions={{ model: "scribe_v2", language: "hi" }}`. Every new sound brings its words, read as `@voiceover.captions`; taken off, a sound only (`node_write` `captions: "remove"`) | Yes (with a run, once the node has run) |
 | `beats` | An Audio or a Video recipe's beats, after its `captions`: `beats={{ model: "beat-this" }}`. Every new sound brings its beats, read as `@music.beats` (the skill, "A sound's beats") | Yes (with a run, once the node has run) |
+| `lipsync` | An Audio recipe's lip sync, after its `beats`: `lipsync={{ model: "rhubarb" }}` or with a `language`. Every new sound brings its mouth cues, read as `@voiceover.lipsync.cues`; taken off, a sound only (`node_write` `lipsync: "remove"`). Not on any other node ("Lip sync goes on an Audio node."); an old `tool="lipsync"` node is refused when run | Yes (with a run, once the node has run) |
 | `outputs` | A timeline's or a motion graphic's outputs by name, each its render settings (format, size or scale, fps, range, values…; a graphic's `png` still and its frame `at`); `video` always there. Written whole (`node_write` `outputs`, or on the line) | Yes |
 | `context` | Manual context links, dashed on the board: flag "Input changed", order a run, pass no data | Yes |
 | `after` | Manual order links: order a run only | Yes |
@@ -127,7 +128,6 @@ recipe.
 | `generate_music` | `<audio name="music" tool="generate_music" model="music_v2" prompt="…" length_ms={30000} />` |
 | `generate_sound` | `<audio name="whoosh" tool="generate_sound" model="elevenlabs-sound-effects" prompt="…" length_ms={1200} />` |
 | `transcribe` | `<caption name="talk_words" tool="transcribe" model="scribe_v2" url={@inputs.video} language="hi" />` (words with no Audio node of their own: a video, a form's recording) |
-| `lipsync` | `<json name="narration_lipsync" tool="lipsync" model="rhubarb" url={@narration} text={@script} />` |
 | `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` |
 | `remove_background` | `<video name="speaker_cut" tool="remove_background" model="robust_video_matting" url={@inputs.video} output_type="alpha-mask" />` |
 | `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` |

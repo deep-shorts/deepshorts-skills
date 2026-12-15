@@ -120,4 +120,5 @@ an approved script.
   the voice's own line and link `@voiceover.captions`; every new sound brings new words (see
   `captions`). Never a separate Caption node transcribing a voice you made.
 - A talking avatar: `audio={@voiceover}` on `generate_avatar` (see `video`).
-- A drawn avatar's mouth cues: the `lipsync` recipe (see `graphics`).
+- A drawn avatar's mouth cues: put `lipsync={{ model: "rhubarb" }}` on the voice's own line, after
+  `captions`; every new sound brings its cues, read as `@voiceover.lipsync.cues` (see `graphics`).

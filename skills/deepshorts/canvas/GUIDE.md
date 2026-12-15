@@ -241,7 +241,7 @@ run({canvas: "s_k3f9qm2t", target: ["n_k3f9qm2t"],
 run({canvas: "s_k3f9qm2t", target: ["n_8t3kq7w2+"]})
 → {run: "rn_c4h8t2qa", state: "running",
    nodes: [{node: "@script", id: "n_8t3kq7w2", state: "pending"}, {node: "@voiceover", id: "n_m5b2k8xc", state: "pending", detail: "waiting for @script"},
-           {node: "@voiceover_lipsync", id: "n_w3q9h4rj", state: "pending", detail: "waiting for @voiceover"}],
+           {node: "@voiceover_scenes", id: "n_w3q9h4rj", state: "pending", detail: "waiting for @voiceover"}],
    etaSeconds: 190, checkAfterSeconds: 120, next: "Still running: wait checkAfterSeconds, then run_status"}
 ```
 
@@ -272,7 +272,7 @@ run_status({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
 run_wait({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
 → {run: "rn_c4h8t2qa", state: "failed", settled: true, woke: "failed", credits: {charged: 4},
    nodes: [{node: "@voiceover", id: "n_m5b2k8xc", state: "failed", reason: "ElevenLabs doesn't know this voice ID."},
-           {node: "@voiceover_lipsync", id: "n_w3q9h4rj", state: "draft", reason: "Not run: @voiceover failed"}],
+           {node: "@voiceover_scenes", id: "n_w3q9h4rj", state: "draft", reason: "Not run: @voiceover failed"}],
    next: "@voiceover failed: run n_m5b2k8xc+ again, changing its recipe in that run if it needs it"}
 ```
 
@@ -363,7 +363,7 @@ estimate({canvas: "s_k3f9qm2t", target: ["n_8t3kq7w2+"]})
 with its rate in words, so say "about 412, plus" those:
 
 - a speech node with any line linked from another node (the whole node);
-- transcribe, lip sync, background removal, and an Audio node's captions: by the input's length;
+- transcribe, background removal, and an Audio node's captions, beats or lip sync: by the input's length (lip sync by the seconds it takes);
 - a video or avatar with no `duration_seconds` of its own;
 - renders (timelines, motion graphics), agent work and research.
 

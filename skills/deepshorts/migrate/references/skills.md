@@ -41,7 +41,8 @@ org's first, then the global one).
 |---|---|
 | `generate_image`, `generate_video`, `generate_speech`, `generate_music` | The recipe of the same name; an avatar video is `generate_avatar`, a sound effect `generate_sound` |
 | `generate_captions` | `captions` on the voice's recipe; `transcribe` for a recording |
-| `generate_lipsync`, `extract_frame`, `remove_background` | Recipes: `lipsync`, `extract_frame`, `remove_background` |
+| `generate_lipsync` | `lipsync` on the voice's Audio recipe |
+| `extract_frame`, `remove_background` | Recipes of the same name |
 | `aspectRatio`, `durationSeconds`, `startImage`, `referenceImages`, `voiceId` | `aspect_ratio`, `duration_seconds`, `start_image`, `reference_images`, `voice_id` |
 | `ask_approval`, `ask_user`, `start_agent` | A checkpoint in words (`flavors`); an agent node |
 | `write_node`, `edit_node`, `wait_for_nodes`, `run_nodes`, `arrange_canvas` | Say what to make, not the call |

@@ -1,40 +1,59 @@
 Part of the `graphics` skill.
 
-# Mouth cues for a drawn avatar: the lipsync recipe
+# Mouth cues for a drawn avatar: lip sync on a voice
 
-`lipsync` makes no audio or video. It reads a narration and answers which mouth shape to show
-when, for an animated (cartoon) avatar a graphic draws over the narration. A photo-real talking
-avatar is `generate_avatar` instead (see `video`).
+Lip sync makes no audio or video. It reads a voice and answers which mouth shape to show when,
+for an animated (cartoon) avatar a graphic draws over the voice. It is a part of an **Audio node**,
+beside its captions and beats, never a node of its own. A photo-real talking avatar is
+`generate_avatar` instead (see `video`).
+
+## Asking for it
+
+| You want | Do |
+|---|---|
+| A new voice that brings its lip sync | Write `lipsync={{ model: "rhubarb" }}` on the node's line, after its settings, `captions` and `beats`, and run it. Every later sound of that node brings new lip sync into the same version |
+| Lip sync for a voice that has none (an upload, a Library voice) | `run({canvas, target: ["n_m7u2s5ic"], only: "lipsync"})`: a new version, the same sound |
+| Its lip sync failed (the sound landed) | The same `run` again makes it into that version |
+| To read it | `node_read`: `lipsync`, a short summary |
+| No lip sync any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, lipsync: "remove"})`: the sound stays, later sounds come without it |
 
 ```text
-  <json name="narration_lipsync" tool="lipsync" model="rhubarb" url={@narration} text={@script} />
+  <audio name="narration" tool="generate_speech" model="eleven_v3" voices={[{voice_id: @narrator, text: @script}]} language="hi" lipsync={{ model: "rhubarb" }} />
 ```
 
-| Setting | Notes |
-|---|---|
-| `url` | Required: the narration, an audio or video node (`{@narration}`). A video's sound is read for you |
-| `text` | The spoken script (words, or a link to a text node). Sharpens English results; pass it when you have it |
-| `language` | Leave out or `en` for English (a word recognizer, using `text`); any other code (`hi`, `ta`) uses a phonetic recognizer that works for every language, is less exact, and ignores `text` |
-| `extended_shapes` | Which optional shapes besides A to F the cues may use: `G`, `H`, `X` and their combinations (`GHX` when left out). Leave it out unless the avatar has no drawing for one |
+- Only an Audio node takes it. On any other node it is refused: "Lip sync goes on an Audio node."
+- An old node with `tool="lipsync"` is refused when run: "Lip sync is now part of the voice: add
+  it on the Audio node."
+- `language` is optional: `lipsync={{ model: "rhubarb", language: "hi" }}`. Left out, the speech
+  recipe's own `language` is used; with none known, a phonetic recognizer that works for every
+  language is used.
+- English (`en`, `en-IN`) uses a sharper word recognizer, helped by the voice's own script (you
+  need not pass it), for voices up to 6 minutes. Longer English voices and every other language
+  use the phonetic one: less exact, a few seconds to make. Voices run up to 20 minutes.
+- English takes about the voice's own length to make. The price follows those seconds and is
+  small: about 1.8 credits for 5 minutes of English.
 
-English takes about 1.5 times the audio's length (a minute of narration, about a minute and a
-half); other languages take seconds. Name the node after the narration and put it in its group.
+## What it holds
 
-## The node
+Linked as `@narration.lipsync` (all of it) or `@narration.lipsync.cues` (the cues only).
 
 ```json
 {
-  "duration": 9.2,
-  "recognizer": "phonetic",
-  "mouth_cues": [
-    { "start": 0.0, "end": 0.07, "value": "X" },
-    { "start": 0.07, "end": 0.2, "value": "B" }
+  "v": 1,
+  "model": "rhubarb",
+  "language": "en",
+  "mode": "words",
+  "duration": 35.78,
+  "cues": [
+    { "start": 0.0, "end": 0.03, "shape": "X" },
+    { "start": 0.03, "end": 0.2, "shape": "B" }
   ]
 }
 ```
 
-Times are seconds from the start of the narration; the cues cover it end to end with no gaps.
-Read every cue with `node_read`.
+`mode` is `words` (the word recognizer) or `phonetic`. Times are seconds from the start of the
+voice; the cues cover it end to end with no gaps. `node_read` gives the mode, language, duration,
+cue count, a count per shape and the first cues; read every cue in a script, or link them.
 
 ## Mouth shapes
 
@@ -50,7 +69,5 @@ Read every cue with `node_read`.
 | H | Tongue raised behind the teeth | long L |
 | X | Rest, mouth closed | silence |
 
-The avatar needs one drawing per shape it uses; a shape left out of `extended_shapes` is replaced
-by the nearest basic shape. The avatar graphic shows, at each moment (`frame / fps` seconds into
-the narration), the drawing for the cue that covers it; how the cues reach the graphic in the
-edit is the `editor` skill's.
+A drawn avatar needs one drawing per shape it uses. Drawing and animating a mascot from the cues
+is not built yet: do not promise an editor or graphic that reads them.

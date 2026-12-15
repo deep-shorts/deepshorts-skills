@@ -109,7 +109,7 @@ first (see `speech`) and link it.
   their consent.
 - Split a long narration into one avatar clip per scene: shorter clips render faster, fail less
   and are easier to recut.
-- A drawn (cartoon) avatar uses mouth cues instead: the `lipsync` recipe (see `graphics`).
+- A drawn (cartoon) avatar uses mouth cues instead: lip sync on the voice (see `graphics`).
 
 ## Other video recipes
 
