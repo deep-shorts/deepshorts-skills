@@ -41,11 +41,12 @@ lipsync={{ model: "rhubarb", language: "{@inputs.language}", mode: "words", scri
 
 | Setting | Default (left out) | Use it when |
 |---|---|---|
-| `language` (`hi`, `en`) | The speech recipe's language, else unknown (phonetic, any language) | The voice is an upload or a Library voice, or the flavor's form holds the language: `{@inputs.language}` |
+| `language`: a code (`en`, `hi`, `en-IN`), never a name like "English" | The speech recipe's language, else unknown (phonetic, any language) | The voice is an upload or a Library voice, or the flavor's form holds the language: `{@inputs.language}` |
 | `mode`: `words` or `phonetic` | From the language: English `words`, else `phonetic` | Mostly-English Hinglish sounds better in `words`; force `phonetic` when `words` came out wrong. `words` still becomes `phonetic` past 6 minutes |
 | `script` (words and `@` tags) | The speech node's own script | An upload, or a voice that strayed from its script. Used in `words` mode only |
 | `shapes`: any of `G`, `H`, `X`, in that order | `GHX` | The mascot has no drawing for one of them: leave it out and the cues use the shapes it has. `""` is the basic six only |
 
+- A tag in `language` must fill with a code too (`en`, `hi`, `en-IN`), not a name like "English": a flavor's form field for it holds codes.
 - Tags work as in a prompt: the lip sync waits for the node a tag names, shows "Input changed"
   when it changes, and the version records the words sent. A tag with no words fails the lip
   sync with the usual sentence; the sound is untouched.
