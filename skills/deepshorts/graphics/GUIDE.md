@@ -1,6 +1,6 @@
 ---
 name: graphics
-description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit with its six operations, doc_check, doc_save; never node_write for its content), a skill's graphic file, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
+description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit with its six operations, doc_check, a render; never node_write for its content), a skill's graphic file, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
   version: "33"
   taggable: "true"
@@ -101,7 +101,7 @@ it is: you **copy** it into a new graphic node, then it is the canvas's own grap
   `frame.set` from the header (`width`, `height`, `fps` or 30, `durationInFrames` = `durationMs`
   × fps / 1000, `posterFrame`, `role`, `leadInMs`) and one `input.declare` per field of the
   header's `inputs`. A chip's variation (`setup`: `inputs`, `elements`) goes on as `input.set`
-  and `part.set`. Then `doc_check` and `doc_save`, as any graphic.
+  and `part.set`. Then `doc_check`, as any graphic; it stays Live until a render makes the version.
 - It is a level 3 start too: copy it, then change the code with `source.edit` when it is close but
   not right. The skill's file never changes; only a person adds a new one.
 
@@ -110,9 +110,9 @@ it is: you **copy** it into a new graphic node, then it is the canvas's own grap
 ## The loop
 
 A graphic is a **document**: its source, frame, inputs and layer settings, changed by operations
-and saved as the node's next version. Its content is never written with `node_write` (content
-and edits are refused: "A motion graphic is edited with doc_edit and saved with doc_save."). Only
-a saved version is used anywhere else (the board's preview, a Video edit, a render).
+and stays Live (a Draft) until a render makes its version. Its content is never written with `node_write` (content
+and edits are refused: "A motion graphic is edited with doc_edit; only a render makes a version."). Only
+a rendered version is used anywhere else (the board's preview, a Video edit, a render); a timeline's render saves the graphics its clips follow first.
 
 1. **Decide the frame and length from the brief.** 1080×1920 for reels (9:16), 1920×1080 for
    landscape, 1080×1080 square. Read the size of any image or clip you'll use (`node_read` its
@@ -122,7 +122,7 @@ a saved version is used anywhere else (the board's preview, a Video edit, a rend
 3. **Add the node** with `canvas_edit`, a code node with no content (a new graphic's document
    starts empty):
    `edits: [{old: '    <image name="hero" … />', new: '    <image name="hero" … />\n    <code name="emi_card" />'}]`.
-   A Library graphic instead: `library_use({canvas, item: "li_…"})` places it already saved as v1.
+   A Library graphic instead: `library_use({canvas, item: "li_…"})` places it already as v1.
 4. **Print it**: `doc_print({canvas, node})` gives the frame and inputs on top, then the source
    with line numbers, its `rev`, `draft` and problems. Every `doc_edit` stands on what you last
    printed; an edit never printed is refused: "Print the graphic first (doc_print), then edit it."
@@ -131,9 +131,9 @@ a saved version is used anywhere else (the board's preview, a Video edit, a rend
    that need it with `source.edit`, never a rewrite.
 6. **Check it**: `doc_check({canvas, node})` until `ok: true`; fix only the lines its
    diagnostics name, with `source.edit`.
-7. **Save it**: `doc_save({canvas, node})` makes the node's next version with its compiled
-   graphic (refused while errors remain). It has no frames to look at until it renders: you work
-   from `doc_check`.
+7. **Render it** (`run` with `only: "video"`, see "Looking and rendering"): that makes the node's
+   next version with its compiled graphic (refused while errors remain). It has no frames to look
+   at until it renders: you work from `doc_check`.
 
 The six operations:
 
@@ -156,13 +156,14 @@ doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "Fixed line 14",
           ops: [{op: "source.edit", old: "spring({ frame fps })", new: "spring({ frame, fps })"}]})
 → {rev: 2, draft: true, diagnostics: []}
 doc_check({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})  → {rev: 2, diagnostics: [], ok: true}
-doc_save({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})   → {version: 1, unchanged: false}
+run({canvas: "s_k3f9qm2t", target: ["n_b9s6d2jw"], only: "video"})   → the version and its render
 ```
 
 Someone may change the same graphic while you work: `[CHANGED] Asha changed the code just now.`
 says what changed since your print and moves your mark; print it again, then edit. `doc_history`
 says what others changed since your last print. To go back, `node_write({canvas, node,
-baseVersion, fromVersion})` restores an older version as the next one.
+baseVersion, fromVersion})` brings an older version back as a Draft: a render then makes it
+the next version.
 
 ## Looking and rendering
 
@@ -179,13 +180,13 @@ baseVersion, fromVersion})` restores an older version as the next one.
   ```
 
   - Every graphic has the output `video` (an MP4 of the whole graphic). Add others with
-    `node_write` (`outputs`, the whole map; nothing renders): WebM, transparent WebM, GIF, a
+    `node_write` (`outputs`, the whole map; nothing renders): a GIF, a
     size or scale, a range in seconds, the graphic's `inputs` for a variant. A still is the
     output `still`, `format: "png"`, its frame `at` in seconds (0, the first, when left out).
   - Run it with `only` (an output's name); a run without it is refused: `@card renders by its
-    outputs: run it with only: "video".` Your unsaved changes are saved first ("Saved for a
+    outputs: run it with only: "video".` The render makes the version: your Draft is saved first ("Saved for a
     render"). The same version and settings again is `reused`, free.
-  - A render never changes the graphic: its card shows the live graphic. Link `@card.video`,
+  - A render never changes the Live graphic: its card shows it. Link `@card.video`,
     `@card.still` or `@card.video@3` in a post, a clip or a tool's input.
 
   Each setting, what's refused, reading a render: `references/rendering.md`.

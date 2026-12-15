@@ -1,6 +1,6 @@
 ---
 name: editor
-description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />` in a group) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_save, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run with only "video"; outputs for a GIF, a size, a frame rate; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
+description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run with only "video", which makes the version; outputs for a GIF, a size, a frame rate; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
   version: "53"
   taggable: "true"
@@ -13,7 +13,7 @@ In an installed copy: if a tool refuses something this guide says, see *When som
 A **timeline** is a document node on the canvas, `<timeline name="edit" />` in the canvas text:
 the live, editable video, with scenes, tracks, clips, text, graphics and captions. A person can open it in
 the editor and change anything while you work; every change lands as one revision. Only a
-**saved** version (`doc_save`) is used anywhere else. Read `canvas` first.
+rendered **version** is used anywhere else; edits stay Live (a Draft) until a render. Read `canvas` first.
 
 Every output stays editable: build the edit from the canvas's nodes (voice, captions, b-roll,
 graphics, music), never from pasted links, so a regenerated node can be picked up and a person
@@ -33,7 +33,7 @@ canvas_edit({canvas: "s_k3f9qm2t", message: "Added the edit", edits: [{
 It starts as an empty 9:16 timeline (1080 × 1920, 30 fps, one scene). `node_write` with content
 on a timeline is refused: its content is its document's.
 
-## The loop: print, edit, check, save
+## The loop: print, edit, check, render
 
 | Tool | Does |
 |---|---|
@@ -41,7 +41,6 @@ on a timeline is refused: its content is its document's.
 | `doc_edit(node, message, edits)` | Exact `{old, new}` edits on that text: each `old` found exactly once in the timeline as it is now. One change, one Undo |
 | `doc_edit(node, message, ops)` | Operations `{name, args}` for exact values (a clip's start, a track's volume, the background: `{name: "canvas.update", args: {patch: {background: "#0E0E12"}}}`). They stand on your read mark (or `base_rev`). The ids are the print's `item_…`: an op that asks for a `clipId` takes an item's id too, and changes its clip |
 | `doc_check(node, edits or ops?)` | The timeline's problems now; with edits or ops, tried and thrown away |
-| `doc_save(node, message?)` | The timeline as the node's next version. Problems never block a Save; `unchanged` when nothing changed since |
 | `doc_history(node)` | What others changed since your last read |
 | `doc_script(node, source \| script, message, params?)` | A script for bulk edits: many clips or scenes at once, as one change; your own, or a `.timeline.js` a flavor or skill ships, run by name |
 
@@ -49,7 +48,7 @@ on a timeline is refused: its content is its document's.
 2. Change it: text edits first (copy `old` from the print, change it); operations when you need
    an exact value. Several changes in one call land as one change.
 3. `doc_check`: fix every error; read each warning.
-4. `doc_save` when the person should see it as a version (a Draft is the unsaved state).
+4. Render (`run` with `only: "video"`) when the person should see it as a version.
 
 The text in full (elements, attributes, what an edit means): `references/timeline-text.md`.
 Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's
@@ -119,8 +118,8 @@ the binding (keep it as printed). A name in quotes is a plain ref that doesn't f
 
 ## Rendering
 
-A timeline renders itself. `run` it with `only: "video"` (or another output's name): unsaved
-changes are saved first, and the video lands in that version. Link `@edit.video` where a video is
+A timeline renders itself. `run` it with `only: "video"` (or another output's name): the
+render makes the version: your edits are saved first, and the video lands in it. Link `@edit.video` where a video is
 needed and `@edit.video.captions` for its words. Add outputs with `node_write` (`outputs`) when one
 timeline needs several files: a GIF, another size, another client's values.
 
@@ -128,22 +127,22 @@ timeline needs several files: a GIF, another size, another client's values.
 run({canvas: "s_k3f9qm2t", target: ["n_eeeeeeee"], only: "video"})
 ```
 
-- **Saved first.** Your own unsaved changes are saved as the next version ("Saved for a render")
-  and that version is rendered. Someone else's unsaved changes are never saved by a render: it
-  renders the last saved version and the run's node `note` says so (ask them to save, or Save in
-  the editor). `version: 3` (one timeline, with `only`) renders that older version as it is: the
+- **A render makes the version.** Your own Draft is saved as the next version ("Saved for a render")
+  and that version is rendered. The graphics its clips follow are saved first too, unless a
+  clip keeps a version (`ds://node/<id>@<v>`); one with errors refuses the render ("@card has
+  errors: fix them, then render @edit."). Someone else's Draft is never saved by a render: it
+  renders the last version and the run's `note` says so. `version: 3` (one timeline, with `only`) renders that older version as it is: the
   video goes into v3, the timeline doesn't move.
-- **A render never changes its version**, and editing and saving go on while it renders. Only a
+- **A render never changes its version**, and editing goes on while it renders. Only a
   second render of the same output is refused ("@edit is already being rendered: wait for it, or
   stop it."); two outputs render side by side. `run_status` shows how far it is
   ("rendering 42%"); `run_cancel` on its run stops it.
-- **The same request again** (the same saved document, files and settings) answers the render
+- **The same request again** (the same document, files and settings) answers the render
   already made: `reused`, "Already rendered: v2", no credits. Run with `fresh: true` only when the
   person asks for it.
 - Before anything is made the render is checked, and a refusal lists every problem, each naming
   its clip ("@hook_clip: the file of @broll v2 isn't there any more."): fix them all, then run
-  again. A render over 3 minutes asks for consent first; a render is at most 10 minutes (a
-  transparent WebM 2 minutes for now).
+  again. A render over 3 minutes asks for consent first; a render is at most 10 minutes.
 - The run's node names its `output` and its `render` (`rd_…`).
 
 ### Outputs

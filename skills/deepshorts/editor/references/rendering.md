@@ -3,16 +3,16 @@
 Part of the `editor` skill ("Rendering"): an output's settings, the names it takes and what's
 refused, reading a render, and where a render's captions come from.
 
-A timeline renders itself. `run` it with `only: "video"` (or another output's name): unsaved
-changes are saved first, and the video lands in that version. Its outputs are written whole with
+A timeline renders itself. `run` it with `only: "video"` (or another output's name): the
+render makes the version (your edits are saved first, and so are the graphics its clips follow), and the video lands in it. Its outputs are written whole with
 `node_write` (`outputs`, with `node` and nothing else); no version is made and nothing renders.
 
 ## An output's settings
 
 | Setting | What it does |
 |---|---|
-| `format` | `mp4` (the default: plays everywhere), `webm` (for the web; can be transparent), `gif` (a silent loop: keep it short) or `mp3` (the sound alone). |
-| `transparent` | A transparent background: WebM or GIF only. |
+| `format` | `mp4` (the default: plays everywhere), `gif` (a silent loop: keep it short) or `mp3` (the sound alone). |
+| `transparent` | A transparent background: GIF only. |
 | `size` | `720p`, `1080p`, `1440p` or `4k`: the short side in pixels, on the timeline's shape (a 9:16 stays 9:16). Left out, the timeline's size. |
 | `scale` | 0.25 to 2, instead of `size` (never both); a GIF defaults to 0.5. |
 | `fps` | 24, 30 or 60. Left out, the timeline's (30). 60 takes about twice as long to render. |
@@ -28,7 +28,7 @@ changes are saved first, and the video lands in that version. Its outputs are wr
   isn't renamed: add the new one, then take the old one off.
 - An output something uses can't be taken off ("@edit's gif_teaser is used by @post: unlink it
   first."). Its past renders stay in History.
-- `mp4` can't be transparent ("Transparent video needs WebM or GIF (or PNG, for a graphic's
+- `mp4` can't be transparent ("Transparent video needs GIF (or PNG, for a graphic's
   still)."); a GIF is silent; `every` and `loops` are for a GIF; 4K on a 720-wide timeline is
   refused ("4K is too large for this video: pick 1440p or smaller.").
 - Changing an output's settings makes it out of date (`current: false`): render it again.

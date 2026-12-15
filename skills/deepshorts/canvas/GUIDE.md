@@ -229,8 +229,8 @@ run({canvas: "s_k3f9qm2t", target: ["n_k3f9qm2t"],
   name it in the run to change its recipe.` In `changes`, `tool`, `model` and `prompt` replace and a setting
   set to `null` is removed.
 - **A timeline or a motion graphic renders itself**: `run({canvas, target: ["n_eeeeeeee"],
-  only: "video"})` (or another of its outputs' names; `version: 3` an older version's). Its
-  unsaved changes are saved first ("Saved for a render") and the render lands in that version;
+  only: "video"})` (or another of its outputs' names; `version: 3` an older version's). The
+  render makes the version: its Draft is saved first ("Saved for a render") and the render lands in it; a timeline's render saves the graphics its clips follow first, and a graphic with errors refuses it;
   the answer's node names its `output` and `render`. Run without `only`, it's refused:
   `@card renders by its outputs: run it with only: "video".` There's no render tool. Link
   `@edit.video` or `@card.video` where a video is needed. An Image Editor node renders the same way with

@@ -70,7 +70,7 @@ function render({ video, kit }) {
 }
 ```
 
-Then `doc_save`. Two people talking over each other share the recording: a strike over one voice
+The cut stays Live until a render makes the version. Two people talking over each other share the recording: a strike over one voice
 cuts the other's words in that time too (a restore brings them back too). The script's answer then
 carries a `CUT_ALSO` note naming them ("cut.strike(41, 52) also cut "yeah" (word 53, Speaker 2):
 said over those words."): tell the person. A pause someone talks over can't be shortened, and a

@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.65. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.66. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -163,15 +163,15 @@ from doing what they asked, do what they asked and mention the conflict.
 | `canvas` | Always, first: `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
 | `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
-| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`, `doc_save`; looking at one unsaved (`node_frames` with `looks`); rendering it to a picture (`run` with `only: "image"`, read as `@cover.image`) |
+| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_frames` with `looks`); rendering it to a picture, which makes the version (`run` with `only: "image"`, read as `@cover.image`) |
 | `video` | The `generate_video`, `generate_avatar` and `remove_background` recipes |
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
 | `music-and-sound` | The `generate_music` and `generate_sound` recipes; planning a video cut to its music |
 | `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look), `library_save` and `library_upload` (saving to the Library, only when asked) |
 | `research` | Any web research (your own search first; `web_search`, `web_scrape`); keeping findings with their sources |
-| `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), lip sync on a voice (`references/lipsync.md`) |
-| `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_save`, `doc_history`, and `doc_script` for bulk edits; rendering one into its own version with its captions (`run` with `only: "video"`, its outputs with `node_write`: a GIF, an mp3, another size or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
+| `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs, which makes its version (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), lip sync on a voice (`references/lipsync.md`) |
+| `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_history`, and `doc_script` for bulk edits; rendering one makes its version, with its captions (`run` with `only: "video"`, its outputs with `node_write`: a GIF, an mp3, another size or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
 | `posting` | Posting nodes (the `post` tool): sending finished work to Instagram (Reel, post, carousel) or the org's webhook, the account, the caption, when it goes; only a person sends it |
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
 | `skills` | `skill_search`, `skill_get`: finding and applying a media style, motion style, brand guide |

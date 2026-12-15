@@ -20,15 +20,15 @@ than `video` as it is: `<code name="card" id="n_c4rd7k2m" outputs={{ still: { fo
 node_write({canvas: "s_k3f9qm2t", node: "n_c4rd7k2m", outputs: {
   video: {},
   still: {format: "png", at: 1.5},
-  clear: {format: "webm", transparent: true},
+  clear: {format: "gif", transparent: true},
   teaser: {format: "gif", range: {from: 0, to: 3}, every: 2},
   diwali: {inputs: {title: "Diwali offer"}}}})
 ```
 
 | Setting | What it does |
 |---|---|
-| `format` | `mp4` (the default: plays everywhere), `webm` (for the web; can be transparent), `gif` (a silent loop: keep it short) or `png` (a still: one frame). |
-| `transparent` | A transparent background: WebM, GIF or PNG. |
+| `format` | `mp4` (the default: plays everywhere), `gif` (a silent loop: keep it short) or `png` (a still: one frame). |
+| `transparent` | A transparent background: GIF or PNG. |
 | `size` | `720p`, `1080p`, `1440p` or `4k`: the short side in pixels, on the graphic's shape. |
 | `scale` | 0.25 to 2, instead of `size` (never both); 1 is the document's size, a GIF defaults to 0.5. |
 | `range` | `{"from": 1.5, "to": 4}` in seconds. The whole graphic when left out. A graphic has no scenes. |
@@ -43,8 +43,8 @@ node_write({canvas: "s_k3f9qm2t", node: "n_c4rd7k2m", outputs: {
 - **A still's frame is the first (`0`) unless `at` is set**: a graphic with a lead-in starts
   empty, so give a still an `at` (its poster frame, for one).
 - A graphic's output takes no `fps` (it renders at its own frame rate), no `captions` (its render
-  has none) and is never an mp3. `mp4` can't be transparent ("Transparent video needs WebM or
-  GIF (or PNG, for a graphic's still)."); a GIF is silent.
+  has none) and is never an mp3. `mp4` can't be transparent ("Transparent video needs GIF (or
+  PNG, for a graphic's still)."); a GIF is silent.
 - A name is lowercase letters, digits and `_` (up to 40, starting with a letter); `captions` and
   `sound` are kept; 10 outputs at most. An output something uses can't be taken off ("@card's
   teaser is used by @post: unlink it first."). Changing an output's settings makes it out of date
@@ -58,9 +58,9 @@ run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
 
 - **Run it with `only`** (`"video"`, `"still"`, another output's name). A run without `only` is
   refused: `@card renders by its outputs: run it with only: "video".`
-- **Saved first.** Your own unsaved changes are saved as the next version ("Saved for a render")
-  and that version is rendered. Someone else's are never saved by a render: it renders the last
-  saved version and the run's node `note` says so. A Draft with errors is refused with those
+- **A render makes the version.** Your own Draft is saved as the next version ("Saved for a render")
+  and that version is rendered. Someone else's is never saved by a render: it renders the last
+  version and the run's node `note` says so. A Draft with errors is refused with those
   errors. `version: 3` renders an older version as it is.
 - **A render never changes the graphic.** The card and Preview show the live graphic ("Rendering
   · 40%" on the card while it renders); the renders show in its sheet (Edit's Renders, History's
@@ -71,7 +71,7 @@ run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
 - Before anything is made the render is checked, and a refusal lists every problem, each naming
   its clip ("@hook_clip: the file of @broll v2 isn't there any more."): fix them all, then run
   again. `run_status` shows how far it is ("rendering 42%"). A render over 3 minutes asks for
-  consent first; a render is at most 10 minutes (a transparent WebM 2 minutes for now).
+  consent first; a render is at most 10 minutes.
 
 ## Reading and using a render
 
