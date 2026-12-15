@@ -56,7 +56,8 @@ lipsync={{ model: "rhubarb", language: "{@inputs.language}", mode: "words", scri
 - Settings change the recipe, so a node that has run takes them with a run:
   `run({canvas, target: ["n_m7u2s5ic"], only: "lipsync", changes: {n_m7u2s5ic: {lipsync: {model: "rhubarb", mode: "phonetic"}}}})`.
   In the sheet, **Advanced settings** holds them until **Make lip sync again**.
-- The stored data says what was used: `shapes` and `scripted` (whether a script was sent).
+- `lipsync` in `changes` (or on the line) is replaced whole: pass every setting you keep, not only the one you change.
+- The stored data (`@voice.lipsync`) says what was used: `shapes` (the optional shapes allowed) and `scripted` (whether a script was sent). `node_read` reports them as `extra_shapes` and `scripted`; its `shapes` is the count of cues of each mouth shape.
 
 ## When it looks wrong
 
