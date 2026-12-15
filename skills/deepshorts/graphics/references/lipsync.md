@@ -22,8 +22,8 @@ beside its captions and beats, never a node of its own. A photo-real talking ava
 ```
 
 - Only an Audio node takes it. On any other node it is refused: "Lip sync goes on an Audio node."
-- An old node with `tool="lipsync"` is refused when run: "Lip sync is now part of the voice: add
-  it on the Audio node."
+- An old node with `tool="lipsync"` is refused when run: "Lip sync is now part of the voice: delete
+  @name and add lip sync on the Audio node."
 - `language` is optional: `lipsync={{ model: "rhubarb", language: "hi" }}`. Left out, the speech
   recipe's own `language` is used; with none known, a phonetic recognizer that works for every
   language is used.
