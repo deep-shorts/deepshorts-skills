@@ -228,13 +228,13 @@ run({canvas: "s_k3f9qm2t", target: ["n_k3f9qm2t"],
   A change for a node the run doesn't name is refused: `@scene_2 (n_p4w8d2nh) isn't in this run:
   name it in the run to change its recipe.` In `changes`, `tool`, `model` and `prompt` replace and a setting
   set to `null` is removed.
-- **A timeline or a motion graphic renders itself**: `run({canvas, target: ["n_eeeeeeee"],
-  only: "video"})` (or another of its outputs' names; `version: 3` an older version's). The
+- **A timeline or a motion graphic renders itself**: `run({canvas, target: ["n_eeeeeeee"]})`
+  renders `video` (`only: "teaser"` another of its outputs; `version: 3` an older version's). The
   render makes the version: its Draft is saved first ("Saved for a render") and the render lands in it; a timeline's render saves the graphics its clips follow first, and a graphic with errors refuses it;
-  the answer's node names its `output` and `render`. Run without `only`, it's refused:
-  `@card renders by its outputs: run it with only: "video".` There's no render tool. Link
-  `@edit.video` or `@card.video` where a video is needed. An Image Editor node renders the same way with
-  `only: "image"`, read as `@cover.image`. Outputs and their settings: `editor`,
+  the answer's node names its `output` and `render`. Named with a node that renders something
+  else, or has no outputs, a run with no `only` is refused: `@card renders by its outputs: run it
+  with only: "video".` There's no render tool. Link `@edit.video` or `@card.video` where a video
+  is needed. An Image Editor node renders the same way: run it, get its picture, read as `@cover`. Outputs and their settings: `editor`,
   "Rendering"; a graphic's (a PNG `still` too): `graphics`, "Looking and rendering".
 
 ```text

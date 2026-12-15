@@ -23,11 +23,11 @@ Add the node to a group with nothing in it: `<image-editor name="cover" />` with
 | 2. Build | `doc_script({canvas, node, message, source, params?})`: the way to make a picture or change many things |
 | 3. Look | `node_frames({canvas, node})`: the picture's Draft as it is now, as often as you need |
 | 4. Fix | `doc_edit({canvas, node, message, edits})` for a word or a number, else a small `doc_script`. Look again |
-| 5. Render | `run({canvas, target: ["n_…"], only: "image"})`: the next version, as a PNG; read elsewhere as `@cover.image`. Until then it is Live, a Draft. Problems never block it |
+| 5. Render | `run({canvas, target: ["n_…"]})`: the picture, as the next version (a PNG); read elsewhere as `@cover`. Until then it is Live, a Draft. Problems never block it |
 
 Looks (`looks`, up to 4 on one sheet, 4 to 10 seconds): `whole`, `layer:title` (alone), `upto:title` (with all below it), `without:title`, `area:70,110,400,300` (a close crop). `size`: `phone` (as a feed shows it), `normal`, `detail` (one look). An `area` comes at its real size, never larger. The finished file: `node_frames` with `render: "rd_…"`; `node_read` with it gives its width and height.
 
-A JPEG, or twice the size: `node_write({canvas, node, outputs: {image: {format: "jpeg", scale: 2}}})`, then run it.
+A JPEG, or twice the size: `node_write({canvas, node, outputs: {image: {format: "jpeg", scale: 2}}})` sets the picture's format and scale, then run it. `version: 3` in the run renders an older version as it is.
 
 ## The picture
 

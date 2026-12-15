@@ -26,8 +26,8 @@ link      := '@' nodeName ( '.' part )*                           @hero · @inpu
 
 `input` is an Input node (a JSON with a form: a flavor's Fill in, or a gate's question).
 `timeline` is a Video edit (a document node). It renders itself: its **outputs** (`video` always)
-print right after its id, `outputs={{ gif_teaser: { format: "gif", size: "720p" } }}`, only when
-there's more than `video` as it is; `run` it with `only: "video"` and link the render as
+print right after its id, `outputs={{ teaser: { size: "720p", range: { scene: 1 } } }}`, only when
+there's more than `video` as it is; `run` it (it renders `video`) and link the render as
 `@edit.video`, its words as `@edit.video.captions` (`editor`, "Rendering"). A motion graphic's
 `<code>` line takes `outputs` the same way (a PNG `still` too), read as `@card.video` or
 `@card.still` (`graphics`, "Looking and rendering"). There's no render tool: a recipe with

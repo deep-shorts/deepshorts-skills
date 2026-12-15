@@ -1,6 +1,6 @@
 ---
 name: editor
-description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run with only "video", which makes the version; outputs for a GIF, a size, a frame rate; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
+description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run renders video and makes the version; outputs for a size, a scene, an MP3; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
   version: "53"
   taggable: "true"
@@ -48,7 +48,7 @@ on a timeline is refused: its content is its document's.
 2. Change it: text edits first (copy `old` from the print, change it); operations when you need
    an exact value. Several changes in one call land as one change.
 3. `doc_check`: fix every error; read each warning.
-4. Render (`run` with `only: "video"`) when the person should see it as a version.
+4. Render (`run` it) when the person should see it as a version.
 
 The text in full (elements, attributes, what an edit means): `references/timeline-text.md`.
 Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's
@@ -118,20 +118,23 @@ the binding (keep it as printed). A name in quotes is a plain ref that doesn't f
 
 ## Rendering
 
-A timeline renders itself. `run` it with `only: "video"` (or another output's name): the
-render makes the version: your edits are saved first, and the video lands in it. Link `@edit.video` where a video is
-needed and `@edit.video.captions` for its words. Add outputs with `node_write` (`outputs`) when one
-timeline needs several files: a GIF, another size, another client's values.
+A timeline renders itself. `run` it (it renders `video`; another output by name, `only:
+"teaser"`): the render makes the version: your edits are saved first, and the video lands in it.
+Link `@edit.video` where a video is needed and `@edit.video.captions` for its words. Add outputs
+with `node_write` (`outputs`) for other files (MP4 or MP3): a size, a scene, a client's values.
 
 ```text
-run({canvas: "s_k3f9qm2t", target: ["n_eeeeeeee"], only: "video"})
+run({canvas: "s_k3f9qm2t", target: ["n_eeeeeeee"]})
 ```
+
+Named with `@script`, a run with no `only` is refused (`@edit renders by its outputs: run it
+with only: "video".`).
 
 - **A render makes the version.** Your own Draft is saved as the next version ("Saved for a render")
   and that version is rendered. The graphics its clips follow are saved first too, unless a
   clip keeps a version (`ds://node/<id>@<v>`); one with errors refuses the render ("@card has
   errors: fix them, then render @edit."). Someone else's Draft is never saved by a render: it
-  renders the last version and the run's `note` says so. `version: 3` (one timeline, with `only`) renders that older version as it is: the
+  renders the last version and the run's `note` says so. `version: 3` (one timeline) renders that older version as it is: the
   video goes into v3, the timeline doesn't move.
 - **A render never changes its version**, and editing goes on while it renders. Only a
   second render of the same output is refused ("@edit is already being rendered: wait for it, or
@@ -150,18 +153,17 @@ run({canvas: "s_k3f9qm2t", target: ["n_eeeeeeee"], only: "video"})
 Every timeline has the output `video`: an MP4 of the whole video at the timeline's size and frame
 rate. Change it, or add others, with `node_write` and `outputs`: the whole map, with `node` and
 nothing else (no version is made). The text view prints them on the timeline's line when there's
-more than `video` as it is: `<timeline name="edit" outputs={{ gif_teaser: { format: "gif", size:
-"720p" } }} />`.
+more than `video` as it is: `<timeline name="edit" outputs={{ teaser: { size: "720p", range: {
+scene: 1 } } }} />`.
 
 ```text
 node_write({canvas: "s_k3f9qm2t", node: "n_eeeeeeee", outputs: {
   video: {},
-  gif_teaser: {format: "gif", size: "720p", range: {scene: 1}},
+  teaser: {size: "720p", range: {scene: 1}},
   client_b: {inputs: {brand_color: "#E4572E"}}}})
 ```
 
-Each setting (format, transparent, size or scale, fps 24, 30 or 60, range, every, loops, captions,
-inputs), the names an output takes and what's refused: `references/rendering.md`. `video` can't be
+Each setting (format mp4 or mp3, size or scale, fps 24, 30 or 60, range, captions, inputs), the names an output takes and what's refused: `references/rendering.md`. `video` can't be
 removed, an output something uses can't be taken off, and changing an output's settings makes it
 out of date: render it again.
 
@@ -172,7 +174,7 @@ out of date: render it again.
   that render's file (`media`) and captions (`content`).
 - Link `@edit.video` (its newest ready render, even when a newer version has none yet) where a
   video is needed: a recipe's input, a Post (`posting`), a clip in another timeline
-  (`ds://node/<id>?output=video`). `@edit.video.captions` is its words; `@edit.gif_teaser` another
+  (`ds://node/<id>?output=video`). `@edit.video.captions` is its words; `@edit.teaser` another
   output. A timeline can't play its own render ("A timeline can't play its own render.").
 
 **A render gives its captions too** (free, no extra step): the words of what plays, in a Caption
@@ -203,7 +205,7 @@ Render `@cut` again after the cut changes, then the edit's script: the lane poin
 ### Motion graphics
 
 A motion graphic renders its own outputs the same way (`graphics`, "Looking and rendering"):
-`run` it with `only: "video"`, link `@card.video`. There's no render tool: a recipe with
+`run` it (it renders `video`), link `@card.video`. There's no render tool: a recipe with
 `tool: "render"` is refused ("There's no render tool: a timeline or a graphic renders its own
 outputs."). In a timeline a graphic plays as code (a `<code>` item); its render `@card.video`
 plays as a `<clip>`, and `@card.still` (a PNG output) only as an `<image>` ("@card's still is a

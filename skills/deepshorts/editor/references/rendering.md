@@ -3,22 +3,20 @@
 Part of the `editor` skill ("Rendering"): an output's settings, the names it takes and what's
 refused, reading a render, and where a render's captions come from.
 
-A timeline renders itself. `run` it with `only: "video"` (or another output's name): the
-render makes the version (your edits are saved first, and so are the graphics its clips follow), and the video lands in it. Its outputs are written whole with
+A timeline renders itself. `run` it: with no `only` it renders `video`; another output is run by
+its name (`only: "teaser"`). The render makes the version (your edits are saved first, and so are the graphics its clips follow), and the video lands in it. Its outputs are written whole with
 `node_write` (`outputs`, with `node` and nothing else); no version is made and nothing renders.
 
 ## An output's settings
 
 | Setting | What it does |
 |---|---|
-| `format` | `mp4` (the default: plays everywhere), `gif` (a silent loop: keep it short) or `mp3` (the sound alone). |
-| `transparent` | A transparent background: GIF only. |
+| `format` | `mp4` (the default: plays everywhere) or `mp3` (the sound alone). GIF and WebM aren't offered ("GIF isn't offered any more: pick MP4."). |
+| `transparent` | Not on a timeline: "Only a PNG still can be transparent." (a graphic's). |
 | `size` | `720p`, `1080p`, `1440p` or `4k`: the short side in pixels, on the timeline's shape (a 9:16 stays 9:16). Left out, the timeline's size. |
-| `scale` | 0.25 to 2, instead of `size` (never both); a GIF defaults to 0.5. |
+| `scale` | 0.25 to 2, instead of `size` (never both). |
 | `fps` | 24, 30 or 60. Left out, the timeline's (30). 60 takes about twice as long to render. |
 | `range` | `{"scene": 2}`, or `{"from": 1.5, "to": 4}` in seconds. The whole video when left out. |
-| `every` | GIF only: keep every Nth frame (default 2). |
-| `loops` | GIF only: left out, it loops forever; 0 plays once. |
 | `captions` | `false`: no captions with its renders. On by default and free. |
 | `inputs` | The timeline's variables for this output, by name: plain values and Library items (`ds://library/…`) only, never a node ("Pick a Library item, or change the variable on the timeline."). One output per client, each with its own values. |
 
@@ -26,11 +24,9 @@ render makes the version (your edits are saved first, and so are the graphics it
   `sound` are kept; 10 outputs at most.
 - `video` is always there: left out of the map, it comes back as it is by default. An output
   isn't renamed: add the new one, then take the old one off.
-- An output something uses can't be taken off ("@edit's gif_teaser is used by @post: unlink it
+- An output something uses can't be taken off ("@edit's teaser is used by @post: unlink it
   first."). Its past renders stay in History.
-- `mp4` can't be transparent ("Transparent video needs GIF (or PNG, for a graphic's
-  still)."); a GIF is silent; `every` and `loops` are for a GIF; 4K on a 720-wide timeline is
-  refused ("4K is too large for this video: pick 1440p or smaller.").
+- 4K on a 720-wide timeline is refused ("4K is too large for this video: pick 1440p or smaller.").
 - Changing an output's settings makes it out of date (`current: false`): render it again.
 
 ## Reading a render

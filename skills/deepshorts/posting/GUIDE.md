@@ -40,8 +40,8 @@ refused.
 
 The video or image goes in `pins`, not in an attribute. **A timeline's video is its render:** pin
 `@edit.video` (the newest ready render of its `video` output; `pins={@edit.video}`), never the
-timeline itself; render it first (`run` with `only: "video"`, `editor`). Another of its outputs,
-`@edit.gif_teaser`, works when it's a video; an mp3 output can't be posted. A motion graphic's
+timeline itself; render it first (`run` it, `editor`). Another of its outputs,
+`@edit.teaser`, works when it's a video; an mp3 output can't be posted. A motion graphic's
 render is pinned the same way, `pins={@card.video}`; its still (`@card.still`, a picture) goes
 only as a YouTube thumbnail. A video that isn't vertical is not a
 Reel: say so and ask before you post it as one. **An image post is between 4:5 (tall) and

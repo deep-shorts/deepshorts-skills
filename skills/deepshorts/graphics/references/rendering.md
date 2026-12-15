@@ -20,31 +20,29 @@ than `video` as it is: `<code name="card" id="n_c4rd7k2m" outputs={{ still: { fo
 node_write({canvas: "s_k3f9qm2t", node: "n_c4rd7k2m", outputs: {
   video: {},
   still: {format: "png", at: 1.5},
-  clear: {format: "gif", transparent: true},
-  teaser: {format: "gif", range: {from: 0, to: 3}, every: 2},
+  clear: {format: "png", at: 1.5, transparent: true},
+  teaser: {range: {from: 0, to: 3}, size: "720p"},
   diwali: {inputs: {title: "Diwali offer"}}}})
 ```
 
 | Setting | What it does |
 |---|---|
-| `format` | `mp4` (the default: plays everywhere), `gif` (a silent loop: keep it short) or `png` (a still: one frame). |
-| `transparent` | A transparent background: GIF or PNG. |
+| `format` | `mp4` (the default: plays everywhere) or `png` (a still: one frame). GIF and WebM aren't offered ("GIF isn't offered any more: pick MP4."). |
+| `transparent` | A transparent background: a PNG still only. |
 | `size` | `720p`, `1080p`, `1440p` or `4k`: the short side in pixels, on the graphic's shape. |
-| `scale` | 0.25 to 2, instead of `size` (never both); 1 is the document's size, a GIF defaults to 0.5. |
+| `scale` | 0.25 to 2, instead of `size` (never both); 1 is the document's size. |
 | `range` | `{"from": 1.5, "to": 4}` in seconds. The whole graphic when left out. A graphic has no scenes. |
 | `at` | A still's frame, in seconds. Left out: the graphic's `posterFrame` when it set one, else `0` (the first frame). PNG only. |
-| `every` | GIF only: keep every Nth frame (default 2). |
-| `loops` | GIF only: left out, it loops forever; 0 plays once. |
 | `inputs` | The graphic's inputs for this output only (a variant): one graphic gives several videos without a copy. Plain values and Library items (`ds://library/…`) only, never a node of the board ("Pick a Library item, or change the input on the graphic."). |
 
-- **A still is the output `still`** by convention: `format: "png"` and `at`. It takes no range,
-  `every` or `loops` ("@card's still is a picture: pick a frame, not a range."). `video` is
+- **A still is the output `still`** by convention: `format: "png"` and `at`. It takes no range
+  ("@card's still is a picture: pick a frame, not a range."). `video` is
   always a video ("@card's video is always a video: add a still output for a picture.").
 - **A still's frame is the first (`0`) unless `at` is set**: a graphic with a lead-in starts
   empty, so give a still an `at` (its poster frame, for one).
 - A graphic's output takes no `fps` (it renders at its own frame rate), no `captions` (its render
-  has none) and is never an mp3. `mp4` can't be transparent ("Transparent video needs GIF (or
-  PNG, for a graphic's still)."); a GIF is silent.
+  has none) and is never an mp3. Only a still is transparent ("Only a PNG still can be
+  transparent.").
 - A name is lowercase letters, digits and `_` (up to 40, starting with a letter); `captions` and
   `sound` are kept; 10 outputs at most. An output something uses can't be taken off ("@card's
   teaser is used by @post: unlink it first."). Changing an output's settings makes it out of date
@@ -56,8 +54,9 @@ node_write({canvas: "s_k3f9qm2t", node: "n_c4rd7k2m", outputs: {
 run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
 ```
 
-- **Run it with `only`** (`"video"`, `"still"`, another output's name). A run without `only` is
-  refused: `@card renders by its outputs: run it with only: "video".`
+- **A run with no `only` renders `video`**; another output is run by its name (`only: "still"`).
+  Named with nodes that have no outputs, or with a node whose own output differs, a run with no
+  `only` is refused: `@card renders by its outputs: run it with only: "video".`
 - **A render makes the version.** Your own Draft is saved as the next version ("Saved for a render")
   and that version is rendered. Someone else's is never saved by a render: it renders the last
   version and the run's node `note` says so. A Draft with errors is refused with those

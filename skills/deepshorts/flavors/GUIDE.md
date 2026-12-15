@@ -245,7 +245,7 @@ thinking between them:
 3. **Checkpoint** if the flavor names one (see below).
 4. **Part 2, the assets**: voice, visuals, graphics, music, placed as Drafts in one or two edits,
    then run.
-5. **Part 3, the edit**: the timeline, then its render (`run` it with `only: "video"`: a timeline
+5. **Part 3, the edit**: the timeline, then its render (`run` it: a timeline
    renders itself, `editor`; there's no render tool).
 
 Run each part as its own `canvas_script` call, with `run(...)` at the end naming what that part
@@ -272,7 +272,7 @@ Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice,
    captions={{ model: "scribe_v2", language: "hi" }} when its words are needed (a voice carries its
    own; never a Caption node transcribing it); one generate_image per scene at the flavor's model
    and 9:16; run: true.
-6. The timeline, then run @edit with only: "video" (see editor). Report the render's link
+6. The timeline, then run @edit (see editor). Report the render's link
    (node_read's renders); a post pins @edit.video and waits for the OK.
 ```
 

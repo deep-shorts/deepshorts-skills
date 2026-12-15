@@ -56,7 +56,7 @@ That's a Draft, so it saves at once. A link change saves at once on any node and
 
 A timeline's `outputs` (its render settings by name) change the same way, on its line, and save
 at once: no version is made and nothing renders. `video` left out comes back as it is by default;
-an output something uses can't be taken off ("@edit's gif_teaser is used by @post: unlink it
+an output something uses can't be taken off ("@edit's teaser is used by @post: unlink it
 first.").
 
 ## Change the recipe of a node that has run

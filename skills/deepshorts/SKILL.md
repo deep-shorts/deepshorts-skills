@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.66. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.67. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -125,7 +125,7 @@ the examples in these skills pass it, as you must.
    what is new. Check a node's state on the canvas before you say it is done; report failures
    plainly with what you will do next.
 6. **Consent.** A big action (deleting a generated or rendered video, a 4K video, a large run, a
-   long render: `run` with `only: "video"` on a timeline or a graphic over 3 minutes too) is refused once with `NEEDS_CONFIRM`, its reason and its credits. Ask the person
+   long render: `run` of a timeline or a graphic over 3 minutes too) is refused once with `NEEDS_CONFIRM`, its reason and its credits. Ask the person
    in your own window with that reason and cost; only after they agree, call again with
    `confirm: true`. What you put on the Calendar is a draft until the person approves it in the
    app, and a post you run is a draft only a person sends, whatever the flavor says: give them the
@@ -163,15 +163,15 @@ from doing what they asked, do what they asked and mention the conflict.
 | `canvas` | Always, first: `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
 | `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
-| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_frames` with `looks`); rendering it to a picture, which makes the version (`run` with `only: "image"`, read as `@cover.image`) |
+| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_frames` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |
 | `video` | The `generate_video`, `generate_avatar` and `remove_background` recipes |
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
 | `music-and-sound` | The `generate_music` and `generate_sound` recipes; planning a video cut to its music |
 | `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look), `library_save` and `library_upload` (saving to the Library, only when asked) |
 | `research` | Any web research (your own search first; `web_search`, `web_scrape`); keeping findings with their sources |
-| `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs, which makes its version (`run` with `only: "video"`, a PNG `still`, read as `@card.video`), lip sync on a voice (`references/lipsync.md`) |
-| `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_history`, and `doc_script` for bulk edits; rendering one makes its version, with its captions (`run` with `only: "video"`, its outputs with `node_write`: a GIF, an mp3, another size or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
+| `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs, which makes its version (`run` renders `video`, read as `@card.video`; a PNG `still` by its name), lip sync on a voice (`references/lipsync.md`) |
+| `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_history`, and `doc_script` for bulk edits; rendering one makes its version, with its captions (`run` renders `video`, its other outputs by name with `only`, set with `node_write`: an mp3, another size, a scene or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
 | `posting` | Posting nodes (the `post` tool): sending finished work to Instagram (Reel, post, carousel) or the org's webhook, the account, the caption, when it goes; only a person sends it |
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
 | `skills` | `skill_search`, `skill_get`: finding and applying a media style, motion style, brand guide |
@@ -290,7 +290,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v2, whisper-1 |
 | `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale |
 | `remove_background` | Video | robust_video_matting |
-| `extract_frame`, `gate` | Image, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it with `only: "video"` | One engine: no `model` |
+| `extract_frame`, `gate` | Image, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it (it renders `video`) | One engine: no `model` |
 | `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
 | `agent` | Its report | Optional: claude-opus-5-5, claude-sonnet-5-5, gemini-4-neon, gemini-4-hydrogen, gemini-4-argon, gemini-3.1-pro, gemini-3.8-flash, gpt-oss-120b, kimi-k3 (default claude-sonnet-5-5) |
 

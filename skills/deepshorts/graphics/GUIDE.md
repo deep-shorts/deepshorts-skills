@@ -131,7 +131,7 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
    that need it with `source.edit`, never a rewrite.
 6. **Check it**: `doc_check({canvas, node})` until `ok: true`; fix only the lines its
    diagnostics name, with `source.edit`.
-7. **Render it** (`run` with `only: "video"`, see "Looking and rendering"): that makes the node's
+7. **Render it** (`run` it, see "Looking and rendering"): that makes the node's
    next version with its compiled graphic (refused while errors remain). It has no frames to look
    at until it renders: you work from `doc_check`.
 
@@ -156,7 +156,7 @@ doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "Fixed line 14",
           ops: [{op: "source.edit", old: "spring({ frame fps })", new: "spring({ frame, fps })"}]})
 → {rev: 2, draft: true, diagnostics: []}
 doc_check({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})  → {rev: 2, diagnostics: [], ok: true}
-run({canvas: "s_k3f9qm2t", target: ["n_b9s6d2jw"], only: "video"})   → the version and its render
+run({canvas: "s_k3f9qm2t", target: ["n_b9s6d2jw"]})   → the version and its render (video)
 ```
 
 Someone may change the same graphic while you work: `[CHANGED] Asha changed the code just now.`
@@ -176,15 +176,17 @@ the next version.
   ```text
   node_write({canvas: "s_k3f9qm2t", node: "n_c4rd7k2m", outputs: {
     video: {}, still: {format: "png", at: 1.5}, diwali: {inputs: {title: "Diwali offer"}}}})
-  run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "video"})
+  run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
   ```
 
   - Every graphic has the output `video` (an MP4 of the whole graphic). Add others with
-    `node_write` (`outputs`, the whole map; nothing renders): a GIF, a
+    `node_write` (`outputs`, the whole map; nothing renders): a
     size or scale, a range in seconds, the graphic's `inputs` for a variant. A still is the
     output `still`, `format: "png"`, its frame `at` in seconds (0, the first, when left out).
-  - Run it with `only` (an output's name); a run without it is refused: `@card renders by its
-    outputs: run it with only: "video".` The render makes the version: your Draft is saved first ("Saved for a
+  - A run with no `only` renders `video`; another output is run by its name (`only: "still"`).
+    Named with a node that renders something else, a run with no `only` is refused: `@card
+    renders by its outputs: run it with only: "video".` A render is an MP4 or a PNG still. The
+    render makes the version: your Draft is saved first ("Saved for a
     render"). The same version and settings again is `reused`, free.
   - A render never changes the Live graphic: its card shows it. Link `@card.video`,
     `@card.still` or `@card.video@3` in a post, a clip or a tool's input.
