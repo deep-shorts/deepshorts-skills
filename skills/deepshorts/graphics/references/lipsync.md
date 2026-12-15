@@ -27,8 +27,8 @@ beside its captions and beats, never a node of its own. A photo-real talking ava
 - English (`en`, `en-IN`) uses a sharper word recognizer, helped by the voice's own script (you
   need not pass it), for voices up to 6 minutes. Longer English voices and every other language
   use the phonetic one: less exact, a few seconds to make. Voices run up to 20 minutes.
-- English takes about the voice's own length to make. The price follows those seconds and is
-  small: about 1.8 credits for 5 minutes of English.
+- English takes about the voice's own length to make. The price follows those seconds: `estimate`
+  gives it.
 
 ## Settings
 

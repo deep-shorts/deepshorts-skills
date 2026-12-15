@@ -331,7 +331,7 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 | You want | Do |
 |---|---|
 | A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Every later sound of that node brings new ones |
-| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged: a fraction of a credit a song (answers round it up to 1), about 15 seconds |
+| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged (`estimate` gives the cost); about 15 seconds |
 | Its beats failed (the sound landed) | The same `run` again finds them into that version |
 | To read them | `node_read`: `beats`, the map in a few lines |
 | No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, beats: "remove"})`: the sound stays, later sounds come without them |
@@ -355,8 +355,8 @@ one is priced as a new take); `n_…+` it and everything after it. `by` splits t
 
 ```text
 estimate({canvas: "s_k3f9qm2t", target: ["n_8t3kq7w2+"]})
-→ {credits: 412, nodes: 9, by: [{tool: "generate_video", credits: 360, nodes: 4}, …],
-   byUse: [{tool: "generate_speech", nodes: 1, rate: "0.96 credits per 100 characters"}, {tool: "agent", nodes: 1, rate: "by tokens"}]}
+→ {credits: <total>, nodes: 9, by: [{tool: "generate_video", credits: <n>, nodes: 4}, …],
+   byUse: [{tool: "generate_speech", nodes: 1, rate: "<credits per 100 characters>"}, {tool: "agent", nodes: 1, rate: "by tokens"}]}
 ```
 
 `credits` is priced from each node's own request. `byUse` is what the request doesn't settle, each

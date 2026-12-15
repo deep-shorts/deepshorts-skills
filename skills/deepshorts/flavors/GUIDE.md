@@ -224,7 +224,7 @@ The page names the stops where the person approves before money is spent on what
 - Prepare first: the node to approve is written and readable.
 - Ask in your own window, with the node's link and the cost of what comes next:
   "The script is ready: https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_scr1pt0a. The voice,
-  images and render after it cost about 410 credits. Go ahead, or change something?"
+  images and render after it cost about <the estimate's credits> credits. Go ahead, or change something?"
 - If the person may be away (a phone, a long run), place a `gate` with the question and give its
   link instead; check with `run_status` after `checkAfterSeconds` (`run_wait` wakes when they answer).
 - Read the node again after their OK: they may have edited it.
