@@ -122,3 +122,5 @@ an approved script.
 - A talking avatar: `audio={@voiceover}` on `generate_avatar` (see `video`).
 - A drawn avatar's mouth cues: put `lipsync={{ model: "rhubarb" }}` on the voice's own line, after
   `captions`; every new sound brings its cues, read as `@voiceover.lipsync.cues` (see `graphics`).
+  Tune it with `language`, `mode`, `script` and `shapes` (defaults come from the voice; `graphics`
+  lists when to change each).

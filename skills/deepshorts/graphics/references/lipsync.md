@@ -24,14 +24,48 @@ beside its captions and beats, never a node of its own. A photo-real talking ava
 - Only an Audio node takes it. On any other node it is refused: "Lip sync goes on an Audio node."
 - An old node with `tool="lipsync"` is refused when run: "Lip sync is now part of the voice: delete
   @name and add lip sync on the Audio node."
-- `language` is optional: `lipsync={{ model: "rhubarb", language: "hi" }}`. Left out, the speech
-  recipe's own `language` is used; with none known, a phonetic recognizer that works for every
-  language is used.
 - English (`en`, `en-IN`) uses a sharper word recognizer, helped by the voice's own script (you
   need not pass it), for voices up to 6 minutes. Longer English voices and every other language
   use the phonetic one: less exact, a few seconds to make. Voices run up to 20 minutes.
 - English takes about the voice's own length to make. The price follows those seconds and is
   small: about 1.8 credits for 5 minutes of English.
+
+## Settings
+
+Four optional settings tune it, each left out for its automatic default. A flavor's form can fill
+`language` and `script` with tags, as in a prompt.
+
+```text
+lipsync={{ model: "rhubarb", language: "{@inputs.language}", mode: "words", script: "{@script}", shapes: "GX" }}
+```
+
+| Setting | Default (left out) | Use it when |
+|---|---|---|
+| `language` (`hi`, `en`) | The speech recipe's language, else unknown (phonetic, any language) | The voice is an upload or a Library voice, or the flavor's form holds the language: `{@inputs.language}` |
+| `mode`: `words` or `phonetic` | From the language: English `words`, else `phonetic` | Mostly-English Hinglish sounds better in `words`; force `phonetic` when `words` came out wrong. `words` still becomes `phonetic` past 6 minutes |
+| `script` (words and `@` tags) | The speech node's own script | An upload, or a voice that strayed from its script. Used in `words` mode only |
+| `shapes`: any of `G`, `H`, `X`, in that order | `GHX` | The mascot has no drawing for one of them: leave it out and the cues use the shapes it has. `""` is the basic six only |
+
+- Tags work as in a prompt: the lip sync waits for the node a tag names, shows "Input changed"
+  when it changes, and the version records the words sent. A tag with no words fails the lip
+  sync with the usual sentence; the sound is untouched.
+- An upload or a Library voice (a node with no tool) holds `lipsync` alone:
+  `lipsync={{ model: "rhubarb", language: "en" }}` on an English upload gives `words`, not
+  `phonetic`. Its captions and beats stay as they are.
+- Settings change the recipe, so a node that has run takes them with a run:
+  `run({canvas, target: ["n_m7u2s5ic"], only: "lipsync", changes: {n_m7u2s5ic: {lipsync: {model: "rhubarb", mode: "phonetic"}}}})`.
+  In the sheet, **Advanced settings** holds them until **Make lip sync again**.
+- The stored data says what was used: `shapes` and `scripted` (whether a script was sent).
+
+## When it looks wrong
+
+| You see | Try |
+|---|---|
+| The mouth is vague on an English voice | Add `script` (the words said), with `mode: "words"` |
+| A Hinglish voice looks off | Try the other `mode`: `words` for mostly English, `phonetic` for mostly Hindi |
+| The mascot has no drawing for a shape | Narrow `shapes`, for example `"X"` or `""` |
+| The mouth is a frame late | Start each shape about 40 ms early when drawing. That is the mascot's job; the data stays as Rhubarb gives it |
+
 
 ## What it holds
 
