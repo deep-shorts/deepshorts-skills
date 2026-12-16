@@ -1,8 +1,8 @@
 ---
 name: canvas
-description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
+description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave on nodes (comment_list, comment_read, comment_reply, comment_resolve, handled only when the person asks), and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "40"
+  version: "41"
 ---
 
 # The canvas
@@ -510,6 +510,13 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
 - A `node_write` from a `baseVersion` older than a version someone else made since is
   `CHANGED` too (`Sumeet changed @script · version just now.`): read the node again, then write.
 - Never quietly undo a person's change. If you must, say so in the edit's `message` and in your reply.
+
+## Comments
+
+People leave comments on a node; you read and close them with `comment_list`, `comment_read`,
+`comment_reply` and `comment_resolve`. Handle them only when the person asks, or ask first. Read a
+thread before changing anything, resolve it with a reply naming what changed and the version, and
+reply with a question (leaving it open) when unsure. `references/comments.md`.
 
 ## Versions and going back
 
