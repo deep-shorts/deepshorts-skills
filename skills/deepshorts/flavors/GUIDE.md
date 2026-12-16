@@ -272,8 +272,9 @@ Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice,
    captions={{ model: "scribe_v2", language: "hi" }} when its words are needed (a voice carries its
    own; never a Caption node transcribing it); one generate_image per scene at the flavor's model
    and 9:16; run: true.
-6. The timeline, then run @edit (see editor). Report the render's link
-   (node_read's renders); a post pins @edit.video and waits for the OK.
+6. The timeline; give the person @edit's node link to watch it Live (no render yet). Once
+   they're happy, run @edit (see editor) and give the same link, with its Renders; a post
+   pins @edit.video and waits for the OK.
 ```
 
 ## Things to avoid

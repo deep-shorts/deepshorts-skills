@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.69. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.70. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -49,7 +49,8 @@ checked.
 
 ## Connect a canvas
 
-Find the canvas the person means, or start one, and share its link:
+Find the canvas the person means, or start one, and give the person its link at once (the
+answer's `link`), so they can watch it live:
 
 ```text
 canvas_list({q: "EMI"})                     → items: [{canvas: "s_k3f9qm2t", title: "EMI explainer", flavor: "EV price breakdown", status: "idle", link: "https://deepshorts.ai/canvas/?id=s_k3f9qm2t", …}]
@@ -134,6 +135,9 @@ the examples in these skills pass it, as you must.
    link from the answer (see Routines and the Calendar, below, and `posting`).
 7. **Out of credits** (`INSUFFICIENT_CREDITS`): stop, say what finished and what was waiting, and
    ask the person to add credits in DeepShorts. Retrying does not help.
+8. **Give links, not descriptions.** The canvas's link as soon as you start or find it; a node's
+   link whenever something is ready to look at or approve; an edit's node link to watch it Live,
+   never a render made only to show it. Which link when: `canvas`'s `references/links.md`.
 
 ## Asking versus deciding
 
@@ -162,7 +166,7 @@ from doing what they asked, do what they asked and mention the conflict.
 
 | Guide | Read before |
 |---|---|
-| `canvas` | Always, first: `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
+| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
 | `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
 | `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_frames` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |

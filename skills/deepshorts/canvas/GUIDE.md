@@ -508,7 +508,9 @@ version before back as a new version. You have no undo tool: to go back on a nod
 
 `https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_k3f9qm2t` (the node's id from the view; or `&group=Visuals`) opens the
 canvas focused on that node, its sheet open; on a phone an Input node opens its own page. Give
-people links instead of pasting content. Only members of the canvas's org can open them.
+people links instead of pasting content. Only members of the canvas's org can open them. Which
+link to give when (the canvas at once, a node to approve, an edit's Live instead of a render,
+a gate, a form, a post): `references/links.md`.
 
 To ask the person something on the canvas (a choice, an answer while they're away), place a
 `gate`, run it and give its link; wait for the answer as under Waiting (`run_status` after
