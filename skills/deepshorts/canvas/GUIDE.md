@@ -33,7 +33,7 @@ use. The id stays the same when someone renames the node. A new line you add has
 | Find nodes by structure | `node_find` |
 | Look at an image or video | `node_frames` |
 | What others changed (MCP) | `canvas_changes` |
-| A file from the person's computer (MCP) | `upload_media`, then `node_write(fromUpload)` |
+| A file from the person's computer (MCP) | `upload_media`, then `node_write(fromUpload)`; with no shell, an empty node they drop it on (`references/nodes.md`) |
 
 Every tool takes `canvas` over MCP: `"s_k3f9qm2t"` or the canvas's link (`canvas_list` and
 `canvas_create` answer both; see `deepshorts`). Our in-app agent has it pinned and never passes
@@ -260,9 +260,10 @@ next (5 to 120 s); both count down, so read them from each answer. The server is
 
 **Waiting for the person to fill in `@inputs`.** A flavor's Input node with required fields still
 empty prints `needs="clip, topic"` and shows **Needs your input** on the board. Give the person the
-node's link, then `run_wait({canvas, nodes: ["n_b2m6t9xk"]})` on the Input node: it wakes
-(`woke: "answered"`) when they submit, and `missing` names what's still empty meanwhile. A client
-that can't hold a call reads `@inputs` again when the person says continue.
+node's link, end your turn, and read `@inputs` again when they say continue. Only while they fill
+it in right now, or when you run with nobody to answer you, `run_wait({canvas, nodes:
+["n_b2m6t9xk"]})` on the Input node: it wakes (`woke: "answered"`) when they submit, and `missing`
+names what's still empty meanwhile (`references/nodes.md`, "Files and answers from the person").
 
 ```text
 sleep 120
@@ -514,15 +515,11 @@ version before back as a new version. You have no undo tool: to go back on a nod
 canvas focused on that node, its sheet open; on a phone an Input node opens its own page. Give
 people links instead of pasting content. Only members of the canvas's org can open them. Which
 link to give when (the canvas at once, a node to approve, an edit's Live instead of a render,
-a gate, a form, a post): `references/links.md`.
+a file or answers from the person, a form, a post): `references/links.md`.
 
-To ask the person something on the canvas (a choice, an answer while they're away), place a
-`gate`, run it and give its link; wait for the answer as under Waiting (`run_status` after
-`checkAfterSeconds`, or `run_wait`, which wakes when they answer):
-
-```text
-  <input name="cover_pick" tool="gate" question="Which cover should the reel use?" options={["Bold", "Calm", "Map"]} />
-```
+To ask the person for a file or for answers on the canvas (a file you can't send yourself, a
+choice while they're away), place an empty node or an Input node with a form and give its link:
+`references/nodes.md`, "Files and answers from the person".
 
 ## Posting
 

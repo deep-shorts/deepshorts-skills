@@ -1,7 +1,7 @@
 # Node content, files and uploads
 
-Part of the `canvas` skill: `node_read`, `node_write`, `upload_media`, and what a media node
-carries.
+Part of the `canvas` skill: `node_read`, `node_write`, `upload_media`, what a media node
+carries, and asking the person for a file or answers on the canvas.
 
 ## node_read
 
@@ -78,9 +78,47 @@ upload_media({canvas: "s_k3f9qm2t", contentType: "video/mp4", sizeBytes: 4810000
 
 `NOT_READY` on step 3 means the bytes haven't arrived yet: finish the PUT, then try again.
 
-Sending the bytes needs a shell. Without one, ask the person to attach the file in the canvas
-chat instead, then place it by its tag, as below: a chat file is already uploaded, so it needs no
-`upload_media`.
+Sending the bytes needs a shell. Without one, ask the person for the file on the canvas (next
+section).
+
+## Files and answers from the person
+
+When you can't send a file yourself (no shell; a file you made in your own sandbox, as on
+claude.ai or Claude Desktop; a file on the person's phone), the person adds it on the canvas. You
+place where it goes, give them its link (`references/links.md`), and they drop the file there.
+
+- **One file of a kind you know** (a video, a picture, a sound): place an empty node of that kind
+  where it belongs, with a clear name. It has no tool, so it's nothing to run. Tell them: open
+  it, **Edit**, **Pick**, then drop the file there or press **Upload**. The file becomes the
+  node's first version. This works on a computer; a phone shows the node read-only.
+
+  ```text
+  canvas_edit: old '<group name="Source" id="g_s7k2m4qp">'
+               new '<group name="Source" id="g_s7k2m4qp">\n    <video name="your_video" />'
+  → <video name="your_video" id="n_t5n7c3hb" state="draft" />   (after the drop: state="ready" v="1")
+  ```
+
+  Several files of one kind for one place: give the group's link (`&group=Source`) instead. A
+  file dropped on a group on the board becomes a node in it.
+- **Several inputs, or structure** (files with answers, required fields, choices), or a file on
+  their phone: write an Input node with a form and give its link. On a phone it opens as a form
+  page of its own, uploads included. Its fields are a flavor form's (`writing-skills`,
+  `references/forms.md`). Write `"source": "flavor"` and `"answered": false`, as below: only that
+  form is one the person can fill in. It prints `needs=` and shows **Needs your input** until the
+  required fields are answered.
+
+  ```text
+  node_write({canvas, name: "from_you", kind: "json", schema: "form", group: "Source", content: '{"title": "For your reel", "schema": {"type": "object", "required": ["take"], "properties": {"take": {"type": "string", "title": "Your take", "x-ds": {"media": "video"}}, "tone": {"type": "string", "title": "Tone", "oneOf": [{"const": "calm", "title": "Calm"}, {"const": "bold", "title": "Bold"}]}}}, "values": {}, "source": "flavor", "answered": false}'})
+  → <input name="from_you" id="n_r4d8w2kq" fields="take, tone" needs="take" state="ready" v="1" />
+  ```
+
+- **Waiting.** Don't hold a call for it. Ask, end your turn, and when they say it's there, read
+  the node (`canvas_view` with `node`, or `node_read`) and go on. Use `run_wait` on an Input node
+  only while they're filling it in right now, or when you run with nobody to answer you (it holds
+  up to 40 s a call). An empty node has no run to wait on.
+
+**In our in-app agent's chat**, a person can also attach the file to a message: place it by its
+tag, as below. A chat file is already uploaded, so it needs no `upload_media`.
 
 **A file attached to a chat message** (our in-app agent's chat) is tagged in the message as
 `[@IMG.png](ds://file/up_k3f9qm2t?type=image)`. Place it with that link as it is:

@@ -345,12 +345,14 @@ from the flavor at the version that node records. The steps:
    node_read({canvas, node: "n_b2m6t9xk"})  → its content
    node_write({canvas, node: "n_b2m6t9xk", baseVersion: 1, content: "{…the content, values.clip: \"[@Take 2](ds://file/up_…?type=video)\"…}"})
    ```
-   `@inputs` follows the `form` schema: the write is checked and saved. The file becomes a node of its own behind `@inputs` and the value points at it. A chat-only
-   client leaves the field for the person.
+   `@inputs` follows the `form` schema: the write is checked and saved. The file becomes a node of its own behind `@inputs` and the value points at it. Without a
+   shell (a chat-only client, a file in your own sandbox or on their phone), leave the field for
+   the person: they add it in the form (step 6).
 6. **Needs your input**: while a required field is empty the Input node prints
-   `needs="clip, topic"` and its card shows Needs your input. Give the person `form`, then
-   `run_wait({canvas, nodes: ["n_b2m6t9xk"]})`: it wakes (`woke: "answered"`) when they submit.
-   If you can't hold a call, wait for them to say "continue" and read `@inputs` again.
+   `needs="clip, topic"` and its card shows Needs your input. Give the person `form`, end your
+   turn, and read `@inputs` again when they say continue. `run_wait({canvas, nodes:
+   ["n_b2m6t9xk"]})` (it wakes, `woke: "answered"`, when they submit) only while they fill it in
+   right now, or when you run with nobody to answer you (`canvas`, `references/nodes.md`).
 7. **Run it** by **This run**'s rules: read `@inputs` and the person's words, say the plan, then
    run its setup script by name
    (`canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", params})`) and

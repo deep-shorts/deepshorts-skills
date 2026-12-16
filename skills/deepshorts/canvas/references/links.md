@@ -27,7 +27,7 @@ change.
 | An edit (a timeline) is ready to watch | `&node=` with the timeline's id | Its panel with **Live**: the edit playing as it is now. **Nothing is rendered**: don't render just to show an edit |
 | One output of an edit (a teaser, a square cut) | `&node=n_…&output=teaser` | The same panel with that output picked |
 | A part of the canvas (a group's work) | `&group=Visuals` (its name or id) | The board fitted to the group |
-| You need an answer on the canvas (a choice, a file from their phone) | The link of the `gate` you placed | The gate's question and options |
+| You need a file you can't send yourself, or answers, from the person | The link of the node you placed for it: an empty node, or an Input node with a form (`references/nodes.md`, "Files and answers from the person") | An empty node's sheet, where **Edit** › **Pick** takes a dropped or uploaded file (on a computer); an Input node's form, on a phone its own page |
 | A flavor's form still waits for them | `canvas_create`'s `form` | The Input node's form, Needs your input |
 | A post is ready as a draft | The run's `links.canvas` | The Posting node, where they send it (see `posting`) |
 | Something saved to the Library | `library_save`'s `link` | The item in the Library |

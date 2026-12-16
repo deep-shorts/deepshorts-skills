@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.73. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.74. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -85,8 +85,8 @@ canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon
   when given one; otherwise pass `org` (o_…, from `canvas_list`).
 - Share the canvas's `link` with the person, so they can watch and step in. While `@inputs`
   waits for them its card shows **Needs your input** and the canvas shows as Needs you: give
-  them `form`, then `run_wait` on the Input node (it wakes when they submit), or read `@inputs`
-  again when they say continue.
+  them `form` and read `@inputs` again when they say continue (`run_wait` on the Input node only
+  while they fill it in right now: `canvas`, Waiting).
 
 Every canvas tool takes `canvas`: the canvas id (`s_k3f9qm2t`) or its link. The org and the
 credits come from the canvas; a canvas outside your orgs answers `NOT_FOUND`. Then:
@@ -150,15 +150,18 @@ three options, a draft), never an open "what do you want?".
 
 You have no chat cards here (`ask_user`, `ask_approval` and `delegate` are our in-app agent's
 only). Ask in your own window. When you need something the person can't give you there, such as
-a file from their phone or an answer while they're away, ask **on the canvas**: place a `gate`
-(an Input node with a question and options, see `canvas`), run it, and give them its link:
+a file you can't send yourself (no shell, one you made in your own sandbox, one on their phone)
+or answers while they're away, ask **on the canvas**: an empty node of the file's kind for one
+file, an Input node with a form for several inputs or a phone; give its link, end your turn, and
+read it when they say it's there (`canvas`'s `references/nodes.md`, "Files and answers from the
+person"):
 
 ```text
 https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_c0v3rp1k
 ```
 
-It opens the canvas on that node (on a phone, the node's own page). Wait on it as the `canvas` skill says (`run_status` after `checkAfterSeconds`).
-For a file on the person's computer, use `upload_media` (see `canvas`).
+It opens the canvas on that node (on a phone, the node's own page).
+For a file you can send with a shell, use `upload_media` (see `canvas`).
 
 What the person says comes first, then the flavor, then any skill. If a skill seems to stop you
 from doing what they asked, do what they asked and mention the conflict.
