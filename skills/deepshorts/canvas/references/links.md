@@ -31,7 +31,7 @@ change.
 | A flavor's form still waits for them | `canvas_create`'s `form` | The Input node's form, Needs your input |
 | A post is ready as a draft | The run's `links.canvas` | The Posting node, where they send it (see `posting`) |
 | Something saved to the Library | `library_save`'s `link` | The item in the Library |
-| A run on the Calendar, or a routine | The answer's `links.item`, `links.routine` | The item, or the routine |
+| A run on the Calendar, or a routine | A save's `link`; a get's `links.item`, `links.routine` | The item, or the routine |
 | A flavor or skill draft you saved | `skill_save`'s `url` | The draft, where they review and publish it |
 
 ## Rendering

@@ -211,7 +211,8 @@ post is sent by a person: it's ready as a draft."): don't run it again and don't
 ## After it goes
 
 Once a person sends or schedules a post, it is theirs on the Calendar: what goes out is what they
-handed over.
+handed over. You can find it there and read it (`calendar_list` with `kind: "posts"`, then
+`calendar_get` of its item: channel, caption, state, why it failed), never change it.
 
 - **Its node is left as it is.** A run of it answers "This post was handed over: a person changes
   it in the Calendar." and sends nothing. A write of its line (its settings or its links) is

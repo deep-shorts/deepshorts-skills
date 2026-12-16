@@ -17,6 +17,8 @@ You need a DeepShorts account with a plan. The connection signs in with Google i
 
 Then `/mcp` to sign in.
 
+To get updates on their own, turn on auto-update once: type `/plugin`, open **Marketplaces**, pick **deepshorts-skills** and turn on auto-update. (It's off by default for marketplaces outside Anthropic's own.)
+
 **Claude chat and Cowork:** Customize › Plugins › Add › Add marketplace, with this repository's URL. Connect DeepShorts on the plugin's Connectors tab.
 
 **Codex**

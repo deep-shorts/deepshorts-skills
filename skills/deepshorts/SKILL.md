@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.77. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.78. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -236,15 +236,14 @@ agent in a new canvas, goes on it in one of two ways:
 | Once, later ("Friday at 9") | A **one-off** item | `calendar_save` with `at` |
 
 For one piece now, start it now (`canvas_create`). Each item makes a canvas at its time, as Run
-now does, and spends credits then. A post's own time is its Posting node's (see `posting`) and only
-a person moves, skips or sends it: these tools never touch a post; an item makes the canvas that
-makes the post.
+now does, and spends credits then. Posts are on the Calendar too: you can list them and read one,
+but only a person schedules, moves, skips or sends a post (on the Calendar or its Posting node; see
+`posting`). An item makes the canvas that makes the post.
 
 - **You only leave drafts.** What you save or change (a routine, a one-off, one run's inputs or
   time) is a draft until the person approves it in the app: nothing of it runs before then, and
-  what's due meanwhile is Skipped. The answer says `needsOk: true` and has the link: `links.routine`
-  for a routine (and for a run while its routine needs the OK), else `links.item`. Give it in one
-  line, so they can open it and approve it ("The weekly EV EMI routine is a draft: [open it](…) to
+  what's due meanwhile is Skipped. The answer says `needsOk: true` and has the `link` where they
+  approve it (a run's routine's page while that needs the OK). Give it in one line, so they can open it and approve it ("The weekly EV EMI routine is a draft: [open it](…) to
   approve it."). Never call it scheduled, ready or running. A run you change in an approved routine
   needs their OK on its own; the routine and its other runs go on. Skipping, deleting and pausing
   need no OK. Only a person approves.
@@ -256,9 +255,10 @@ makes the post.
 - **Running and deleting.** `calendar_run` runs an item now, and spends credits now: ask as for
   any run. It takes only one that is **Ready**: complete, and needing no OK (a person made or
   approved it, and you changed nothing since). A skipped or failed one is the person's to run
-  again: ask them, or move it to a new time (`at`). `delete: true` takes only an item that needs an
-  OK, or was skipped or failed, and only a routine that needs an OK: ask the person to delete
-  anything else (you may pause a routine).
+  again: ask them, or move it to a new time (`at`). One that needs the OK is refused with its link:
+  pass it on. `delete: true` takes only an item that needs an OK, or was skipped or failed, and
+  only a routine that needs an OK: ask the person to delete anything else (you may pause a
+  routine).
 - **A routine's inputs are every run's.** A field filled in its `inputs` is used by every run. A
   field left empty needs each run's own value (`runs` when you save the routine, or a save of the
   run's `item` with `inputs`). A run's own value always wins; a save of a run's `item` with nothing
@@ -269,11 +269,18 @@ makes the post.
   no offset means that). A run never waits or slides: one whose time passes while its routine is
   paused, or while DeepShorts is down, is skipped. Bring it back with a new `at`, or ask the person
   to run it. Changing a routine's timing keeps a run that has its own values where the new timing
-  still has its time; the others move to the new free times, in order. Sending the same timing
-  again moves nothing.
-- **Look before you make.** `calendar_list` shows what's still to come, routines' runs and
-  one-offs; `routines: true` lists the routines themselves. Change what's there rather than making
-  it twice.
+  still has its time; the others move to the new free times, in order, and the answer lists what
+  moved and what it had no time for (`cleared`, with the values lost: fill them again if they
+  matter). Sending the same timing again moves nothing. A refused time says the org's time now.
+- **Ids stay.** A run keeps its id when it's moved, by you, the person or a timing change. A run
+  with nothing of its own is only a time on the rule: when the timing changes it is a new run with
+  a new id, so read the routine again (`calendar_get`) rather than reuse an old one.
+- **Look before you make: the list is short, get is the detail.** `calendar_list` gives a line per
+  item, like the web's Calendar: runs, one-offs and posts from today (or `from`/`to`, 62 days at
+  most), any state, skipped and failed too; filter with `kind` (`posts`, `canvases`), `state`,
+  `channel` (posts) and `query`. Its times are the org's, as you write them. `calendar_get` one item
+  for its inputs, links and the rest (a post: its sheet). `routines: true` lists the routines
+  themselves. Change what's there rather than making it twice.
 - **Files** are Library items named in the inputs (see `library`). A file from the person's
   computer can't be added here: ask them to add it in the item's Fill in (its link).
 
@@ -286,12 +293,14 @@ calendar_save({name: "EV EMI, weekly", flavor: "fl_r7t2k9wc",
 calendar_save({item: "rt_k3f9qm2t", paused: true})       → change it; delete: true, one that needs an OK
 calendar_save({name: "Kia EV9 EMI", at: "2027-03-26T09:00",
   flavor: "fl_r7t2k9wc", inputs: {car: "Kia EV9"}})      → a one-off, a draft to approve
-calendar_list({from: "2027-03-22", to: "2027-03-28"})    → what's still to come
+calendar_list({from: "2027-03-22", to: "2027-03-28"})    → a line per run, one-off and post those days
+calendar_list({kind: "posts", state: ["failed"]})        → the posts that failed, from today
+calendar_get({item: "cal_n85gx7m8"})                     → a post's sheet: channel, caption, why it failed
 calendar_save({item: "rt_k3f9qm2t.20270331T0330Z", inputs: {car: "Tata Curvv EV"}})   → fill one run
 calendar_run({item: "cal_h3n8q2wd"})                     → run a Ready item now (ask first: it spends)
 ```
 
-Give the person the answer's link after you save, fill or move.
+Give the person the answer's `link` after you save, fill or move.
 
 ## Models, by recipe
 
