@@ -83,39 +83,52 @@ section).
 
 ## Files and answers from the person
 
-When you can't send a file yourself (no shell; a file you made in your own sandbox, as on
-claude.ai or Claude Desktop; a file on the person's phone), the person adds it on the canvas. You
-place where it goes, give them its link (`references/links.md`), and they drop the file there.
+When you need something from the person (a file you can't send yourself: no shell, one you made
+in your own sandbox as on claude.ai or Claude Desktop, one on their phone; choices that later
+nodes are built from; or whenever they ask to answer in a form), ask **through a node**: place
+it, then call `node_ask` on it. Where your app shows cards (Claude), the person fills it in a
+card right in the chat, files up to 2 GB; anywhere else `node_ask`'s answer gives you the node's
+link to pass on (`references/links.md`), and they fill it on the canvas or their phone. The same
+node is answered in either place, once.
 
 - **One file of a kind you know** (a video, a picture, a sound): place an empty node of that kind
-  where it belongs, with a clear name. It has no tool, so it's nothing to run. Tell them: open
-  it, **Edit**, **Pick**, then drop the file there or press **Upload**. The file becomes the
-  node's first version. This works on a computer; a phone shows the node read-only.
+  where it belongs, with a clear name. It has no tool, so it's nothing to run. The file becomes
+  the node's first version.
 
   ```text
   canvas_edit: old '<group name="Source" id="g_s7k2m4qp">'
                new '<group name="Source" id="g_s7k2m4qp">\n    <video name="your_video" />'
-  → <video name="your_video" id="n_t5n7c3hb" state="draft" />   (after the drop: state="ready" v="1")
+  → <video name="your_video" id="n_t5n7c3hb" state="draft" />
+  node_ask({canvas, node: "n_t5n7c3hb", ask: "Drop the take you like best."})
+  → {kind: "video", card: "shown", next: "The card is in the chat: …"}   (after: state="ready" v="1")
   ```
 
-  Several files of one kind for one place: give the group's link (`&group=Source`) instead. A
-  file dropped on a group on the board becomes a node in it.
-- **Several inputs, or structure** (files with answers, required fields, choices), or a file on
-  their phone: write an Input node with a form and give its link. On a phone it opens as a form
-  page of its own, uploads included. Its fields are a flavor form's (`writing-skills`,
-  `references/forms.md`). Write `"source": "flavor"` and `"answered": false`, as below: only that
-  form is one the person can fill in. It prints `needs=` and shows **Needs your input** until the
-  required fields are answered.
+  On the canvas the person opens it, **Edit**, **Pick**, then drops the file. Several files of
+  one kind for one place: give the group's link (`&group=Source`): a file dropped on a group on
+  the board becomes a node in it.
+- **Several answers, choices or files with answers**: write an Input node with your form,
+  `"source": "agent"` and `"answered": false`, and `node_ask` it. Its fields are a flavor form's
+  (`writing-skills`, `references/forms.md`); a file field's `x-ds` may set `maxBytes`, `ratio`
+  ("9:16") and `maxSeconds`, which the card checks before the file leaves. Write each field the
+  later nodes read (`@from_you.tone`), so the answers feed them as a flavor's inputs do. The
+  canvas shows **Needs your input** until the person sends it with every required field
+  answered; the card says who asks (your app's name).
 
   ```text
-  node_write({canvas, name: "from_you", kind: "json", schema: "form", group: "Source", content: '{"title": "For your reel", "schema": {"type": "object", "required": ["take"], "properties": {"take": {"type": "string", "title": "Your take", "x-ds": {"media": "video"}}, "tone": {"type": "string", "title": "Tone", "oneOf": [{"const": "calm", "title": "Calm"}, {"const": "bold", "title": "Bold"}]}}}, "values": {}, "source": "flavor", "answered": false}'})
-  → <input name="from_you" id="n_r4d8w2kq" fields="take, tone" needs="take" state="ready" v="1" />
+  node_write({canvas, name: "from_you", kind: "json", schema: "form", group: "Source", content: '{"title": "For your reel", "schema": {"type": "object", "required": ["take", "tone"], "properties": {"take": {"type": "string", "title": "Your take", "x-ds": {"media": "video", "ratio": "9:16", "maxSeconds": 60}}, "tone": {"type": "string", "title": "Tone", "oneOf": [{"const": "calm", "title": "Calm"}, {"const": "bold", "title": "Bold"}]}}}, "values": {}, "source": "agent", "answered": false}'})
+  → <input name="from_you" id="n_r4d8w2kq" fields="take, tone" needs="take, tone" state="ready" v="1" />
+  node_ask({canvas, node: "n_r4d8w2kq"})
   ```
 
-- **Waiting.** Don't hold a call for it. Ask, end your turn, and when they say it's there, read
-  the node (`canvas_view` with `node`, or `node_read`) and go on. Use `run_wait` on an Input node
-  only while they're filling it in right now, or when you run with nobody to answer you (it holds
-  up to 40 s a call). An empty node has no run to wait on.
+  A flavor's form left open (`canvas_create` without every value) is asked the same way:
+  `node_ask` on `@inputs`.
+- **Waiting.** Don't hold a call for it. After `node_ask`, end your turn: the card tells you the
+  answers when they're sent (or the person says so); then read the node (`node_read`) and go on.
+  Use `run_wait` on an Input node only while they're filling it in right now, or when you run
+  with nobody to answer you (it holds up to 40 s a call). An empty node has no run to wait on.
+- **Showing results.** To let the person look at a few nodes, or pick one of several takes, call
+  `node_show` with them (up to 8; `pick: true` to pick). Their pick comes back to you; nothing is
+  written to the canvas, so you act on it.
 
 **In our in-app agent's chat**, a person can also attach the file to a message: place it by its
 tag, as below. A chat file is already uploaded, so it needs no `upload_media`.

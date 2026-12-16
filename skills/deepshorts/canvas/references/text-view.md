@@ -22,7 +22,7 @@ value     := '"' text '"'                                         text; \" and \
 link      := '@' nodeName ( '.' part )*                           @hero · @inputs.video · @script.scenes[1].text · @edit.video
 ```
 
-`input` is an Input node (a JSON with a form: a flavor's Fill in, or a gate's question).
+`input` is an Input node (a JSON with a form: a flavor's Fill in, or your own questions for the person).
 `timeline` is a Video edit (a document node). It renders itself: its **outputs** (`video` always)
 print right after its id, `outputs={{ teaser: { size: "720p", range: { scene: 1 } } }}`, only when
 there's more than `video` as it is; `run` it (it renders `video`) and link the render as
@@ -130,7 +130,6 @@ recipe.
 | `remove_background` | `<video name="speaker_cut" tool="remove_background" model="robust_video_matting" url={@inputs.video} output_type="alpha-mask" />` |
 | `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` |
 | `agent` | `<text name="analysis" tool="agent" agent="research" task="…" inputs={[@transcript]} />` |
-| `gate` | `<input name="cover_pick" tool="gate" question="…" options={["Bold", "Calm"]} />` |
 
 Nodes with no recipe print their kind and name: a written script
 `<text name="script" id="n_8t3kq7w2" state="ready" v="3" preview="…" chars="2210" />`, a Library node

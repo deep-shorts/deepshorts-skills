@@ -225,8 +225,9 @@ The page names the stops where the person approves before money is spent on what
 - Ask in your own window, with the node's link and the cost of what comes next:
   "The script is ready: https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_scr1pt0a. The voice,
   images and render after it cost about <the estimate's credits> credits. Go ahead, or change something?"
-- If the person may be away (a phone, a long run), place a `gate` with the question and give its
-  link instead; check with `run_status` after `checkAfterSeconds` (`run_wait` wakes when they answer).
+- If the person may be away (a phone, a long run), ask through a form instead: an Input node with
+  `source: "agent"` holding the question, shown with `node_ask` (a card in the chat where the app
+  shows one, else its link). `run_wait` on that node wakes when they send their answer.
 - Read the node again after their OK: they may have edited it.
 
 **Message to agent** says how this person wants approvals handled; follow it. A post you run

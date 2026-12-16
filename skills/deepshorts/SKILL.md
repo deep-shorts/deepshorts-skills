@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.75. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.76. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -148,19 +148,22 @@ verify, a change to their brand or message, an unclear request where a wrong gue
 credits, and every checkpoint a flavor names. Ask with something concrete to look at (a script,
 three options, a draft), never an open "what do you want?".
 
-You have no chat cards here (`ask_user`, `ask_approval` and `delegate` are our in-app agent's
-only). Ask in your own window. When you need something the person can't give you there, such as
-a file you can't send yourself (no shell, one you made in your own sandbox, one on their phone)
-or answers while they're away, ask **on the canvas**: an empty node of the file's kind for one
-file, an Input node with a form for several inputs or a phone; give its link, end your turn, and
-read it when they say it's there (`canvas`'s `references/nodes.md`, "Files and answers from the
-person"):
+`ask_user`, `ask_approval` and `delegate` are our in-app agent's only. Ask in your own window.
+When you need something the person can't give you there, such as a file you can't send yourself
+(no shell, one you made in your own sandbox, one on their phone), choices that later nodes are
+built from, or answers while they're away, ask **through a node**: an empty node of the file's
+kind for one file, or an Input node with your form (`"source": "agent"`) for several answers.
+Then call `node_ask` on it: where your app shows cards (Claude), the person fills it in a card
+right in the chat; elsewhere its answer gives you the node's link to pass on. End your turn and
+read the node when the card or the person says it's done (`canvas`'s `references/nodes.md`,
+"Files and answers from the person"):
 
 ```text
 https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_c0v3rp1k
 ```
 
-It opens the canvas on that node (on a phone, the node's own page).
+That link opens the canvas on the node (on a phone, the node's own page). To let the person look
+at a few results, or pick one of them, call `node_show` with the nodes (`pick: true` to pick).
 For a file you can send with a shell, use `upload_media` (see `canvas`).
 
 What the person says comes first, then the flavor, then any skill. If a skill seems to stop you
@@ -170,7 +173,7 @@ from doing what they asked, do what they asked and mention the conflict.
 
 | Guide | Read before |
 |---|---|
-| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
+| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_ask`, `node_show`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
 | `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
 | `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_frames` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |
@@ -308,7 +311,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v2, whisper-1 |
 | `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale |
 | `remove_background` | Video | robust_video_matting |
-| `extract_frame`, `gate` | Image, an Input node. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it (it renders `video`) | One engine: no `model` |
+| `extract_frame` | Image. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it (it renders `video`) | One engine: no `model` |
 | `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
 | `agent` | Its report | Optional: claude-opus-5-5, claude-sonnet-5-5, gemini-4-neon, gemini-4-hydrogen, gemini-4-argon, gemini-3.1-pro, gemini-3.8-flash, gpt-oss-120b, kimi-k3 (default claude-sonnet-5-5) |
 
