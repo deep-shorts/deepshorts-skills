@@ -2,12 +2,12 @@
 name: deepshorts
 description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (routine_search, routine_get, routine_save, calendar_item; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "31"
+  version: "32"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.68. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.69. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -63,14 +63,16 @@ canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon
   or the flavor's name, `status` is `needs-you`, `running` or `idle`, `next` gives the next page).
   When two could fit, show the person their titles and ask which; never guess. A link they paste
   works as is.
-- **A new one**: `canvas_create`. When they name a format or flavor, find it with
-  `skill_search` and pass its id or slug as `flavor`, with the form's values you already know
-  (by field id); the canvas starts with the flavor's Input node `@inputs`, exactly as the app's
+- **A new one**: `canvas_create`. When they name a format or flavor (or paste its link: its
+  `fl_…` id or the slug after `/flavors/`), find it with `skill_search`, read the `flavors`
+  skill (`skill://flavors`: how every flavor runs, the person's words first) if you haven't,
+  then read the flavor with `skill_get`: its `inputs` list the form's fields. Pass its id or
+  slug as `flavor`, with the values you already know (by key); ask the person only what you
+  can't fill. The canvas starts with the flavor's Input node `@inputs`, exactly as the app's
   Run now makes it. `missing` lists the fields still empty (label, key, type; required first),
-  `form` links the Input node's form, and `next` says what to do: read the `flavors` skill
-  (`skill://flavors`: how every flavor runs, the person's words first) if you haven't, then the
-  flavor with `skill_get`, give it its files, wait for the person if they must fill something
-  in, then run its scripts by name. To test a flavor's draft, pass `draft: true` (your org's
+  `form` links the Input node's form, `flavorVersion` says which version it runs, and `next`
+  says what's left: its files, waiting for the person if they must fill something in, then its
+  scripts by name. To test a flavor's draft, pass `draft: true` (your org's
   own flavors; an unpublished one too). Without a flavor you get an empty canvas
   ("New canvas", or the `title` you give). Nothing runs and nothing is charged, and our in-app
   agent isn't started: you do the work.
@@ -203,7 +205,7 @@ read them there:
 
 ```text
 skill_search({type: "flavor", query: "ev price"})          → items: [{id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", scope: "private", …}]
-skill_get({skill: "ev-price-breakdown"})                   → its text, tags written out, files listed
+skill_get({skill: "ev-price-breakdown"})                   → its text, tags written out, files listed; a flavor its inputs and the skills it tags
 skill_get({skill: "flat-finance", file: "references/palette.png"})
 ```
 

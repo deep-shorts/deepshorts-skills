@@ -2,7 +2,7 @@
 name: flavors
 description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "38"
+  version: "39"
 ---
 
 # Running a flavor
@@ -286,36 +286,57 @@ Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice,
 ## Over MCP: find, read and start it
 
 Over MCP you are the agent, and nothing loads by itself: read this skill (`skill://flavors`)
-first, then the flavor.
+first, then the flavor. The person may name it ("my EV price flavor") or paste its link
+(`…/flavors/view/?id=fl_r7t2k9wc`, `…/flavors/ev-price-breakdown`): from a link take the id or
+the slug after `/flavors/`; from a name, search.
 
 ```text
 skill_search({type: "flavor", query: "ev price"})
 → {items: [{id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", type: "flavor", scope: "private", version: 3}]}
 
 skill_get({skill: "ev-price-breakdown"})
-→ {id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", type: "flavor", version: 3, body: "# EV price breakdown\n…", files: ["references/look.json", "scripts/setup.canvas.js"], scripts: [{name: "setup", path: "scripts/setup.canvas.js", from: "ev-price-breakdown", kind: "canvas", tool: "canvas_script", use: "At the start: …", params: [{name: "research", type: "boolean", default: true, required: false, about: "…"}], header: "/**\n * …", code: "…"}]}
-
-skill_get({skill: "ev-price-breakdown", file: "references/script.js"})
+→ {id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", type: "flavor", version: 3,
+   body: "# EV price breakdown\n…", setup: […],
+   inputs: ["`car_and_price` (Car and price): text, required. The car and its on-road price.",
+            "`video` (Your take): file: video, required.",
+            "`voice` (Voice): Library item (voice), optional, may be left to you."],
+   skills: [{skill: "sk_h3n8q2wd", slug: "example-brand", name: "Example brand", type: "brand-guide",
+             description: "Colours, logo and type.", version: 4, read: "A pointer, not its text: …"}],
+   builtins: [{skill: "skill://flavors", …}, {skill: "skill://editor", …}],
+   scripts: [{name: "setup", path: "scripts/setup.canvas.js", use: "At the start: …", params: […], …}]}
 ```
 
 - Refer to a flavor by its id or slug exactly as search gives it; if several match, show the
   person their names and ask which. If none match, say so; never run one from memory.
+- **The skills it tags** (`skills`, your team's and Global ones) come as pointers: read one with
+  `skill_get` when its step comes, as you read a built-in. To have them all at once, read the
+  flavor with `skills: "full"`: each comes whole in the same answer. Take `full` when you're about
+  to run the whole flavor now; keep the pointers when you're only looking at it, or running part
+  of it (a pointer you never need costs nothing).
 
 Every flavor starts a canvas the same way, in the app (Run now, Try draft, a routine or a one-off
 item) and over MCP: the Input node `@inputs` is made first with the answers, then the work starts
 from the flavor at the version that node records. The steps:
 
-1. **Read it**: `skill_get({skill})`: its page, its form (the fields and which are required) and
-   the scripts it ships (`scripts`).
-2. **Start the canvas**: `canvas_create({flavor, values})` with the answers you already have, by
-   field key. To test a flavor's **draft** (your org's own; one never published too), add
-   `draft: true`: the canvas then runs the current draft: its page, setup and scripts, and
-   `skill_get` inside it, read the draft each time, so edit the draft and try again (save it
-   first: with no saved draft the canvas runs, and records, the published version). Another
-   team's flavor can't be tried as a draft.
-3. **Read the answer**: `missing` lists the fields still empty (label, key, type; required first),
-   `form` is the link that opens the Input node's form, `next` says what's left.
-4. **Files**: a file field (`type: "file: video"`) can't go in `values`. With file access, upload
+1. **Read it**: `skill_get({skill})` (with `skills: "full"` to run it now): its page, its form as
+   lines (`inputs`: each field's key, label, type, whether it's required, what it's for), the
+   skills it tags and the scripts it ships.
+2. **Fill in what you know**: from the person's words, put every answer you're sure of in
+   `values` by key, and a choice as one of its values. Ask the person only for a required field
+   you can't fill, or one where their words read two ways: one short question with the
+   choices. A field that "may be left to you" you choose; an optional one you know nothing
+   about stays empty. A file can't go in `values` (step 5).
+3. **Start the canvas**: `canvas_create({flavor, values})`. To test a flavor's **draft** (your
+   org's own; one never published too), add `draft: true`: the canvas then runs the current
+   draft: its page, setup and scripts, and `skill_get` inside it, read the draft each time, so
+   edit the draft and try again (save it first: with no saved draft the canvas runs, and
+   records, the published version). Another team's flavor can't be tried as a draft.
+4. **Read the answer**: `flavorVersion` is the version the canvas runs. Your read in step 1
+   answered `version`: when they're the same, that read is the one to work from; otherwise (a
+   publish in between, or a draft) read it again with the canvas, `skill_get({skill, canvas})`.
+   `missing` lists the fields still empty (label, key, type; required first), `form` is the link
+   that opens the Input node's form, `next` says what's left.
+5. **Files**: a file field (`type: "file: video"`) can't go in `values`. With file access, upload
    it and write it into `@inputs`:
    ```text
    upload_media({canvas, contentType: "video/mp4", sizeBytes: 48213312}) → {uploadId: "up_…", url, method: "PUT", headers}
@@ -325,15 +346,14 @@ from the flavor at the version that node records. The steps:
    ```
    `@inputs` follows the `form` schema: the write is checked and saved. The file becomes a node of its own behind `@inputs` and the value points at it. A chat-only
    client leaves the field for the person.
-5. **Needs your input**: while a required field is empty the Input node prints
+6. **Needs your input**: while a required field is empty the Input node prints
    `needs="clip, topic"` and its card shows Needs your input. Give the person `form`, then
    `run_wait({canvas, nodes: ["n_b2m6t9xk"]})`: it wakes (`woke: "answered"`) when they submit.
    If you can't hold a call, wait for them to say "continue" and read `@inputs` again.
-6. **Run it** by **This run**'s rules: read `@inputs` and the person's words, say the plan, then
-   read the flavor again as the canvas runs it, `skill_get({skill, canvas})` (the version
-   `@inputs` records, which a republish since doesn't change), and run its setup script by name
+7. **Run it** by **This run**'s rules: read `@inputs` and the person's words, say the plan, then
+   run its setup script by name
    (`canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", params})`) and
-   follow the page.
+   follow the page, reading each pointed skill when its step comes.
 
 ## Remixes
 
