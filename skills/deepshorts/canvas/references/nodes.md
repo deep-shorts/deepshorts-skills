@@ -122,6 +122,10 @@ node is answered in either place, once.
 
   A flavor's form left open (`canvas_create` without every value) is asked the same way:
   `node_ask` on `@inputs`.
+- **Changing what they gave.** `node_ask` on a node filled before opens the card with what it
+  holds (`filled: true`): a form's answers and files to change (a field a flavor fixed is shown,
+  not changed), or a node's file to replace. Sending makes the node's next version; the card
+  tells you which fields changed. Our in-app agent's asks are answered in its own chat, not here.
 - **Waiting.** Don't hold a call for it. After `node_ask`, end your turn: the card tells you the
   answers when they're sent (or the person says so); then read the node (`node_read`) and go on.
   Use `run_wait` on an Input node only while they're filling it in right now, or when you run
