@@ -72,12 +72,14 @@ it. `upload_media`, `canvas_changes`, `canvas_list` and `canvas_create` exist ov
     <image name="hero" id="n_h7c2x9ed" library="li_m4q8z2rw" state="ready" v="1" />
   </group>
 </stage>
-<stage name="Publish" id="st_q9v4b6ne" groups="0" />
+<stage name="Publish" id="st_q9v4b6ne">
+</stage>
 </canvas>
 ```
 
 - Stages in their order, each holding its groups in their order, each holding its nodes (one line
-  per node, indented one level deeper than its group). An empty stage or group prints on one line.
+  per node, indented one level deeper than its group). An empty stage or group prints its open and
+  close lines like any other (`Publish` above), so you add into it by its open line.
 - A node needs no group. Node lines straight inside a `<stage>`, before its groups and with no
   `<group>` line (`@inputs` above), are the stage's **Unsorted** nodes: drawn at the top of its
   column with no frame. A lone node (the flavor's Input node, one reference) goes there; a set of

@@ -17,7 +17,8 @@ Part of the `canvas` skill. In the text you edit, nodes and links go by name; th
     <image name="hero" id="n_h7c2x9ed" library="li_m4q8z2rw" state="ready" v="1" />
   </group>
 </stage>
-<stage name="Publish" id="st_q9v4b6ne" groups="0" />
+<stage name="Publish" id="st_q9v4b6ne">
+</stage>
 </canvas>
 ```
 
@@ -128,11 +129,20 @@ never a new canvas.
 Stage and group lines match by `id`, as node lines do. A new line has no `id`; an `id` on the canvas
 is that stage or group, so a changed name is a rename and where the line sits is where it goes.
 
-Add a stage after an existing stage. `</stage>` appears once per stage, so anchor uniquely: on the line of an empty stage, on the next stage's line, or on the stage's last group's closing line plus `</stage>`:
+An empty stage or group prints its open and close lines like any other (`Publish` above). Add into
+it by its open line, copied with its id, as anywhere else:
 
 ```text
-edits: [{old: '<stage name="Publish" id="st_q9v4b6ne" groups="0" />',
-         new: '<stage name="Audio">\n  <group name="Music">\n    <audio name="music" tool="generate_music" model="music_v2" prompt="Calm lo-fi piano, slow, no vocals, gentle fade at the end" length_ms={30000} />\n  </group>\n</stage>\n<stage name="Publish" id="st_q9v4b6ne" groups="0" />'}]
+edits: [{old: '<stage name="Publish" id="st_q9v4b6ne">',
+         new: '<stage name="Publish" id="st_q9v4b6ne">\n  <group name="Posts">\n    <posting name="post_ig" />\n  </group>'}]
+→ applied: ["added group Posts in Publish", "added @post_ig in Posts"]
+```
+
+Add a stage after an existing stage. `</stage>` appears once per stage, so anchor uniquely: on the next stage's line, or on the stage's last group's closing line plus `</stage>`:
+
+```text
+edits: [{old: '<stage name="Publish" id="st_q9v4b6ne">',
+         new: '<stage name="Audio">\n  <group name="Music">\n    <audio name="music" tool="generate_music" model="music_v2" prompt="Calm lo-fi piano, slow, no vocals, gentle fade at the end" length_ms={30000} />\n  </group>\n</stage>\n<stage name="Publish" id="st_q9v4b6ne">'}]
 → applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
 ```
 
@@ -157,7 +167,7 @@ Unsorted, before its groups). A `<group>` line outside any
   move a stage, or a group that holds nodes, use `canvas_script`:
   `canvas.stage("Assets").move({ to: 2 })`, `canvas.group("Visuals").move({ stage: "Assets", to: 1 })`.
 - **Delete**: a stage must have no groups and a group no nodes. Delete the inner lines in the same
-  call (or move them out first).
+  call (or move them out first). An empty one goes with both its lines, open and close.
 - A canvas holds a limited number of stages and groups. When an add is refused for that, merge two
   first: move the nodes and groups of one into another, delete the empty one, and add again.
 
