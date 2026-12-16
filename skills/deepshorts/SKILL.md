@@ -2,12 +2,12 @@
 name: deepshorts
 description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (routine_search, routine_get, routine_save, calendar_item; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "32"
+  version: "33"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.72. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.73. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -81,8 +81,8 @@ canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon
   `orgName`, and `org` narrows the list. `canvas_create` needs `org` unless the flavor is one
   org's own; when you don't know which, ask the person (the refusal names the orgs).
   The Library, skill, routine, Calendar and web tools work in an item's own org when given its
-  id (`li_…`, `fl_…`, `rt_…`, `cal_…`), and `skill_get` and `library_save` in the canvas's when
-  given one; otherwise pass `org` (o_…, from `canvas_list`).
+  id (`li_…`, `fl_…`, `rt_…`, `cal_…`), and `skill_get` and every Library tool in the canvas's
+  when given one; otherwise pass `org` (o_…, from `canvas_list`).
 - Share the canvas's `link` with the person, so they can watch and step in. While `@inputs`
   waits for them its card shows **Needs your input** and the canvas shows as Needs you: give
   them `form`, then `run_wait` on the Input node (it wakes when they submit), or read `@inputs`

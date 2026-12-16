@@ -78,6 +78,10 @@ upload_media({canvas: "s_k3f9qm2t", contentType: "video/mp4", sizeBytes: 4810000
 
 `NOT_READY` on step 3 means the bytes haven't arrived yet: finish the PUT, then try again.
 
+Sending the bytes needs a shell. Without one, ask the person to attach the file in the canvas
+chat instead, then place it by its tag, as below: a chat file is already uploaded, so it needs no
+`upload_media`.
+
 **A file attached to a chat message** (our in-app agent's chat) is tagged in the message as
 `[@IMG.png](ds://file/up_k3f9qm2t?type=image)`. Place it with that link as it is:
 `node_write({name: "photo", fromUrl: "ds://file/up_k3f9qm2t?type=image"})` (any message on the

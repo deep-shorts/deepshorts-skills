@@ -2,7 +2,7 @@
 name: library
 description: Finding and placing the team's and DeepShorts' Library items on a canvas - images, video, music, sound effects, voices, caption styles (caption style graphics with role caption), motion graphics (a card says how to use one - inputs, layers, behaviour; library_get is its view, the code) and their looks (a graphic's saved input values) - with library_search (by name, or a tagged item's card), library_get, library_use (by id or a random pick), library_save_look, library_save and library_upload (saving to the Library when the person asks), what a Library node is and how recipes link to it, voices and their providers, items still being prepared, and items removed from the Library. Read before using any library tool, or when the person names their own footage, voice, logo, music or caption style.
 metadata:
-  version: "20"
+  version: "21"
 ---
 
 # The Library
@@ -12,12 +12,13 @@ In an installed copy: if a tool refuses something this guide says, see *When som
 The Library holds the team's own files (Private) and DeepShorts' (Global): `image`, `video`,
 `music`, `sound-effect`, `voice`, `caption-style` and `motion-graphic`. Placing an item makes a **Library node**
 on the canvas that uses the item's own file; nothing is copied or charged, and the node is Ready
-at once. Read `canvas` first. With several orgs, a tool given an item's id works in that item's
-org; a search, a look or an upload takes `org` (the refusal names the orgs).
+at once. Read `canvas` first. With several orgs, give any Library tool `canvas` (the canvas you
+work in): its team's Library is the one used. Without one, a tool given an item's id works in that
+item's org; otherwise pass `org` (the refusal names the orgs).
 
 | Tool | Does |
 |---|---|
-| `library_search` | Finds items whose name holds the `query` as written (and a voice, a Global track or sound effect by its description), optionally by `type` and `scope` (`private`, `global`, `all`); or, with `items: ["li_…"]`, those items' cards by id. Only looks. Each item has its `id` (what you place by); a motion graphic or caption style also has its **card**, `graphic` (below) |
+| `library_search` | Finds items that have every word of `query`, in any order and any form ("whooshes" finds Whoosh), in their name or description (a voice's, a Global track's or sound effect's), or the query as written in their name; best matches first, a name's before a description's. Optionally by `type` and `scope` (`private`, `global`, `all`); or, with `items: ["li_…"]`, those items' cards by id. Only looks. Each item has its `id` (what you place by); a motion graphic or caption style also has its **card**, `graphic` (below) |
 | `library_get` | One item in full, its **view**: its file and stills, a motion graphic's or caption style graphic's code (`graphic.sourceFile`, to copy), a voice's provider, voice id and settings, a failed item's reason |
 | `library_use` | Places a Library node (a motion graphic or a caption style graphic becomes a graphic node, saved as v1; a motion graphic's look becomes its base with the look's values and element settings): by `item` id, or a random `pick` among Ready items matching a type and words. A motion graphic also takes `inputs` and `overrides` (below) |
 | `library_save_look` | Saves a motion graphic's look, `{name, base, values, elements?}`, Private to the team, only when the person asks (see "Looks") |
@@ -26,7 +27,11 @@ org; a search, a look or an upload takes `org` (the refusal names the orgs).
 
 ## Search, then place
 
-Search narrowly: a `type`, a word of the name in `query`, and `limit: 5`. A search gives each motion
+Search narrowly: a `type`, a word or two in `query`, and `limit: 5`. Every word must be there, so
+fewer words find more. When nothing is found, the answer's `note` says how many items have each
+word alone, or the sets DeepShorts' items of that type come in (a sound effect named
+`Transition · Whoosh` is in the Transition set): search again with fewer words or a set's name, or
+leave `query` out. A query of only common words ("the") is refused. A search gives each motion
 graphic's whole card, so a `motion-graphic` search with no `query` can answer 200,000 characters.
 Looking for a job rather than a name ("a word that changes")? The `typography` skill names the
 graphic; then search that name.
