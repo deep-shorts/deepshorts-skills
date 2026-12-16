@@ -130,7 +130,9 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
    first source of a new graphic is one `source.replace`; after that, change only the lines
    that need it with `source.edit`, never a rewrite.
 6. **Check it**: `doc_check({canvas, node})` until `ok: true`; fix only the lines its
-   diagnostics name, with `source.edit`.
+   diagnostics name, with `source.edit`. A `doc_edit` answers only the problems you weren't
+   shown yet (one your edit caused is always there) and counts the rest in `openProblems`;
+   `doc_check` lists them all.
 7. **Render it** (`run` it, see "Looking and rendering"): that makes the node's
    next version with its compiled graphic (refused while errors remain). It has no frames to look
    at until it renders: you work from `doc_check`.
@@ -151,11 +153,11 @@ doc_print({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})
 → {text: "frame: 1080x1920, 30 fps, 150 frames\n\n   1 | const EmiCard = …", rev: 0, draft: false, savedVersion: null, diagnostics: []}
 doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "First draft",
           ops: [{op: "source.replace", source: "…"}, {op: "frame.set", durationInFrames: 120}]})
-→ {rev: 1, draft: true, diagnostics: [{severity: "error", code: "SYNTAX", message: "Unexpected token (14:3)", line: 14}]}
+→ {draft: true, diagnostics: [{severity: "error", code: "SYNTAX", message: "Unexpected token (14:3)", line: 14}]}
 doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "Fixed line 14",
           ops: [{op: "source.edit", old: "spring({ frame fps })", new: "spring({ frame, fps })"}]})
-→ {rev: 2, draft: true, diagnostics: []}
-doc_check({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})  → {rev: 2, diagnostics: [], ok: true}
+→ {draft: true, diagnostics: []}
+doc_check({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})  → {diagnostics: [], ok: true}
 run({canvas: "s_k3f9qm2t", target: ["n_b9s6d2jw"]})   → the version and its render (video)
 ```
 

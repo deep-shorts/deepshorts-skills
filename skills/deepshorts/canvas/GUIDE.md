@@ -17,9 +17,10 @@ tool, a model, its settings and links), and **versions**: every change makes a n
 
 You see the structure as text and change it with exact text edits, like editing a file. Each node
 line shows its id. The text view names nodes and links by name; everything else you write (tool
-arguments, the `canvas_script` SDK) names a node by its id, the `id` on its view line. A name
-there is refused, with the id to use (`Use the node's id (n_…) from the view: @scene_2 is
-n_p4w8d2nh.`). The id stays the same when someone renames the node.
+arguments, the `canvas_script` SDK) names a node by its id, the `id` on its view line. In a tool
+argument, a name only one node has is taken as that node; the SDK refuses a name, with the id to
+use. The id stays the same when someone renames the node. A new line you add has no `id` (nor
+`state` or `v`): it gets them when it is made, and any copied from another line is left out.
 
 | You want to | Use |
 |---|---|
@@ -121,7 +122,7 @@ node with no group, its stage's open line, the new line one level in):
 canvas_edit({canvas: "s_k3f9qm2t", message: "Added scene 3's image", edits: [{
   old: '    <image name="hero" id="n_h7c2x9ed" library="li_m4q8z2rw" state="ready" v="1" />',
   new: '    <image name="hero" id="n_h7c2x9ed" library="li_m4q8z2rw" state="ready" v="1" />\n    <image name="scene_3" tool="generate_image" model="gemini-3-pro-image" prompt="The EMI table on a phone, held in one hand" aspect_ratio="9:16" reference_images={[@hero]} />'}]})
-→ {rev: 48, applied: ["added @scene_3 (Draft) in Visuals"]}
+→ {applied: ["added @scene_3 (Draft) in Visuals"]}
 ```
 
 **Change a recipe**: edit the attributes; the read-only ones stay as they were, written as they
@@ -137,7 +138,7 @@ were or left out. The rule:
 canvas_edit({canvas: "s_k3f9qm2t", run: true, message: "Scene 1 at 4K", edits: [{
   old: 'aspect_ratio="9:16" reference_images={[@hero]} state="ready" v="2" />',
   new: 'aspect_ratio="9:16" resolution="4K" reference_images={[@hero]} state="ready" v="2" />'}]})
-→ {rev: 48, applied: ["@scene_1: resolution 4K (for this run)", "run"],
+→ {applied: ["@scene_1: resolution 4K (for this run)", "run"],
    run: {run: "rn_h2k8w4qe", state: "running", nodes: [{node: "@scene_1", id: "n_k3f9qm2t", state: "pending"}], …}}
 ```
 
@@ -436,7 +437,7 @@ run(canvas.find({ name: "scene_" }));
 ```
 
 ```text
-→ {rev: 49, applied: ["added @scene_1 (Draft) in Visuals", …, "added @scene_10 (Draft) in Visuals"],
+→ {applied: ["added @scene_1 (Draft) in Visuals", …, "added @scene_10 (Draft) in Visuals"],
    run: {run: "rn_q7m2c9xe", state: "running", nodes: [{node: "@scene_1", id: "n_k3f9qm2t", state: "pending"}, …]}}
 ```
 
@@ -469,9 +470,9 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
 - People, our canvas agent and other agents change the same canvas. Read first: a write stands
   on what the server last showed you (`canvas_view`, `canvas_changes`, a `CHANGED` answer), so
   leave `rev` out. Never read the canvas: `[STALE] Read the canvas first.`
-- A write that lands does not change what you have read. The `rev` in its answer is the
-  canvas's revision now, not something you have seen: don't pass it back as `rev`. To see what
-  others changed, call `canvas_changes` or `canvas_view`. A view that shows part of the canvas
+- A write that lands does not change what you have read, and its answer has no `rev`: only
+  `canvas_view` and `canvas_changes` answer one. To see what others changed, call
+  `canvas_changes` or `canvas_view`. A view that shows part of the canvas
   (one group or node, groups collapsed, or cut for length) counts as reading the rest only when
   you haven't read the canvas yet, or what you read is too old to check from
   (`[STALE] Read the canvas again…`).
@@ -482,7 +483,8 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
   and `patch`. Read it, decide (keep theirs, or write again on top of theirs), and write again:
   you have now seen everything up to its `rev`. After 3 refusals on the same field, stop and
   tell the person.
-- Answers may carry `others`: "4 changes by others since rev 44: canvas_changes for the list".
+- Answers may carry `others`: "4 changes by others since rev 44: canvas_changes for the list",
+  once for those changes (again only when more come).
   Call `canvas_changes({canvas})` (add `patch: true` for the changes as JSON Patch) and read
   those nodes again before you build on them. `canvas_changes` never shows less than everything
   since what you were last shown, whatever `since` you pass.

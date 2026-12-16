@@ -76,8 +76,13 @@ upload_media({canvas: "s_k3f9qm2t", contentType: "video/mp4", sizeBytes: 4810000
    `curl -X PUT -H "Content-Type: video/mp4" --data-binary @take2.mp4 "<url>"`.
 3. `node_write({canvas, name: "input_video", group: "Source", fromUpload: "up_t5w9k2md"})`.
 
-`NOT_READY` on step 3 means the bytes haven't arrived yet: finish the PUT, then try again. Our
-in-app agent gets chat files as nodes instead.
+`NOT_READY` on step 3 means the bytes haven't arrived yet: finish the PUT, then try again.
+
+**A file attached to a chat message** (our in-app agent's chat) is tagged in the message as
+`[@IMG.png](ds://file/up_k3f9qm2t?type=image)`. Place it with that link as it is:
+`node_write({name: "photo", fromUrl: "ds://file/up_k3f9qm2t?type=image"})` (any message on the
+canvas, for as long as the chat keeps it). A tag `ds://file/file_…` names a file that never
+reached DeepShorts: ask the person to attach it again.
 
 ## JSON nodes that follow a schema
 

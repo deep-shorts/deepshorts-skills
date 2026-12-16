@@ -36,10 +36,10 @@ library_search({type: "voice", query: "narrator"})
 → {items: [{id: "li_v8k2m4qa", type: "voice", name: "Example narrator", scope: "private", status: "ready", voice: "ElevenLabs · Hindi · 1×"}]}
 
 library_use({canvas: "s_k3f9qm2t", item: "li_v8k2m4qa", name: "narrator", group: "Voice"})
-→ {rev: 50, node: "@narrator", id: "n_q2x7c4wd", line: "  <audio name=\"narrator\" id=\"n_q2x7c4wd\" library=\"li_v8k2m4qa\" state=\"ready\" v=\"1\" />", item: {id: "li_v8k2m4qa", name: "Example narrator"}}
+→ {node: "@narrator", id: "n_q2x7c4wd", line: "  <audio name=\"narrator\" id=\"n_q2x7c4wd\" library=\"li_v8k2m4qa\" state=\"ready\" v=\"1\" />", item: {id: "li_v8k2m4qa", name: "Example narrator"}}
 
 library_use({canvas: "s_k3f9qm2t", pick: {type: "music", query: "calm"}, group: "Audio"})
-→ {rev: 51, node: "@music_1", id: "n_f4j9s2wd", item: {id: "li_b2q9w4ze", name: "Calm piano"}, …}
+→ {node: "@music_1", id: "n_f4j9s2wd", item: {id: "li_b2q9w4ze", name: "Calm piano"}, …}
 ```
 
 ```text
@@ -315,7 +315,7 @@ changed.
 
 ```text
 library_save({canvas: "s_k3f9qm2t", node: "n_c4v8r2pa", name: "Launch cover"})
-→ {id: "li_q7m3x9ta", type: "image", scope: "private", name: "Launch cover", status: "ready", link: "https://deepshorts.ai/library/?item=li_q7m3x9ta", …}
+→ {id: "li_q7m3x9ta", type: "image", scope: "private", name: "Launch cover", status: "ready", link: "https://deepshorts.ai/library/?item=li_q7m3x9ta"}
 ```
 
 **A file on the person's computer:** `library_upload({contentType: "audio/mpeg", sizeBytes: 3400000})`

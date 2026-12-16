@@ -39,7 +39,7 @@ Part of the `canvas` skill. In the text you edit, nodes and links go by name; th
 canvas_edit({canvas: "s_k3f9qm2t", message: "Scenes 3 and 4", edits: [{
   old: '    <image name="hero" id="n_h7c2x9ed" library="li_m4q8z2rw" state="ready" v="1" />',
   new: '    <image name="hero" id="n_h7c2x9ed" library="li_m4q8z2rw" state="ready" v="1" />\n    <image name="scene_3" tool="generate_image" model="gemini-3-pro-image" prompt="A showroom floor, an EV under soft spotlights" aspect_ratio="9:16" reference_images={[@hero]} />\n    <image name="scene_4" tool="generate_image" model="gemini-3-pro-image" prompt="A family loading groceries into the EV at dusk" aspect_ratio="9:16" reference_images={[@hero]} />'}]})
-→ {rev: 48, applied: ["added @scene_3 (Draft) in Visuals", "added @scene_4 (Draft) in Visuals"]}
+→ {applied: ["added @scene_3 (Draft) in Visuals", "added @scene_4 (Draft) in Visuals"]}
 ```
 
 Add `run: true` to run them in the same call; the answer then carries `run`.
@@ -69,7 +69,7 @@ made it. Until v3 is Ready the line still shows v2's recipe.
 canvas_edit({canvas: "s_k3f9qm2t", run: true, message: "Scene 1 in a café", edits: [{
   old: 'prompt="A student at a desk, warm light"',
   new: 'prompt="A student in a café, warm light"'}]})
-→ {rev: 47, applied: ["@scene_1: prompt changed (for this run)", "run"],
+→ {applied: ["@scene_1: prompt changed (for this run)", "run"],
    run: {run: "rn_m8d3k2qa", state: "running", nodes: [{node: "@scene_1", id: "n_k3f9qm2t", state: "pending"}], …}}
 ```
 

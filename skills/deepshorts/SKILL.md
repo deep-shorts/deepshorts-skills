@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.70. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.71. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -55,7 +55,7 @@ answer's `link`), so they can watch it live:
 ```text
 canvas_list({q: "EMI"})                     → items: [{canvas: "s_k3f9qm2t", title: "EMI explainer", flavor: "EV price breakdown", status: "idle", link: "https://deepshorts.ai/canvas/?id=s_k3f9qm2t", …}]
 canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon EV, 12.5 lakh"}})
-                                             → {canvas: "s_p4w8d2nh", link: "…", rev: 1, input: "@inputs waits for: video",
+                                             → {canvas: "s_p4w8d2nh", link: "…",
                                                 missing: [{key: "video", label: "Your take", type: "file: video", required: true}],
                                                 form: "…/canvas/?id=s_p4w8d2nh&node=n_b2m6t9xk", next: "Next: read skill://flavors first …; skill_get the flavor …"}
 ```
@@ -104,7 +104,8 @@ the examples in these skills pass it, as you must.
    it while you work. Read before you change (`canvas_view`, `node_read`): a write stands on what
    the server last showed you, so leave `rev` out, and one with nothing read is refused ("Read
    the canvas first."). A write that lands doesn't change what you have read: read again what
-   the `others` note or `canvas_view`'s `changes` names before you build on it.
+   the `others` note or `canvas_view`'s `changes` names before you build on it. A tool argument
+   that names a node takes its id (`n_…`); a name only one node has works too.
 2. **Small, checked edits with a message.** `canvas_edit` takes exact `{old, new}` replacements
    copied from the view; give each call a `message` ("Added scene 3's image"): people see it in
    History. A write is refused (`CHANGED`) when someone changed the same thing since you read;
@@ -307,7 +308,7 @@ DeepShorts tool refuses what a guide told you to send (a model that's gone, a se
 tool with another name):
 
 1. Call `skill_get` with that guide's name. It answers the whole current text and
-   `skillsVersion`, the current version.
+   `skillsVersion`, the current version (the server's instructions name it too).
 2. If that's newer than the version at the top of this file, follow that text for the rest of the session.
    Its `references/` files come with `file`.
 3. Tell the person once that their DeepShorts skill is out of date, with the update command above.
