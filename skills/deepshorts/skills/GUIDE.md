@@ -41,15 +41,18 @@ skill_get({skill: "flat-finance"})
 skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: {path, url}}   (text files come inline)
 ```
 
-- `skill_search` filters by `type`, `query` (words in the name, slug and description) and
-  `scope` (`private`, `global`, `all`). Without `type` it searches every type. With several
-  orgs, pass `org` (o_…); `skill_get` by id needs none.
+- `skill_search` filters by `type`, `query` and `scope` (`private`, `global`, `all`). Every word
+  of the query must be there, in any order and form, in the name, slug or description; when
+  nothing is found, `note` says which word is missing. Without `type` it searches every type;
+  `agent` and `general` are two of them, and DeepShorts' own skills come back as `general` and
+  `global`. With several orgs, pass `canvas` (the canvas you work in) or `org` (o_…);
+  `skill_get` by id needs none. `skill_get` also takes a skill's or flavor's name as people see it.
 - If several match, show the person the names and descriptions and ask which. If none match,
   say so rather than working from memory.
 - `slug` is the skill's lowercase-hyphen handle, `name` is what people see. `skill_get` takes
   the id (`sk_…`, `fl_…`), the slug, or `skill://slug`. Talk to the person with the name.
-- A version already in your context answers "already loaded" with where; `reload: true` sends it
-  again. A newer version loads again by itself.
+- Over MCP every `skill_get` sends the whole text, so read a skill once and keep it in view.
+  ("already loaded" and `reload` are only for DeepShorts' own agent.)
 - `draft: true` reads the draft instead of the published skill: only when the person asks to try
   a draft. Inside a canvas started from a flavor's draft (Try draft, `canvas_create` with
   `draft: true`) that flavor reads as its draft by itself; a chat tag never picks a version.

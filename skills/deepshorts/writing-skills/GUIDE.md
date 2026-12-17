@@ -105,6 +105,8 @@ The frontmatter is the one place these two words differ from the tools' answers:
 the slug and `title` is the name people see (the Agent Skills file format); `skill_search`,
 `skill_get` and `skill_save` answer them as `slug` and `name`.
 
+Quote a value that has a colon or a backtick in it (`description: "Use when: making reels"`).
+
 ### Writing the description
 
 The description carries the whole job of being found. `skill_search` matches its words, and an

@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.81. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.82. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -222,9 +222,9 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})
 ```
 
 Types: `media-style`, `motion-graphics`, `brand-guide`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
-of a name. `skill_get` on a version already in your context answers "already loaded"; pass
-`reload: true` to get it again. A published skill is read as published; `draft: true` only when
-the person asks to test a draft.
+of a name. Over MCP every `skill_get` sends the whole text, so read a skill once and keep it in
+view ("already loaded" and `reload` belong to DeepShorts' own agent only). A published skill is
+read as published; `draft: true` only when the person asks to test a draft.
 
 ## Routines and the Calendar
 
