@@ -20,7 +20,8 @@ own address for posts (its CMS, a Zapier or Make hook, its own server), added by
 same place.
 
 **Where it can go is a file of this skill.** When this org has any, `files` lists
-`destinations.json` (no file: nothing is connected yet); read it with
+`destinations.json` (no file: nothing is connected yet, or the connection covers several teams and
+you gave no `canvas` or `org`: a read of it then says to pass one); read it with
 `skill_get({skill: "posting", file: "destinations.json"})` for this org's own:
 `webhooks` (each `id`, `name` and `body`, its fields one line each), `instagram` accounts,
 `facebook` Pages and `youtube` channels (each `id`, `name`, `handle` or `fullName`, `status`).
