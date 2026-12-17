@@ -311,6 +311,9 @@ the newest 10). Write it with `node_write`, from exactly one source:
 | `fromVersion` | An older version, to go back |
 | `outputs` | A timeline's, a motion graphic's or an Image Editor node's outputs (its render settings by name), the whole map, with `node` alone: no `baseVersion`, no version made (`editor`, "Outputs"; `graphics`, "Looking and rendering"; `image-editor`) |
 
+Drafts of a schema node (`draft`, `draftRev`), what a graphic or timeline takes, and the
+schema check: `references/node-write.md`.
+
 For an existing node pass `baseVersion`, the `v` you read (0 when it has no Ready version). Give
 `node` (an existing node's id) or, for a new node, `name` instead: it needs `kind` (except from a
 URL or upload) and can take `group` (an existing group, by name or id) or `stage` (left out, the node goes in that
