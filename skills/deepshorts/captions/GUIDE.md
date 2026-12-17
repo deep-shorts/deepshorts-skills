@@ -2,7 +2,7 @@
 name: captions
 description: Transcribing speech on a DeepShorts canvas (scribe_v2, whisper-1) - a voice's own captions (`captions` on its Audio recipe, read as `@voice.captions`), a Caption node's transcribe recipe for a video or a form's recording, the language setting for Hindi and other languages, the Caption node and its word timings, reading long transcripts, fixing names and numbers before they go on screen, a render's own captions (no transcription after a cut or an edit), word ids (stable across fixes and re-transcribing), and caption styles (a Library caption style graphic on a track, a segment's own style or variation, and writing a new caption style on `useSegment()`). Read before placing your first transcribe recipe, working with word timings or choosing how captions look.
 metadata:
-  version: "22"
+  version: "23"
   taggable: "true"
 ---
 
@@ -189,9 +189,9 @@ skill (`skill_search({type: "general", query: "captions"})`).
 ### Picking a caption style graphic
 
 `library_search({type: "caption-style"})` lists them (or find one by its name, `query: "karaoke"`),
-each with a `graphic` card (`role: "caption"`, `description`, `inputs`: its settings with their
-defaults and a choice's `oneOf`, `behaviour`, `text`: its default Text style, `usesKeywords`) and a
-`previewUrl`. Pick by the `typography` skill, then read the card.
+each with its `description` and `vibe`. `library_get` gives a style's `graphic` card (`role: "caption"`,
+`inputs`: its settings with their defaults and a choice's `oneOf`, `behaviour`, `text`: its default
+Text style, `usesKeywords`). Pick by the `typography` skill, then read the card.
 Caption styles never appear among motion graphics (`type: "motion-graphic"`), and a motion graphic
 is never a caption style.
 
@@ -297,7 +297,7 @@ What happens to a segment's style when the captions change:
 
 ### Writing a new caption style
 
-When nothing in the Library fits, fork the closest (`library_get` gives `graphic.sourceFile`) or
+When nothing in the Library fits, fork the closest (`library_view` gives its `code`) or
 write one, as a graphic node (`graphics-code`, "Caption styles"). In short:
 
 - `frame.set {role: "caption"}` makes it a caption style (a fork placed from the Library has it
@@ -340,7 +340,7 @@ a bound track prints its `ref` as the binding: keep it as printed. Binding by ha
 ### Saved looks
 
 A person's **saved look** is a `caption-style` Library item holding a base caption style, its settings
-and a Text style, no code (`library_search({type: "caption-style", scope: "private"})`; its card has
+and a Text style, no code (`library_search({type: "caption-style", scope: "private"})`; `library_get` has
 `look: {base, values, text, usesKeywords, baseMissing?}`). To use one, pass its ref as the style:
 `v.captions({ style: "ds://library/<the look's id>" })`. The script copies the look's base, settings
 and Text style onto the track (your own `inputs` and `text` win over them) and the track remembers

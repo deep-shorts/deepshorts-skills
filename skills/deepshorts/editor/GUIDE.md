@@ -2,7 +2,7 @@
 name: editor
 description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run renders video and makes the version; outputs for a size, a scene, an MP3; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
-  version: "53"
+  version: "54"
   taggable: "true"
 ---
 
@@ -434,7 +434,7 @@ works, in the editor first:
 ## Motion graphics from the Library
 
 There are no templates. A title, a highlight or a changing word is a Library motion graphic: find
-it with `library_search` (`type: "motion-graphic"`, see `library`) and place it with `<code>` and
+it with `library_search` (`type: "motion-graphic"`, see `library`), read its card with `library_get`, and place it with `<code>` and
 its Library address. **A Library element's words are its layers**, set by name in `set`, unless
 its card lists a text input; its inputs are what no layer shows (a Style, a Speed). The card's
 `layers` names them (`{name, kind, about}`; what each kind takes: `graphics`, "Elements"), and a placed clip prints them, read only, as `elements`. Text
@@ -521,8 +521,8 @@ said, keep them with `own: true` on the link: `{ caption: "item_…", words: ["w
 "w_q4nz8r2e"], own: true }` plays the layer's own words on the run's timing.
 
 **A linked graphic follows its words.** It goes on a track outside the scenes, starts its lead-in
-before the first word (the graphic's `leadInMs`, on its card from `library_search` and
-`library_get`; 0.6 s when it has none) so each word is fully in as it is said, ends 0.4 s after
+before the first word (the graphic's `leadInMs`, on its card from `library_get`; 0.6 s when it has
+none) so each word is fully in as it is said, ends 0.4 s after
 the last, and moves when the words move. Its `start` and `end` aren't yours to change: the ones
 you write come back `NOT_AS_WRITTEN`, by design (it follows its words: don't fight it), and a move
 or a trim is refused ("This graphic follows its words. Detach it from captions to move it

@@ -2,7 +2,7 @@
 name: skills
 description: Finding and applying the skills DeepShorts and the person's team publish - Media style, Motion graphics, Brand guide, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "11"
+  version: "12"
 ---
 
 # Finding and applying skills
@@ -66,7 +66,7 @@ never place it.
 
 A tag may end in `#key`: `skill_get` answers a `setup` list with an entry for each key, saying what the
 tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `elements`, and for a
-caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its card (a `library_search` read just before the message: description, inputs, layers, behaviour) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
+caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its list line (a `library_search` read just before the message: description and the facts a filter reads; `library_get` gives a graphic's inputs, layers and behaviour) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
 entry's `note` says what no longer fits; a changed `setup` loads again by itself, even at the same version.
 
 A tag points; it never loads anything. A built-in skill a page tags comes in `skill_get`'s

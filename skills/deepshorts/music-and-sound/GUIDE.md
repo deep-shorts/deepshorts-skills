@@ -2,7 +2,7 @@
 name: music-and-sound
 description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2, length_ms at least 3000) and the generate_sound recipe (elevenlabs-sound-effects, length_ms up to 22000), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
 metadata:
-  version: "4"
+  version: "5"
 ---
 
 # Music and sound
@@ -15,9 +15,13 @@ Read `canvas` first. Music and sound effects are audio nodes. Look in the Librar
 place, trim and mix it; `sound-effects` does the same for sound effects.
 
 ```text
-library_search({type: "music", query: "calm"})
+library_search({type: "music", query: "calm", vocals: false})
 library_use({canvas: "s_k3f9qm2t", pick: {type: "music", query: "calm"}, name: "music", group: "Audio"})
 ```
+
+A line has a track's `description` (genre, instruments, mood, where it fits) and `tags`; pick by
+them, then place it. For a track you will cut to, `library_get` gives its tempo and parts first
+(`music`, "A track's beats"). The filters `set`, `use` and `vocals` narrow music.
 
 Generate when nothing fits, or when the flavor asks for a fresh bed.
 

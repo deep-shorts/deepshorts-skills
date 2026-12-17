@@ -2,7 +2,7 @@
 name: canvas
 description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_frames, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "39"
+  version: "40"
 ---
 
 # The canvas
@@ -337,7 +337,7 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 | A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Every later sound of that node brings new ones |
 | Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged (`estimate` gives the cost); about 15 seconds |
 | Its beats failed (the sound landed) | The same `run` again finds them into that version |
-| To read them | `node_read`: `beats`, the map in a few lines |
+| To read them | `node_read`: `beats`, the map in a few lines (`bpm`, `perBar`, `steady`, `firstBars`, `parts`, `hits`, `count`). A Library track's are in `library_get` before you place it; every beat is `library_view`'s |
 | No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, beats: "remove"})`: the sound stays, later sounds come without them |
 
 - **Links:** `@music.beats` is the whole map and `@music.beats.times` every beat, in seconds from

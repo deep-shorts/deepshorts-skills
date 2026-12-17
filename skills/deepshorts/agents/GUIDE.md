@@ -2,7 +2,7 @@
 name: agents
 description: Handing work to other agents on a DeepShorts canvas - agent nodes started with agent_start (or the agent recipe) that read the canvas and write their own report, follow-ups with agent_message, waiting with agent_wait, stopping with agent_stop, finding Agent skills, choosing grants and a model that can see what the job needs, and writing a clear brief; plus delegate for our in-app agent's native sub-agents. Read before any agent tool, or when a job is long, self-contained or can run in parallel.
 metadata:
-  version: "4"
+  version: "5"
 ---
 
 # Agents
@@ -20,7 +20,7 @@ Two kinds of helper (read `canvas` first):
 
 Neither edits the canvas, generates media or asks the person. Each reads the whole canvas and
 uses what it was granted: `research` (web_search, web_scrape), `library`
-(library_search, library_get), `skills` (skill_search, skill_get), `canvas` (reading). All four
+(library_search, library_get, library_view), `skills` (skill_search, skill_get), `canvas` (reading). All four
 by default, never more than you have.
 
 Not available yet: the agent tools and the `agent` recipe answer NOT_READY until the agent runtime lands; meanwhile do the job yourself in focused steps, and keep its result as a node (a research or analysis text node) as an agent node would.

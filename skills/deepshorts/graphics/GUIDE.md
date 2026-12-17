@@ -2,7 +2,7 @@
 name: graphics
 description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit with its six operations, doc_check, a render; never node_write for its content), a skill's graphic file, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
-  version: "33"
+  version: "34"
   taggable: "true"
 ---
 
@@ -47,8 +47,8 @@ see `skills`) and follow it.
 
 Before writing a graphic, look in the Library (see `library`). Which graphic for what (a title, a
 word that changes, words picked out, a list, a backdrop, one big word, a caption style) is the
-`typography` skill. Find one by its name (`library_search({type: "motion-graphic", query: "word
-swap"})`; left out, every one is listed) and read its **card**, `graphic`: `description` (what it
+`typography` skill. Find one by its name or what it does (`library_search({type: "motion-graphic", query: "word
+swap"})`; a line has its `description`, `vibe` and length) and read its **card** with `library_get`, its `graphic`: `description` (what it
 looks like and how it is driven), `inputs` (a form), `layers` (each `{name, kind, about}`: what
 the layer is and which of its settings matter) and `behaviour` (its timing, how it follows the
 voice, its background, how it wraps). Its `id`, `li_…`, is what you place. Then change it at the
@@ -57,12 +57,12 @@ lowest level that does the job:
 | Level | Changes | How |
 |---|---|---|
 | 1. **Inputs** | How it moves and which variant plays: Style, By, From, Speed, an amount of the motion (strength, depth, wobble) | `library_use` takes `inputs`; on a timeline, the clip's `inputs` (`editor`) |
-| 2. **Elements** | A layer's words or rows, its type, its box, its place, size and turn, or hiding it (the kinds below) | `library_use` takes `overrides` by layer name; on a timeline, the clip's `set` (`editor`). A **look** (`library`, "Looks") keeps a graphic's input values and element styling (never words) as its own item; save one with `library_save_look` only when the person asks. To keep a finished graphic itself in the Library, see `library`, "Adding to the Library". A look's styling sits under what a clip sets itself |
-| 3. **Code** | Anything else: a new move, a new piece, a new layout. Only you; a person uses levels 1 and 2 | Copy it: `library_get` gives `graphic.sourceFile`; write that source into a new graphic node with `source.replace`, then change it with `source.edit` |
+| 2. **Elements** | A layer's words or rows, its type, its box, its place, size and turn, or hiding it (the kinds below) | `library_use` takes `overrides` by layer name; on a timeline, the clip's `set` (`editor`). A **look** (`library`, "Looks") keeps a graphic's input values and element styling (never words) as its own item; save one with `library_save` and `look` only when the person asks. To keep a finished graphic itself in the Library, see `library`, "Adding to the Library". A look's styling sits under what a clip sets itself |
+| 3. **Code** | Anything else: a new move, a new piece, a new layout. Only you; a person uses levels 1 and 2 | Copy it: `library_view` gives its `code`; write that source into a new graphic node with `source.replace`, then change it with `source.edit` |
 
 Never copy a graphic to change a colour, a word or a speed: that is level 1 or 2. Never change a
 Global item: a copy is a new graphic on your canvas. Nothing close: write a new one (`graphics-code`), reading the
-closest one or two (`library_get`) as references.
+closest one or two (`library_view`) as references.
 
 ### Elements: what each kind of layer takes
 

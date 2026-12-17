@@ -2,12 +2,12 @@
 name: deepshorts
 description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (calendar_list, calendar_get, calendar_save, calendar_run; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "34"
+  version: "35"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.78. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.79. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -181,7 +181,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
 | `music-and-sound` | The `generate_music` and `generate_sound` recipes; planning a video cut to its music |
-| `library` | `library_search`, `library_get`, `library_use`, `library_save_look` (a motion graphic's look), `library_save` and `library_upload` (saving to the Library, only when asked) |
+| `library` | `library_search` (list), `library_get` (one whole), `library_view` (a graphic's code, a track's every beat), `library_use`, `library_save` (an item or a look, with its description) and `library_upload` (saving to the Library, only when asked) |
 | `research` | Any web research (your own search first; `web_search`, `web_scrape`); keeping findings with their sources |
 | `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs, which makes its version (`run` renders `video`, read as `@card.video`; a PNG `still` by its name), lip sync on a voice (`references/lipsync.md`) |
 | `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_history`, and `doc_script` for bulk edits; rendering one makes its version, with its captions (`run` renders `video`, its other outputs by name with `only`, set with `node_write`: an mp3, another size, a scene or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
