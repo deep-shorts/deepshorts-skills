@@ -112,8 +112,9 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
   (`[@Video editor](ds://skill/editor)`, `skill://editor`). Read every tagged skill with
   `skill_get` before the step that needs it.
 - **A tag points; it doesn't load anything.** A built-in skill a flavor tags comes as a pointer
-  in `builtins` (its `skill` and name), never its text: read it with `skill_get` when you reach
-  that step, not before. A named schema it tags
+  in `builtins` (its `skill` and name), never its text: read it from your installed DeepShorts
+  skill when you reach that step, not before (`skill_get` only without a copy, or when
+  `skillsVersion` is newer; a built-in only the server has is read with `skill_get`). A named schema it tags
   (`[@Segments](ds://schema/segments)`) is listed in the file `schemas.json` the same way: write that node as a
   JSON node with that `schema`; its schema comes with the node (canvas skill, "JSON nodes that
   follow a schema"). A `[@Storyboard](ds://schema/storyboard)` is the plan: each scene's
@@ -179,6 +180,9 @@ them as a JSON node `inputs` with no group (`node_write` without `group`: the fi
 Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 
 ## Scripts it ships
+
+(DeepShorts' own in-app agent starts a flavor with its scripts' headers and its setup already
+in its first read; over MCP they are files you read as below.)
 
 A flavor may ship scripts in `scripts/`: `*.canvas.js` for `canvas_script`, `*.timeline.js` for
 `doc_script`. `skill_get` lists each in `files`; read one with `skill_get({skill, file:

@@ -70,11 +70,12 @@ never place it.
 A tag may end in `#key`: the skill's file `setup.json` (`skill_get({skill, file: "setup.json"})`; `files` lists it when the skill has settings) has an entry for each key, saying what the
 tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `elements`, and for a
 caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its Get (a `library_get` read just before the message: a graphic's inputs, layers and behaviour, without `elements`) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
-entry's `note` says what no longer fits; a changed `setup.json` loads again by itself, even at the same version.
+entry's `note` says what no longer fits; over MCP, read `setup.json` again after a skill changes (its `files` size moves); DeepShorts' own in-app agent gets a changed setup with the page again, even at the same version.
 
 A tag points; it never loads anything. A built-in skill a page tags comes in `skill_get`'s
-`builtins` as a pointer (`skill://editor` and its name), never its text: read it with
-`skill_get({skill: "skill://editor"})` when the work reaches it.
+`builtins` as a pointer (`skill://editor` and its name), never its text: read it from your
+installed DeepShorts skill when the work reaches it (`skill_get({skill: "skill://editor"})` only
+without an installed copy, or when the server's `skillsVersion` is newer).
 
 ## Applying each type
 
