@@ -66,7 +66,7 @@ never place it.
 
 A tag may end in `#key`: `skill_get` answers a `setup` list with an entry for each key, saying what the
 tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `elements`, and for a
-caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its list line (a `library_search` read just before the message: description and the facts a filter reads; `library_get` gives a graphic's inputs, layers and behaviour) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
+caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its Get (a `library_get` read just before the message: a graphic's inputs, layers and behaviour, without `elements`) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
 entry's `note` says what no longer fits; a changed `setup` loads again by itself, even at the same version.
 
 A tag points; it never loads anything. A built-in skill a page tags comes in `skill_get`'s

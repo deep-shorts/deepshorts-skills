@@ -270,11 +270,13 @@ setup: {key: "staircase-red", target: "li_c4fy3v6p", name: "Staircase, red", inp
 
 ### A Library chip in a message
 
-A Library item the person tags in a chat message comes with its line: just before the message you
-get a `library_search({items: [its id, …]})` read with each tagged item's list line (`missing`
-names one no longer in the Library). Use it; don't search for it again. A plain item is placed from
-that line; for a graphic's inputs and layers, call `library_get`. A chip carries its settings in
-the link; there is no `setup` to read. Each part,
+A Library item the person tags in a chat message comes with its Get: just before the message you
+get a `library_get({item})` read of each tagged item, as `library_get` answers it but without a
+graphic's `elements` (one no longer in the Library brings its refusal). It is the person's pick:
+use it; don't search for it or read it again. A graphic's inputs, layers and behaviour are there.
+For its `elements`, call `library_get`: the first ask says it is already loaded, a second sends it
+whole. Many tags together are cut to one tool result's size: read an item left out with
+`library_get`. A chip carries its settings in the link; there is no `setup` to read. Each part,
 name and value, is percent-encoded (`el.Font%20name.text` is the layer "Font name"); a `%2E` inside
 a name is a dot within that name (`Title%2E1` is the layer "Title.1"):
 
