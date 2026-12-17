@@ -19,7 +19,9 @@ YouTube channel is connected by the person in Settings, then Publishing. A webho
 own address for posts (its CMS, a Zapier or Make hook, its own server), added by an admin in the
 same place.
 
-**Where it can go comes with this skill.** Reading it gives `destinations`, this org's own:
+**Where it can go is a file of this skill.** When this org has any, `files` lists
+`destinations.json` (no file: nothing is connected yet); read it with
+`skill_get({skill: "posting", file: "destinations.json"})` for this org's own:
 `webhooks` (each `id`, `name` and `body`, its fields one line each), `instagram` accounts,
 `facebook` Pages and `youtube` channels (each `id`, `name`, `handle` or `fullName`, `status`).
 Pick from them. Don't write a node only to find out.
@@ -51,7 +53,7 @@ Reel: say so and ask before you post it as one. **An image post is between 4:5 (
 <posting name="post_reel" tool="post" model="instagram.reel" account="ch_k3f9qm2t" caption="Car loans, explained in 40 seconds. What the bank won't say. #finance #carloans" thumb_offset={1500} pins={@reel} when="now" />
 ```
 
-- **The account** is `account="ch_…"`, from `destinations.instagram` (`name` is the @handle).
+- **The account** is `account="ch_…"`, from `destinations.json` › `instagram` (`name` is the @handle).
   With one account it is picked for you. With several, use the one the person names; ask only when none is named. No
   accounts: tell the person to connect one in Settings, then Publishing. "Needs reconnecting":
   the person's owner or an admin reconnects it there.
@@ -78,7 +80,7 @@ Reel: say so and ask before you post it as one. **An image post is between 4:5 (
 <posting name="post_fb_reel" tool="post" model="facebook.reel" account="ch_p4w8nz6c" description="Car loans, explained in 40 seconds. What the bank won't say." title="Car loans in 40 seconds" pins={@reel} when="now" />
 ```
 
-- **The Page** is `account="ch_…"`, from `destinations.facebook` (by the Page's name). With
+- **The Page** is `account="ch_…"`, from `destinations.json` › `facebook` (by the Page's name). With
   one Page it is picked for you. With several, use the one the person names; ask only when none is named. No Pages: tell
   the person to connect one in Settings, then Publishing.
 - **A Reel** takes a `description` (its caption, at most 2,200 characters), an optional `title`,
@@ -106,7 +108,7 @@ A wide or too-long video can't be a Short: it is refused, so use `youtube.video`
 <posting name="post_short" tool="post" model="youtube.short" account="ch_t7h2xk9d" title="Car loans in 40 seconds" description="What the bank won't say about your car loan.\nMore in the next one." tags={["car loans", "finance"]} pins={@reel} when="now" />
 ```
 
-- **The channel** is `account="ch_…"`, from `destinations.youtube` (its title, and its
+- **The channel** is `account="ch_…"`, from `destinations.json` › `youtube` (its title, and its
   @handle). With one channel it is picked for you. With several, use the one the person names; ask only when none is named. No
   channels: tell the person to connect one in Settings, then Publishing.
 - **The title is required.** At most 100 characters, no `<` or `>`. Write it like a creator
@@ -159,7 +161,7 @@ write the line again.
 
 ## Steps
 
-1. **Pick the webhook** from `destinations.webhooks` ("Local Test", `wh_55awt8rg`): the one the
+1. **Pick the webhook** from `destinations.json` › `webhooks` ("Local Test", `wh_55awt8rg`): the one the
    person or the flavor names; ask only when two could fit. None: tell the person an admin adds
    one in Settings, then Publishing.
 2. **Read its body** in that webhook's `body`: its fields, one line each (path, type, required,

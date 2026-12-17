@@ -111,11 +111,12 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
   a form input (`ds://input/car_and_price`), one of DeepShorts' built-in skills
   (`[@Video editor](ds://skill/editor)`, `skill://editor`). Read every tagged skill with
   `skill_get` before the step that needs it.
-- **A tag points; it doesn't load anything.** A built-in skill a flavor tags comes as a pointer
-  in `builtins` (its `skill` and name), never its text: read it from your installed DeepShorts
-  skill when you reach that step, not before (`skill_get` only without a copy, or when
-  `skillsVersion` is newer; a built-in only the server has is read with `skill_get`). A named schema it tags
-  (`[@Segments](ds://schema/segments)`) is listed in the file `schemas.json` the same way: write that node as a
+- **A tag points; it doesn't load anything.** What a flavor tags comes in `tags`, in page
+  order, as names only: a built-in `{skill: "skill://editor", name, builtin: true}`, a team or
+  Global skill `{skill, name}`, a named schema `{schema, name}`. Read a built-in from your
+  installed DeepShorts skill when you reach that step, not before (`skill_get` only without a
+  copy, or when `skillsVersion` is newer; a built-in only the server has is read with
+  `skill_get`). A named schema it tags (`[@Segments](ds://schema/segments)`): write that node as a
   JSON node with that `schema`; its schema comes with the node (canvas skill, "JSON nodes that
   follow a schema"). A `[@Storyboard](ds://schema/storyboard)` is the plan: each scene's
   `extra` holds what the page says it does.
@@ -305,13 +306,14 @@ skill_search({type: "flavor", query: "ev price"})
 skill_get({skill: "ev-price-breakdown"})
 → {id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", type: "flavor", version: 3,
    body: "# EV price breakdown\n…",
-   files: [{path: "scripts/setup.canvas.js", size: 1140}, {path: "setup.json", size: 820},
-           {path: "skills.json", size: 410}],
+   files: [{path: "scripts/setup.canvas.js", size: 1140}, {path: "setup.json", size: 820}],
    more: "Read a file with skill_get file: …",
    inputs: ["`car_and_price` (Car and price): text, required. The car and its on-road price.",
             "`video` (Your take): file: video, required.",
             "`voice` (Voice): Library item (voice), optional, may be left to you."],
-   builtins: [{skill: "skill://flavors", name: "…"}, {skill: "skill://editor", name: "…"}]}
+   tags: [{skill: "skill://flavors", name: "…", builtin: true},
+          {skill: "sk_h3n8q2wd", name: "Example brand"},
+          {skill: "skill://editor", name: "…", builtin: true}]}
 
 skill_get({skill: "ev-price-breakdown", file: "scripts/setup.canvas.js"})
 → {…, file: {name: "setup", path: "scripts/setup.canvas.js", kind: "canvas", tool: "canvas_script",
@@ -320,12 +322,11 @@ skill_get({skill: "ev-price-breakdown", file: "scripts/setup.canvas.js"})
 
 - Refer to a flavor by its id or slug exactly as search gives it; if several match, show the
   person their names and ask which. If none match, say so; never run one from memory.
-- **The skills it tags** (your team's and Global ones) are listed in the file `skills.json`: read
-  it for each one's id, name and one line, then read the skill with
-  `skill_get` when its step comes, as you read a built-in. To have them all at once, read the
+- **The skills it tags** (your team's and Global ones) are in `tags` by id and name: read the
+  skill with `skill_get` when its step comes, as you read a built-in. To have them all at once, read the
   flavor with `skills: "full"`: each comes whole in the same answer. Take `full` when you're about
-  to run the whole flavor now; keep the pointers when you're only looking at it, or running part
-  of it (a pointer you never need costs nothing).
+  to run the whole flavor now; keep the tags when you're only looking at it, or running part
+  of it (a tag you never read costs nothing).
 
 Every flavor starts a canvas the same way, in the app (Run now, Try draft, a routine or a one-off
 item) and over MCP: the Input node `@inputs` is made first with the answers, then the work starts
