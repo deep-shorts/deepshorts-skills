@@ -177,7 +177,7 @@ skill_save({markdown: "…Open with [@Word swap · Staircase, red](ds://li_c4fy3
   video's own words blank (they're the video's), and leave out what the graphic's default already does.
 - **A setting the graphic doesn't take is refused** (`INVALID`, naming the chip, layer and setting),
   and so is a `setup` item no chip in the text uses. Read `graphic` with `library_get` first.
-- `skill_get` answers the same `setup`, so read it before you change a skill that has chips, and
+- `skill_get`'s file `setup.json` holds the same `setup` (`files` lists it), so read it before you change a skill that has chips, and
   send back only the items you change (the rest keep what's saved). A renamed variation gets a new
   key: read the skill again before editing it.
 

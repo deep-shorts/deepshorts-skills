@@ -112,9 +112,9 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
   (`[@Video editor](ds://skill/editor)`, `skill://editor`). Read every tagged skill with
   `skill_get` before the step that needs it.
 - **A tag points; it doesn't load anything.** A built-in skill a flavor tags comes as a pointer
-  in `builtins` (its name, one line, "read it with skill_get when the work reaches it"), never
-  its text: read it with `skill_get` when you reach that step, not before. A named schema it tags
-  (`[@Segments](ds://schema/segments)`) comes in `schemas` the same way: write that node as a
+  in `builtins` (its `skill` and name), never its text: read it with `skill_get` when you reach
+  that step, not before. A named schema it tags
+  (`[@Segments](ds://schema/segments)`) is listed in the file `schemas.json` the same way: write that node as a
   JSON node with that `schema`; its schema comes with the node (canvas skill, "JSON nodes that
   follow a schema"). A `[@Storyboard](ds://schema/storyboard)` is the plan: each scene's
   `extra` holds what the page says it does.
@@ -181,8 +181,10 @@ Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 ## Scripts it ships
 
 A flavor may ship scripts in `scripts/`: `*.canvas.js` for `canvas_script`, `*.timeline.js` for
-`doc_script`. `skill_get` gives each in `scripts` as a header DeepShorts writes (when to use it,
-how to run it as is, each param) and its code apart. When its `use` fits the step:
+`doc_script`. `skill_get` lists each in `files`; read one with `skill_get({skill, file:
+"scripts/setup.canvas.js"})` for the header DeepShorts writes (when to use it, each param, how to
+run it as is), and add `code: true` for its code. Read the header when a step might use it; read the
+code only to adapt it. When its `@use` fits the step:
 
 ```text
 canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", params: {research: false}})
@@ -194,12 +196,12 @@ canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", par
   do: it's a starting point.
 - Line numbers in a refusal count from the first line of `code`, never the comment.
 - The page names a script where a step uses it with a tag, `[@setup](ds://script/setup)`: that's
-  the entry in `scripts` whose `name` is `setup` (`scripts/setup.canvas.js`). The tag only points;
+  the file `scripts/setup.canvas.js` in `files`. The tag only points;
   run the script by its `script` name, with the params this canvas needs.
 - **A remix's scripts are its chain's**: its own and its base's, down the chain, the nearer
   flavor's winning by name (a remix's `setup` replaces its base's). A base's tag in the flattened
-  page points at the base's entry. Each entry's `from` says whose it is, and its "run it as is"
-  names that flavor; the remix's own name works too (`remix-slug/scripts/setup.canvas.js` runs the
+  page points at the base's file. A file taken from a base lists `from`: read it with that
+  skill (`skill_get({skill: from, file})`), and its "run it as is" names that flavor; the remix's own name works too (`remix-slug/scripts/setup.canvas.js` runs the
   base's `setup` when the remix has none).
 - A run by name reads the version the canvas runs: its Input node's (the current draft for a
   canvas that tries the draft, else the published version it ran, even after a republish);
@@ -213,8 +215,8 @@ canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", par
   against). If a base script refuses params the page asks for, read the base with `skill_get`
   and follow what it takes now.
 - Scripts sit straight in `scripts/` with lowercase names: `scripts/setup.canvas.js` is `setup`.
-- The start's flavor read already lists its scripts (no code): read one's code with
-  `skill_get({skill: entry.from, file: "scripts/…"})` when you mean to adapt it.
+- The start's flavor read lists its scripts in `files` (no code): read one's header, then its
+  code (`code: true`, with `skill: from` for a base's), when you mean to run or adapt it.
 
 ## Checkpoints
 
@@ -298,19 +300,24 @@ skill_search({type: "flavor", query: "ev price"})
 
 skill_get({skill: "ev-price-breakdown"})
 → {id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", type: "flavor", version: 3,
-   body: "# EV price breakdown\n…", setup: […],
+   body: "# EV price breakdown\n…",
+   files: [{path: "scripts/setup.canvas.js", size: 1140}, {path: "setup.json", size: 820},
+           {path: "skills.json", size: 410}],
+   more: "Read a file with skill_get file: …",
    inputs: ["`car_and_price` (Car and price): text, required. The car and its on-road price.",
             "`video` (Your take): file: video, required.",
             "`voice` (Voice): Library item (voice), optional, may be left to you."],
-   skills: [{skill: "sk_h3n8q2wd", slug: "example-brand", name: "Example brand", type: "brand-guide",
-             description: "Colours, logo and type.", version: 4, read: "A pointer, not its text: …"}],
-   builtins: [{skill: "skill://flavors", …}, {skill: "skill://editor", …}],
-   scripts: [{name: "setup", path: "scripts/setup.canvas.js", use: "At the start: …", params: […], …}]}
+   builtins: [{skill: "skill://flavors", name: "…"}, {skill: "skill://editor", name: "…"}]}
+
+skill_get({skill: "ev-price-breakdown", file: "scripts/setup.canvas.js"})
+→ {…, file: {name: "setup", path: "scripts/setup.canvas.js", kind: "canvas", tool: "canvas_script",
+   header: "/** … @use At the start: … params … */"}}
 ```
 
 - Refer to a flavor by its id or slug exactly as search gives it; if several match, show the
   person their names and ask which. If none match, say so; never run one from memory.
-- **The skills it tags** (`skills`, your team's and Global ones) come as pointers: read one with
+- **The skills it tags** (your team's and Global ones) are listed in the file `skills.json`: read
+  it for each one's id, name and one line, then read the skill with
   `skill_get` when its step comes, as you read a built-in. To have them all at once, read the
   flavor with `skills: "full"`: each comes whole in the same answer. Take `full` when you're about
   to run the whole flavor now; keep the pointers when you're only looking at it, or running part

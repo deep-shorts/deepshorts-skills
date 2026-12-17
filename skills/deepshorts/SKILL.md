@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.86. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.87. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -67,7 +67,7 @@ canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon
 - **A new one**: `canvas_create`. When they name a format or flavor (or paste its link: its
   `fl_…` id or the slug after `/flavors/`), find it with `skill_search`, read the `flavors`
   skill (`skill://flavors`: how every flavor runs, the person's words first) if you haven't,
-  then read the flavor with `skill_get`: its `inputs` list the form's fields. Pass its id or
+  then read the flavor with `skill_get`: its `inputs` list the form's fields (`skill_get` gives a skill's text and lists its `files`; read a script, `setup.json` or `form.json` with `file` when a step needs it). Pass its id or
   slug as `flavor`, with the values you already know (by key); ask the person only what you
   can't fill. The canvas starts with the flavor's Input node `@inputs`, exactly as the app's
   Run now makes it. `missing` lists the fields still empty (label, key, type; required first),

@@ -59,7 +59,7 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: 
 
 ## Tags in a skill's text
 
-Tags are written out in full in the body (their settings come in `setup`): a skill as `skill://example-brand` with its version, a Library
+Tags are written out in full in the body (their settings are the file `setup.json`): a skill as `skill://example-brand` with its version, a Library
 item as `[@Kia EV9 at dusk](ds://li_m4q8z2rw?type=image)`, a tool with what's set
 (`ds://tool/image-generation?model=gpt-image-2&aspect_ratio=9:16`), one of DeepShorts' built-in
 skills as `[@Video editor](ds://skill/editor)`. Place a tagged Library item with
@@ -67,13 +67,13 @@ skills as `[@Video editor](ds://skill/editor)`. Place a tagged Library item with
 skill's own graphic files is `ds://graphic/{name}` (`references/{name}.graphic.tsx`): copy it,
 never place it.
 
-A tag may end in `#key`: `skill_get` answers a `setup` list with an entry for each key, saying what the
+A tag may end in `#key`: the skill's file `setup.json` (`skill_get({skill, file: "setup.json"})`; `files` lists it when the skill has settings) has an entry for each key, saying what the
 tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `elements`, and for a
 caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its Get (a `library_get` read just before the message: a graphic's inputs, layers and behaviour, without `elements`) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
-entry's `note` says what no longer fits; a changed `setup` loads again by itself, even at the same version.
+entry's `note` says what no longer fits; a changed `setup.json` loads again by itself, even at the same version.
 
 A tag points; it never loads anything. A built-in skill a page tags comes in `skill_get`'s
-`builtins` as a pointer (name, one line, `skill://editor`), never its text: read it with
+`builtins` as a pointer (`skill://editor` and its name), never its text: read it with
 `skill_get({skill: "skill://editor"})` when the work reaches it.
 
 ## Applying each type
@@ -86,8 +86,8 @@ its Video prompt and guidance on `generate_video`, starting from the approved st
 **Motion graphics.** Follow its instructions (type, palette, easing, pacing); adapt its sample
 code to your content, it's reference, not a graphic to paste; write the reel's `style_ref`
 graphic from it first. Every rule in `graphics` and `graphics-code` still applies. A skill may ship its own graphics
-as files: `skill_get` lists them in `graphics`, `file` gives one's card, and its page tags them
-as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation in `setup`). Such
+as files: `skill_get` lists them in `files` (`references/{name}.graphic.tsx`), `file` gives one's card (`code: true` its source), and its page tags them
+as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation in `setup.json`). Such
 a graphic is **always copied** into a new graphic node, never placed (`graphics`, "A skill's
 graphic file").
 
