@@ -33,11 +33,11 @@ Generated from the timeline engine by `make skill-reference` in the server: a te
 | `cut.restore` | Bring words back |  |
 | `cut.strike` | Strike words |  |
 | `doc.replace` | Restore project |  |
-| `effect.add` | Add effect | itemId, type, [params] |
+| `effect.add` | Add effect | itemId, type, [params], [id] |
 | `item.add` | Add clip |  |
 | `item.delete` | Delete clips | itemIds |
 | `item.duplicate` | Duplicate clip |  |
-| `item.move` | Move clip | itemId, start, [trackId], [newTrack] |
+| `item.move` | Move clip | itemId, [start], [trackId], [newTrack] |
 | `item.setAnimation` | Change animation |  |
 | `item.split` | Split clip | itemId, atMs, [newItemId] |
 | `item.trim` | Trim clip | itemId, edge, atMs, [sourceDurationMs] |
