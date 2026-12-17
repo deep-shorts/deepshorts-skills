@@ -60,6 +60,9 @@ Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromV
 - http or https, an image, video or audio file (not a web page), up to 2 GB, answering within
   40 s. A link already ours is kept without a copy. It costs no credits.
 - `[INVALID] fromUrl is a web page, not a file: use web_scrape, or give the image link.`
+- `[INVALID] That link answered 403 at example.com: the site blocks copying.` (404: gone or private;
+  5xx: the site is failing.) Download the file and send it with `upload_media`, or give another
+  link; the same link will fail again.
 - Bring in a file you found (an image search result, a link the person pasted) before you build
   on it; outside links move or expire.
 

@@ -22,7 +22,8 @@ what you couldn't verify.
 | You are DeepShorts' in-app agent | `web_search`, `web_scrape` |
 
 Either way the findings go in the same research node with their sources (below), and a found
-image comes in by `node_write(fromUrl)`. If `web_search` or `web_scrape` fails twice, carry on with
+image comes in by `node_write(fromUrl)` (a link that answers 403 or 404 is refused: try another
+source, or download it and use `upload_media`). If `web_search` or `web_scrape` fails twice, carry on with
 your own; with none, tell the person what you couldn't check.
 
 Our research tools answer you; they place nothing on the canvas. What you keep, you write as a

@@ -31,7 +31,8 @@ use. The id stays the same when someone renames the node. A new line you add has
 | Run Drafts and what they need; change a recipe that has run | `run`, or `run: true` on `canvas_edit` |
 | Wait, look, stop | `run_wait`, `run_status`, `run_cancel` |
 | Find nodes by structure | `node_find` |
-| Look at an image or video | `node_frames` |
+| Look at an image or video (to you only) | `node_frames` |
+| Ask the person to fill a node, or pick (MCP) | `node_ask` (a form, a file), `node_show` (shows them nodes, to look or pick; not for you to look: that is `node_frames`) |
 | What others changed (MCP) | `canvas_changes` |
 | A file from the person's computer (MCP) | `upload_media`, then `node_write(fromUpload)`; with no shell, an empty node they drop it on (`references/nodes.md`) |
 
@@ -304,7 +305,7 @@ the newest 10). Write it with `node_write`, from exactly one source:
 | Source | For |
 |---|---|
 | `content` | The whole text or JSON (a new script) |
-| `edits` | Exact `{old, new}` changes inside a text (copied from `node_read`), or JSON Patch on a JSON node |
+| `edits` | Exact `{old, new}` changes inside a text or a JSON node's text (copied from `node_read`) |
 | `fromUrl` | A public image, video or audio link, copied in (≤2 GB, answering within 40 s). Its kind is what the file is, by its own bytes: a link with no extension or a generic type works; a web page is refused |
 | `fromUpload` | An `upload_media` id, once its bytes are PUT |
 | `fromVersion` | An older version, to go back |
@@ -391,7 +392,9 @@ with its rate in words, so say "about 412, plus" those:
   gives 4 frames evenly across it by default as one contact sheet, each frame's time under it
   (`frames` lists them): `node_frames({canvas, node: "n_w3q9h4rj"})`, `count: 2`, or the moments
   you need, `atMs: [0, 4200, 9800]` (not both). Look when a question needs pixels (a crop, text
-  legibility, what a clip shows at a cut); don't look at every node. Nothing is saved and there
+  legibility, what a clip shows at a cut); don't look at every node. A node still
+  being made answers `NOT_READY` naming its run: `run_wait` it, then look. To show the person a
+  node, use `node_show`, not this. Nothing is saved and there
   is no link: write down what you saw where the work needs it (a node, your reply), because later
   you keep only a line naming the node, its version and the times (`Looked at @clip v2 at 0 s,
   4.2 s`); to see it again, ask again with those `atMs`.
