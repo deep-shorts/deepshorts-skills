@@ -37,20 +37,20 @@ on a timeline is refused: its content is its document's.
 
 | Tool | Does |
 |---|---|
-| `doc_print(node)` | The timeline as text: a header (rev, aspect, length, background, layers, volume, the box, variables, media, each caption track's segments with their ids, diagnostics), then scenes, tracks and clips, times in seconds. Sets your read mark |
+| `doc_print(node, scene? or from? to?)` | The timeline as text: a header (rev, aspect, length, background, layers, volume, the box, variables, media, each caption track's segments with their ids, diagnostics), then scenes, tracks and clips, times in seconds. A long one is cut near 40,000 characters (it says how much): print one `scene` (name or number) or `from`/`to` seconds. Sets your read mark |
 | `doc_edit(node, message, edits)` | Exact `{old, new}` edits on that text: each `old` found exactly once in the timeline as it is now. One change, one Undo |
 | `doc_edit(node, message, ops)` | Operations `{name, args}` for exact values (a clip's start, a track's volume, the background: `{name: "canvas.update", args: {patch: {background: "#0E0E12"}}}`). They stand on your read mark (or `base_rev`). The ids are the print's `item_…`: an op that asks for a `clipId` takes an item's id too, and changes its clip |
 | `doc_check(node, edits or ops?)` | The timeline's problems now; with edits or ops, tried and thrown away |
 | `doc_history(node)` | What others changed since your last read |
-| `doc_script(node, source \| script, message, params?)` | A script for bulk edits: many clips or scenes at once, as one change; your own, or a `.timeline.js` a flavor or skill ships, run by name |
+| `doc_script(node, source \| script, message, params?)` | Bulk edits (many clips or scenes, one change) or reading with `log` (no ops: nothing lands); one or two changes: `doc_edit`. Your own, or a shipped `.timeline.js` by name |
 
 1. `doc_print` the timeline.
 2. Change it: text edits first (copy `old` from the print, change it); operations when you need
    an exact value. Several changes in one call land as one change.
-3. `doc_check`: fix every error; read each warning.
+3. `doc_check`: fix every error; read each warning. Edits and scripts answer only new problems (`openProblems` counts the rest; `doc_check` lists all) and what changed (`changed`: each clip's id, track, times, name or words; `removed`): no need to print again after an edit.
 4. Render (`run` it) when the person should see it as a version.
 
-The text in full (elements, attributes, what an edit means): `references/timeline-text.md`.
+The text in full (elements, attributes, what an edit means): `references/timeline-text.md`. Every operation by name, with the arguments of the common ones: `references/ops.md`. A refused edit says which one ("Edit 3 of 5") and what is wrong.
 Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's
 words to cut by, a Library caption style; `v.beats`, a song's beats to cut on).
 
@@ -456,12 +456,7 @@ Word swap has three: its fixed words `Opening`, the list that changes `Words` (r
 <code ref="ds://library/li_c4fy3v6p" set={{ Opening: { text: "Built for" }, Words: { items: [{ word: "creators" }, { word: "teams" }] }, Ending: { text: "." } }} start={1} end={5} />
 ```
 
-Names are as written, capitals included. A name the graphic has no layer for, an input it
-doesn't declare, and a Style written by its label are refused, naming the right ones:
-
-- `set={{ text: … }}`: "@Text in: this graphic has no element "text". Its elements: "Text"…"
-- `inputs={{ text: … }}`: "@Text in: this graphic has no input "text". Its inputs: look (Style)… Its words are its elements: set={{ Text: { text: "…" } }}."
-- `inputs={{ look: "Soft blur" }}`: "@Text in: "Soft blur" isn't an option for look (Style). Use one of: "rise" (Rise), "soft_blur" (Soft blur)…". A choice takes its value, never its label.
+A wrong name, an undeclared input or a Style written by its label is refused, naming the right ones; the words, and what a graphic's shortest length does: `references/library-graphics.md`.
 
 A graphic clip's `inputs` are its values by name (left out, unchanged; a key `null`, unset);
 `defaults` (read only) lists what the graphic declares that the clip doesn't set, and plays; `set`
@@ -472,19 +467,6 @@ input, never by writing over the element (`PART_FROM_INPUT`: "@Omni Flash card: 
 from the input `model`. Set the input instead (values.model)…"). Several clips may play one
 graphic, each with its own inputs and words. A video or sound input may be a clip,
 `{ src: "talk", start: 12.4, end: 18 }`, in seconds.
-
-An element with no `x y w h` lands at its natural size, centred (scaled down to fit when it is
-bigger than the video); any `x y w h` you write goes over that box. A graphic with a shortest
-length prints a read-only `min={seconds}` on its clip (Word swap's is 2 s).
-
-An `end` that would make the clip shorter than `min` lands at the minimum. Splitting it into a
-piece under the minimum is refused ("Each piece would be shorter than this graphic's shortest
-length (2 s)."), and so is placing it into a scene shorter than its minimum ("This graphic needs
-at least 2 s, and this scene is 1 s long. Lengthen the scene, or place it outside the scenes.").
-When it plays for less than its minimum, `doc_check` warns `GRAPHIC_TOO_SHORT`, naming the cause:
-"…its scene ends first" (lengthen the scene or move the clip), "…the video ends first" (move it
-earlier or lengthen the video), or "@{name} is {length} s long but needs at least {min} s" (after
-a swap: lengthen the clip).
 
 `<template>` is refused.
 
