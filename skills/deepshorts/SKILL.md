@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.87. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.88. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -57,7 +57,7 @@ canvas_list({q: "EMI"})                     → items: [{canvas: "s_k3f9qm2t", t
 canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon EV, 12.5 lakh"}})
                                              → {canvas: "s_p4w8d2nh", link: "…",
                                                 missing: [{key: "video", label: "Your take", type: "file: video", required: true}],
-                                                form: "…/canvas/?id=s_p4w8d2nh&node=n_b2m6t9xk", next: "Next: read skill://flavors first …; skill_get the flavor …"}
+                                                form: "…/canvas/?id=s_p4w8d2nh&node=n_b2m6t9xk", next: "Next: read the flavors guide first …; skill_get the flavor …"}
 ```
 
 - **An existing canvas**: `canvas_list` (newest change first, 20 a page; `q` matches the title
@@ -66,7 +66,7 @@ canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon
   works as is.
 - **A new one**: `canvas_create`. When they name a format or flavor (or paste its link: its
   `fl_…` id or the slug after `/flavors/`), find it with `skill_search`, read the `flavors`
-  skill (`skill://flavors`: how every flavor runs, the person's words first) if you haven't,
+  guide (`flavors/GUIDE.md` in this plugin: how every flavor runs, the person's words first) if you haven't,
   then read the flavor with `skill_get`: its `inputs` list the form's fields (`skill_get` gives a skill's text and lists its `files`; read a script, `setup.json` or `form.json` with `file` when a step needs it). Pass its id or
   slug as `flavor`, with the values you already know (by key); ask the person only what you
   can't fill. The canvas starts with the flavor's Input node `@inputs`, exactly as the app's
@@ -193,13 +193,13 @@ from doing what they asked, do what they asked and mention the conflict.
 | `deepshorts` (this one, Routines and the Calendar below) | `calendar_list`, `calendar_get`, `calendar_save`, `calendar_run`: work that starts on its own later, drafts until the person approves them |
 
 Each row but the last is a **guide** that comes with this skill: open `<name>/GUIDE.md` beside this
-file (`skill://<name>` in an example means the same guide). If you don't have that file, call
+file (`skill://<name>` in an example means the same guide). Only if you don't have that file (no installed copy), call
 `skill_get` with the name. Read a guide when the work needs it, not all at once. A guide's
 `references/` files hold long detail; the guide says when to read them.
 
 ## Read with skill_get
 
-These built-in skills say what makes a result good. They stay on the server: `skill_get({skill: "graphics-code"})`.
+These built-in skills say what makes a result good. They are not in the plugin, only on the server: `skill_get({skill: "graphics-code"})`.
 
 | Skill | Read before |
 |---|---|
@@ -331,10 +331,10 @@ DeepShorts changes often, and an installed copy of this skill can be older than 
 DeepShorts tool refuses what a guide told you to send (a model that's gone, a setting it no longer takes, a
 tool with another name):
 
-1. Call `skill_get` with that guide's name. It answers the whole current text and
-   `skillsVersion`, the current version (the server's instructions name it too).
-2. If that's newer than the version at the top of this file, follow that text for the rest of the session.
-   Its `references/` files come with `file`.
+1. Read that guide again from your installed copy (`<name>/GUIDE.md` beside this file) first.
+2. If the server's instructions name a newer version than the one at the top of this file, call
+   `skill_get` with that guide's name: it answers the whole current text and `skillsVersion`.
+   Follow that text for the rest of the session. Its `references/` files come with `file`.
 3. Tell the person once that their DeepShorts skill is out of date, with the update command above.
 
 If the versions are the same, the guide isn't the reason: do what the refusal says.
