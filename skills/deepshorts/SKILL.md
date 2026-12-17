@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.80. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.81. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -77,12 +77,13 @@ canvas_create({flavor: "ev-price-breakdown", values: {car_and_price: "Tata Nexon
   own flavors; an unpublished one too). Without a flavor you get an empty canvas
   ("New canvas", or the `title` you give). Nothing runs and nothing is charged, and our in-app
   agent isn't started: you do the work.
-- **Several orgs** (an agency's clients, say): each listed canvas names its `org` and
-  `orgName`, and `org` narrows the list. `canvas_create` needs `org` unless the flavor is one
-  org's own; when you don't know which, ask the person (the refusal names the orgs).
-  The Library, skill, routine, Calendar and web tools work in an item's own org when given its
-  id (`li_…`, `fl_…`, `rt_…`, `cal_…`), and `skill_get` and every Library tool in the canvas's
-  when given one; otherwise pass `org` (o_…, from `canvas_list`).
+- **Several orgs** (an agency's clients, say): every tool works in one org per call, so an
+  answer never mixes orgs. Give `canvas` (its org) or `org` (o_…, from the refusal that lists
+  them); for another org, call again with it. `canvas_list` and `canvas_create` need `org`; when
+  you don't know which, ask the person. `canvas_create` looks the flavor up in that org and
+  Global only. The Library, skill, routine, Calendar and web tools work in an item's own org when
+  given its id (`li_…`, `fl_…`, `rt_…`, `cal_…`), and `skill_get` and every Library tool in the
+  canvas's when given one.
 - Share the canvas's `link` with the person, so they can watch and step in. While `@inputs`
   waits for them its card shows **Needs your input** and the canvas shows as Needs you: give
   them `form` and read `@inputs` again when they say continue (`run_wait` on the Input node only
