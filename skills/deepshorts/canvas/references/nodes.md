@@ -29,6 +29,8 @@ node_read({canvas: "s_k3f9qm2t", node: "n_8t3kq7w2", limit: 40})
   its captions are being made it gives what has landed: the sound, no `content` yet.
 - `recipe` is the recipe in force (the current version's, a failed try's request, or a never-run
   node's plan); `reason` says why its last run failed. `schema` names a JSON node's named schema.
+  Its flags, context and order links, Library item and form fields are on its line:
+  `canvas_view({canvas, node, full: true})`.
 - `versions` lists the newest 5 with who made each (`versionsTotal`: how many there are);
   `version: 2` reads an older one, with the recipe that made it. What changed between a rejected
   take and the kept one tells you what the person wanted.

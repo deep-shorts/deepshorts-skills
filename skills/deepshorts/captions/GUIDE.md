@@ -96,8 +96,8 @@ of the speech; use the word list.
 ### Word ids
 
 Each word written since ids carries an `id` (`"id": "w_k3f9qm2t"`). A Caption version from
-before ids has none stored (`node_read` shows none; the editor and the timeline read its words
-as `t0`, `t1`…); its words get ids on the next version written (transcribed again, or a fix
+before ids has none stored (`node_read`, the editor and the timeline read its words as `t0`,
+`t1`…); its words get ids on the next version written (transcribed again, or a fix
 saved), matched to those. The id is how a link, a fix or a segment's style names the word, so it
 stays with the word, never with a place in the list:
 
@@ -140,14 +140,11 @@ anything else ("Kia EV9" as "Kiya EV nine", "₹1.38" as "1 38").
 1. Read the transcript against the script (when there is one) and the research.
 2. Fix words with `node_write` edits on the node that holds them (the Caption node, or the voice),
    `baseVersion` the `v` you read:
-   `node_write({canvas, node: "n_g4k7z3pa", baseVersion: 1, edits: [{old: "\"Kiya\"", new: "\"Kia\""}]})`:
-   the edits apply to the node's JSON, where each word is a `"word"` string. A word said more than
-   once is in it more than once: write the whole `content` instead (the JSON: `text`, `language`
-   and `words`, each `{id, start, end, word}` as you read them, ids and `speaker_id` kept, with its
-   `events` and `speakers` when it has them).
-   Change only the words, never their times or ids. **Read the node again just before you edit
-   it**: every saved version is written out again with its ids (its spacing and key order can
-   change), so an `old` copied from an earlier read may no longer be there.
+   edit the lines you read, the word's id with it so `old` is found once:
+   `node_write({canvas, node: "n_g4k7z3pa", baseVersion: 1, edits: [{old: "w_k3f9qm2t 2.86–2.98 Kiya", new: "w_k3f9qm2t 2.86–2.98 Kia"}]})`.
+   Only the lines you change are read back, each into its word (one line for one: to add or take
+   out words, write the whole `content`). Change only the words, never their times or ids, and
+   **read the node again just before you edit it**.
 3. When the voice itself said it wrong, fix the voice-over (see `speech`) and run it again: a voice
    with captions brings new words with its new sound (a separate Caption node: run it after).
 

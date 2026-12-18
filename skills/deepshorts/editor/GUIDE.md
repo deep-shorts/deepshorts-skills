@@ -44,7 +44,9 @@ on a timeline is refused: its content is its document's.
 | `doc_history(node)` | What others changed since your last read |
 | `doc_script(node, source \| script, message, params?)` | Bulk edits (many clips or scenes, one change) or reading with `log` (no ops: nothing lands); one or two changes: `doc_edit`. Your own, or a shipped `.timeline.js` by name |
 
-1. `doc_print` the timeline.
+1. `doc_print` the timeline (the first time, read `references/timeline-text.md`). Times are
+   seconds, inside a scene from the scene's start; `in` and `out` are on the source; a track
+   outside every scene runs over them all, timed from the video's start.
 2. Change it: text edits first (copy `old` from the print, change it); operations when you need
    an exact value. Several changes in one call land as one change.
 3. `doc_check`: fix every error; read each warning. Edits and scripts answer only new problems (`openProblems` counts the rest; `doc_check` lists all) and what changed (`changed`: each clip's id, track, times, name or words; `removed`): no need to print again after an edit.

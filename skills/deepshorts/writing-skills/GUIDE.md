@@ -44,8 +44,9 @@ follows.
 
 Start with `canvas_view`, then `node_read` what matters:
 
-- **Versions are decisions.** `node_read` lists each version with who made it and the recipe;
-  what changed between a rejected take and the kept one is usually the rule worth writing.
+- **Versions are decisions.** `node_read` lists the newest versions with who made each; read one
+  with `version` for the recipe that made it. What changed between a rejected take and the kept
+  one is usually the rule worth writing.
 - **A version made by the person** (`by: "Sumeet"`) is the strongest signal there is.
 - **Across kept nodes, what stays the same is the method; what changes is the subject.** Compare
   several kept prompts or graphics: the words they share are the style.
