@@ -397,10 +397,11 @@ with its rate in words, so say "about 412, plus" those:
     rendered (someone else's unsaved changes are left out and said). Pick its moments one way:
     `atMs: [0, 4200]`, `count: 4` (evenly, 4 when you give none), `scene` (a name, id or number:
     its start, middle and last frame), `around` (a clip's or item's id: its entrance, middle and
-    exit, where titles and graphics go wrong) or `changed: true` (what your own last edit
+    exit) or `changed: true` (what your own last edit
     touched). A graphic takes `atMs` or `count`. Beside the sheet, `notes` names a moment that
     looks black or blank and text that's hard to read on what's behind it. A drawn look costs a
-    little, so look where `doc_check` points or at what you changed, not at every frame.
+    little, so look where `doc_check` points or at what you changed, not at every frame. Ask for
+    3 or 4 moments when you need to read small text; one moment for detail.
   - **A video** gives 4 frames evenly by default, or `count`, or `atMs` (not both), at any size
     and length (`LIMIT`: its frames took too long to find; ask for one moment at a time). **An
     image**: its still. Both are free.
