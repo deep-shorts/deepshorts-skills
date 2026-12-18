@@ -35,7 +35,8 @@ its name (`only: "teaser"`). The render makes the version (your edits are saved 
 
 - `outputs`: each output by name with its `settings` as written, `current` (its newest ready
   render is of the newest version with these settings) and `render`, its newest render's id.
-- `renders`: each output's newest render, newest first, without captions: `id`, `v` (the version
+- `renders`: each output's newest render (and its newest ready one when that's another), newest
+  first, without captions: `id`, `v` (the version
   it was made from), `output`, `state` (`pending`, `ready`, `failed`), `format`, a ready one's
   `url` and length, a failed one's `failure`, `reused` for a copy of an earlier render;
   `rendersTotal` counts them all (older ones are in History).
@@ -55,8 +56,8 @@ other's.
 A render holds captions only when its output asks: `captions: true` in its settings (`node_write`
 `outputs: {video: {captions: true}}`); left out, it has none and `@edit.video.captions` has no
 words. Ask for them when something reads them: a storyboard's `words_from`, a caption lane over
-the render, a recipe's input. Asked after it was rendered, they land on the same render, nothing
-drawn again. They hold the words of what plays, in a Caption node's shape (`words` with times on
+the render, a recipe's input (each is refused while the render has none, saying so). Asked after
+it was rendered, they come with the next run of that output, nothing drawn again. They hold the words of what plays, in a Caption node's shape (`words` with times on
 the video, speakers, sound tags), read as `@edit.video.captions`:
 
 - a caption clip's words where it's placed, shown or hidden, over whatever else plays there;
