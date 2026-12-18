@@ -73,7 +73,7 @@ upload_media({canvas: "s_k3f9qm2t", contentType: "video/mp4", sizeBytes: 4810000
 → {uploadId: "up_t5w9k2md", url: "https://…s3…", method: "PUT", headers: {"Content-Type": "video/mp4"}, expiresAt: "2026-11-07T10:17:00Z"}
 ```
 
-1. Get the exact size in bytes and the type: `image/png`, `image/jpeg`, `image/webp`,
+1. Get the exact size in bytes (`stat`, `ls -l`: the link is signed with it, and another size is refused with 403) and the type: `image/png`, `image/jpeg`, `image/webp`,
    `video/mp4`, `video/quicktime`, `video/webm`, `audio/mpeg`, `audio/wav`, `audio/mp4`. Up to 2 GB.
 2. PUT the bytes to `url` with exactly the `headers` given, before `expiresAt`:
    `curl -X PUT -H "Content-Type: video/mp4" --data-binary @take2.mp4 "<url>"`.
