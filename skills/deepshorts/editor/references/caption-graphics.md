@@ -93,7 +93,7 @@ node gives each word its `id`.
 Captions placed while the recording their words were transcribed from plays on the timeline
 **follow it by default**, and so do captions placed first, once that recording is placed: their
 track holds one piece per place it plays and keeps to its words when it's moved, trimmed, split or
-sped up. The captions track's line says so: `<track name="Captions" follow="voice">` (the
+sped up. The captions track's line says so: `<track name="Captions" id="…" follow="voice">` (the
 recording's name from the header's media list). While it follows, the captions' own timing can't be
 changed (refused: "These captions follow their source"); move or trim the recording instead.
 

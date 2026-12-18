@@ -327,7 +327,8 @@ Visuals** and **Voice, Music, SFX**. Reuse a layer before adding one; at most tw
 unless a scene truly needs a third. Name a layer for its place, not its content.
 
 Text behind a person: the cut-out (the person alone, with `matte=` a Video node that's their
-matte) on top, the title under it, the full video at the bottom:
+matte) on top, the title under it, the full video at the bottom. The two new tracks' lines have no
+id; the scene's printed track keeps its line as printed, id and all:
 
 ```text
 <scene id="sc_1" name="Hook" start={0} end={4}>
@@ -337,7 +338,7 @@ matte) on top, the title under it, the full video at the bottom:
   <track name="Title">
     <text text="₹1.38 crore" start={0.5} end={4} x={90} y={420} w={900} h={260} style={{ fontSize: 140 }} />
   </track>
-  <track name="Visuals">
+  <track name="Visuals" id="track-visuals">
     <clip src="presenter" start={0} end={4} in={0} out={4} volume={100} />
   </track>
 </scene>
@@ -571,7 +572,7 @@ pin goes, and the clip stays where it is.
 ## Captions follow their recording
 
 Captions placed over the recording their words came from **follow it**: moved, trimmed, split or
-sped up, they keep to its words (`<track name="Captions" follow="voice">`), and their own timing
+sped up, they keep to its words (`<track name="Captions" id="…" follow="voice">`), and their own timing
 is refused ("These captions follow their source"): move or trim the recording instead. Following
 another recording, their own timing (`follow={null}`), older edits and `CAPTION_SOURCE_GONE`:
 `references/caption-graphics.md`, "Captions follow their recording".
