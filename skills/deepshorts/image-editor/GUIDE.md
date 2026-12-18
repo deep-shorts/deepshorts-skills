@@ -111,6 +111,8 @@ Or edit its text. A tag is a layer, the top one first, with its effects, styles 
 
 Copy each `old` exactly, long enough to be in one place only. Take a layer's whole tag out to delete it (a line inside it is one effect, style or mask), move it to reorder. In words a line break is `<br/>`, and `<` is `&lt;`.
 
+`doc_edit` also takes `ops`, the picture's own edits, each `{name, args}`: `layer.set {id, set: {…settings}}` changes one layer (`{ id: "title", set: { size: 120 } }`); the others are `layer.add` `layer.delete` `layer.copy` `layer.order` `layer.group` `layer.ungroup` `layer.move` `layer.scale` `layer.turn` `layer.crop` `layer.part` `layer.keep` `picture.set` `color.set` `color.delete` `mask.add` `mask.set` `mask.delete` `effect.add` `effect.set` `effect.order` `effect.delete`. A script or a text edit is usually simpler. `doc_print` with `layer` takes a layer's id or its name.
+
 ## CHANGED
 
 What a person changed since you last read the picture is theirs. A script that would undo it (a setting, `clear()`, a removal, the order) is refused: "Asha changed Title's place just now." Leave that out, or read the picture again and keep what they did, unless you were asked to change it.
