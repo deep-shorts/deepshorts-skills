@@ -15,7 +15,7 @@ beside its captions and beats, never a node of its own. A photo-real talking ava
 | Lip sync for a voice that has none (an upload, a Library voice) | `run({canvas, target: ["n_m7u2s5ic"], only: "lipsync"})`: a new version, the same sound |
 | Its lip sync failed (the sound landed) | The same `run` again makes it into that version |
 | To read it | `node_read`: `lipsync`, a short summary |
-| No lip sync any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, lipsync: "remove"})`: the sound stays, later sounds come without it |
+| No lip sync any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["lipsync"]})`: the sound stays, later sounds come without it |
 
 ```text
   <audio name="narration" tool="generate_speech" model="eleven_v3" voices={[{voice_id: @narrator, text: @script}]} language="hi" lipsync={{ model: "rhubarb" }} />

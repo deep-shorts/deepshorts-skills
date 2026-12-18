@@ -300,7 +300,7 @@ run_wait({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
 
 The view holds structure; content lives in versions. Read it with `node_read` (text pages by
 lines; a media node answers its file as a link with size, length and stills; `versions` lists
-the newest 10). Write it with `node_write`, from exactly one source:
+the newest 5). Write it with `node_write`, from exactly one source:
 
 | Source | For |
 |---|---|
@@ -316,8 +316,8 @@ schema check: `references/node-write.md`.
 
 For an existing node pass `baseVersion`, the `v` you read (0 when it has no Ready version). Give
 `node` (an existing node's id) or, for a new node, `name` instead: it needs `kind` (except from a
-URL or upload) and can take `group` (an existing group, by name or id) or `stage` (left out, the node goes in that
-stage's Unsorted, else the first stage's). A `name` already on the canvas is refused
+URL or upload) and can take `group` (a group, or a stage for its Unsorted, by name or id; left
+out, the first stage's Unsorted). A `name` already on the canvas is refused
 (`@scene_2 is already on the canvas (n_p4w8d2nh): write to it with node "n_p4w8d2nh", or pick another name.`).
 
 ```text
@@ -342,7 +342,7 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 | Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged (`estimate` gives the cost); about 15 seconds |
 | Its beats failed (the sound landed) | The same `run` again finds them into that version |
 | To read them | `node_read`: `beats`, the map in a few lines (`bpm`, `perBar`, `steady`, `firstBars`, `parts`, `hits`, `count`). A Library track's are in `library_get` before you place it; every beat is `library_view`'s |
-| No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, beats: "remove"})`: the sound stays, later sounds come without them |
+| No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["beats"]})`: the sound stays, later sounds come without them |
 
 - **Links:** `@music.beats` is the whole map and `@music.beats.times` every beat, in seconds from
   the start of the file; the rest by name: `.bars` (which of `times` start a bar,
@@ -519,8 +519,8 @@ which makes it current, and its recipe with it (the one a plain rerun then uses)
 a change you made to a node's content has **Undo** on your step in the chat, which brings the
 version before back as a new version. You have no undo tool: to go back on a node's content use
 `node_write(fromVersion)`; to reverse a structure change, make the opposite `canvas_edit`.
-`node_read` with `version` reads an older version; `versions` shows who made each ("Sumeet",
-"the canvas agent", "Claude Code").
+`node_read` with `version` reads an older version and its recipe; `versions` shows who made
+each ("Sumeet", "the canvas agent", "Claude Code").
 
 ## Node links for people
 
@@ -562,7 +562,7 @@ is a post. Your run of it never sends: it checks the draft, and a person sends i
 - Unsorted can't be renamed, moved or deleted (it goes by itself when its last node leaves), no
   group can be called Unsorted, and it counts toward no limit. Every stage has its own, so where a
   tool takes a group name it as `Unsorted in Research` (`group:Unsorted in Research` in a run), or
-  give `stage`; the bare name `Unsorted` is refused. To sort its nodes, move their lines
+  give the stage's name; the bare name `Unsorted` is refused. To sort its nodes, move their lines
   into a group.
 - To move a stage, or a group that holds nodes, use `canvas_script`:
   `canvas.stage("Assets").move({ to: 2 })`, `canvas.group("Visuals").move({ stage: "Assets", to: 1 })`.

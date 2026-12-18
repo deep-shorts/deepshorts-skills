@@ -1,8 +1,8 @@
 # node_write: drafts and schema nodes
 
 `node_write` takes exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`,
-`fromVersion`, `captions` / `beats` / `lipsync` (`"remove"`), `captionsFrom`, `outputs` or `draft`
-alone. A call with none, or with two, is refused `INVALID`, listing the sources.
+`fromVersion`, `remove` (`["captions"]`, `["beats"]`, `["lipsync"]`, or several: each its own
+version), `captionsFrom`, `outputs` or `draft` alone. A call with none, or with two, is refused `INVALID`, listing the sources.
 
 ## Motion graphics and timelines
 
@@ -15,8 +15,9 @@ saved. A new one is added with `canvas_edit` (a code node, no content), its sour
 
 A node with a `schema` is checked on every write. `content` and `edits` make the next version only
 when the value fits; otherwise the write is refused `INVALID` with every problem and the schema's
-part at each path, and nothing changes. The node's schema comes with the answer (`shape`: in our
-chat the first time; over MCP, a pointer to `skill_get`).
+part at each path, and nothing changes. In our chat the node's schema comes with the answer
+(`shape`, the first time); over MCP, read it with `skill_get({skill: "schema://{name}"})` before you
+write (`node_read`'s `schema` names it).
 
 ## Drafts (schema nodes only)
 

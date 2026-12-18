@@ -472,8 +472,9 @@ changes to each row's word as it is said, Highlight lights its phrase as the phr
 when the person wants a graphic in sync with the voice ("land each word as I say it"); place it
 unlinked, with plain times, when it only needs to sit near the words.
 
-1. Read the words with their ids: `node_read` on the Caption node the captions play. Each word has
-   its `id` (`w_k3f9qm2t`; an older transcript's are `t0`, `t1`…): copy it, never count places.
+1. Read the words with their ids: `node_read` on the Caption node the captions play (`from` and
+   `to` for one stretch). Each word's line starts with its id (`w_k3f9qm2t`; an older
+   transcript's are `t0`, `t1`…): copy it, never count places.
    It stays the word's through fixes and new transcripts (`captions`, "Word ids").
 2. `doc_print` the timeline: the captions' line is `<captions id="item_…" …>`. That id names the
    captions in a link.

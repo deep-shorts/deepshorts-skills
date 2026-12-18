@@ -52,7 +52,7 @@ together (speech by characters, the transcription by seconds).
 | Captions on a voice that has none | `run({canvas, target: ["n_m5b2k8xc"], only: "captions"})`: a new version, the same sound, only the transcription charged |
 | Its captions failed (the sound landed) | The same `run` with `only: "captions"` makes them again into that version; a plain run of the unchanged voice does too |
 | Words fixed | `node_write` edits on the voice (below): a new version, the same sound |
-| No captions any more | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 3, captions: "remove"})`: the sound stays, new sounds come without words |
+| No captions any more | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 3, remove: ["captions"]})`: the sound stays, new sounds come without words |
 
 - A plain run of a voice whose sound hasn't changed makes nothing new: the sound is reused, and
   only missing captions are made.
@@ -83,11 +83,15 @@ its captions too"). Its run's node `note` names any recording in it nobody trans
 
 ## Reading the transcript
 
-`node_read({canvas, node: "n_g4k7z3pa"})` answers the words as `content`: the full text, the
-length, and every word with its start and end time (a Caption node's JSON; a voice's, with
-`captions: true` beside its sound in `media`; no `content` yet while its captions are made). A long transcript comes in pages
-(`offset`, `limit` by lines): read it all before choosing word ranges. Never choose cuts or
-placements from memory of the speech; use the word list.
+`node_read({canvas, node: "n_g4k7z3pa"})` answers the words as `content`, one a line: its id,
+its start and end in seconds, the word, and its speaker when there are several
+(`w_k3f9qm2t 2.86–2.98 How (speaker_1)`); a sound it heard is an `event` line
+(`event 36.90–39.18 [outro jingle]`). The first page carries the full `text`, its `language` and
+any named `speakers` (a Caption node's; a voice's, with `captions: true` beside its sound in
+`media`; no `content` yet while its captions are made). A long transcript comes in pages
+(`offset`, `limit` by lines): read it all before choosing word ranges, or read one stretch with
+`from` and `to` (seconds: the words that play then). Never choose cuts or placements from memory
+of the speech; use the word list.
 
 ### Word ids
 
@@ -136,7 +140,11 @@ anything else ("Kia EV9" as "Kiya EV nine", "₹1.38" as "1 38").
 1. Read the transcript against the script (when there is one) and the research.
 2. Fix words with `node_write` edits on the node that holds them (the Caption node, or the voice),
    `baseVersion` the `v` you read:
-   `node_write({canvas, node: "n_g4k7z3pa", baseVersion: 1, edits: [{old: "\"Kiya\"", new: "\"Kia\""}]})`.
+   `node_write({canvas, node: "n_g4k7z3pa", baseVersion: 1, edits: [{old: "\"Kiya\"", new: "\"Kia\""}]})`:
+   the edits apply to the node's JSON, where each word is a `"word"` string. A word said more than
+   once is in it more than once: write the whole `content` instead (the JSON: `text`, `language`
+   and `words`, each `{id, start, end, word}` as you read them, ids and `speaker_id` kept, with its
+   `events` and `speakers` when it has them).
    Change only the words, never their times or ids. **Read the node again just before you edit
    it**: every saved version is written out again with its ids (its spacing and key order can
    change), so an `old` copied from an earlier read may no longer be there.

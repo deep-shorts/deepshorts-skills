@@ -20,19 +20,23 @@ node_read({canvas: "s_k3f9qm2t", node: "n_8t3kq7w2", limit: 40})
   `durationMs`, not from the length you asked for. A video brought in (an upload, `fromUrl`, a
   form's file) has its `durationMs`, `width` and `height` too, as it's shown (a phone's portrait
   recording reads tall); one brought in before 2026-11-13, or a WebM, may have none.
+- A Caption node answers its words as `content`, one a line: its id, start–end in seconds, the
+  word, its speaker when there are several (`w_k3f9qm2t 2.86–2.98 How`); `from` and `to`
+  (seconds) keep the words that play then, and the first page carries `text` and `language`
+  (`captions`, "Reading the transcript").
 - An Audio node with captions (`captions` on its recipe, or words written on it) answers both:
-  its sound in `media` and its words as `content` (the transcriber's JSON, in seconds), with
-  `captions: true`. While its captions are being made it gives what has landed: the sound, no
-  `content` yet.
-- `line` is the node's text-view line, unshortened. `schema` names a JSON node's named schema.
-- `versions` lists the newest 10 with who made each and the recipe that made it; `version: 2`
-  reads an older one. What changed between a rejected take and the kept one tells you what the
-  person wanted.
+  its sound in `media` and its words as `content`, the same lines, with `captions: true`. While
+  its captions are being made it gives what has landed: the sound, no `content` yet.
+- `recipe` is the recipe in force (the current version's, a failed try's request, or a never-run
+  node's plan); `reason` says why its last run failed. `schema` names a JSON node's named schema.
+- `versions` lists the newest 5 with who made each (`versionsTotal`: how many there are);
+  `version: 2` reads an older one, with the recipe that made it. What changed between a rejected
+  take and the kept one tells you what the person wanted.
 
 ## node_write
 
-Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromVersion` or
-`captions`.
+Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromVersion`,
+`remove`, `captionsFrom`, `outputs` or `draft` (`references/node-write.md`).
 
 | Case | Call |
 |---|---|
@@ -43,7 +47,7 @@ Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromV
 | A file from the web | `node_write({canvas, name: "car_ref", group: "Visuals", fromUrl: "https://images.example.com/car.jpg"})` |
 | Back to an old version | `node_write({canvas, node: "n_8t3kq7w2", baseVersion: 5, fromVersion: 3})` |
 | A voice's words fixed | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 2, edits: [{old: "\"Kiya\"", new: "\"Kia\""}]})`: a new version, the same sound |
-| A voice's captions taken off | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 2, captions: "remove"})`: the sound stays; new sounds come without words |
+| A voice's captions taken off | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 2, remove: ["captions"]})`: the sound stays; new sounds come without words |
 
 - `baseVersion` is required for an existing node: the `v` you read (0 when none is Ready). If
   someone else made a newer version since, the write is refused, `CHANGED` ("Sumeet changed
@@ -162,8 +166,9 @@ on the node's line: a new schema only when the saved value fits it.
 
 - **The schema comes with the node**: in our chat, the first `node_read` or `node_write` of
   such a node carries it as `shape` (fields, their descriptions with the rules, one example),
-  and after that `shape` says it's already loaded. Over MCP, `shape` is one line pointing to it:
-  read it with `skill_get({skill: "schema://segments"})` before you write the node.
+  and after that `shape` says it's already loaded. Over MCP, `node_read`'s `shape` is one line
+  pointing to it: read it with `skill_get({skill: "schema://segments"})` before you write the
+  node.
 - **A write saves, checked**: `content` or `edits` make the next version only when the value
   fits. Otherwise it's refused with every problem in plain words (`boxes[1].x: required`) and
   the part of the schema at each path, and nothing changes: fix those and write again.
