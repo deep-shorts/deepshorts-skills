@@ -353,7 +353,7 @@ from the flavor at the version that node records. The steps:
 5. **Files**: a file field (`type: "file: video"`) can't go in `values`. With file access, upload
    it and write it into `@inputs`:
    ```text
-   upload_media({canvas, contentType: "video/mp4", sizeBytes: 48213312}) → {uploadId: "up_…", url, method: "PUT", headers}
+   upload_media({canvas, contentType: "video/mp4", sizeBytes: 48213312}) → {uploadId: "up_…", url, headers}
    (PUT the bytes to url with those headers)
    node_read({canvas, node: "n_b2m6t9xk"})  → its content
    node_write({canvas, node: "n_b2m6t9xk", baseVersion: 1, content: "{…the content, values.clip: \"[@Take 2](ds://file/up_…?type=video)\"…}"})

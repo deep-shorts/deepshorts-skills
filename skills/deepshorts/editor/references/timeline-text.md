@@ -5,15 +5,9 @@ change. It works like the canvas's text view: copy `old` from the print, change 
 `{old, new}` edits; each `old` must be in the timeline exactly once as it is now.
 
 ```text
-// edit: edit · rev 4 · 9:16 · 0:03 · pending 0 · background #141213 (the operation canvas.update {patch: {background}} changes it)
-// times: seconds. Inside a scene, start and end count from the scene's start. in and out are on the source.
-// a track outside every scene runs over them all, so a text or a graphic there can cross a cut; its times count from the video's start.
-// layers: the first track listed is on top. A track's id is the trackId its operations take; it can't change, and a new track's line has none.
-// volume: 0 to 100 on every clip (100 is the source as recorded).
-// box: x y w h in pixels, shown when a visual clip doesn't fill the frame; animated lists its keyframes, which change only with keyframe ops.
+// edit: edit · rev 4 · 9:16 · 0:03 · pending 0 · background #141213
 // variables: none
 // media: hero image · presenter video 0:03 · voice audio 0:04
-// diagnostics: none
 <timeline aspect="9:16">
   <scene id="scene_41546db45e75b8e6" name="Scene 1" start={0} end={3}>
     <track name="Text" id="track-text">
@@ -33,6 +27,22 @@ change. It works like the canvas's text view: copy `old` from the print, change 
 
 The title is on top of the video (its track is listed first); the video fills the frame, so it
 prints no box.
+
+How to read every print:
+
+- **Times** are seconds. Inside a scene, `start` and `end` count from the scene's start; `in` and
+  `out` are on the source.
+- **A track outside every scene** runs over them all, so a text or a graphic there can cross a
+  cut; its times count from the video's start.
+- **Layers:** the first track listed is on top. A track's `id` is the `trackId` its operations
+  take; it can't change, and a new track's line has none.
+- **Volume** is 0 to 100 on every clip (100 is the source as recorded).
+- **Box:** `x y w h` in pixels, shown when a visual clip doesn't fill the frame; `animated` lists
+  its keyframes, which change only with keyframe ops.
+- **Background:** the operation `canvas.update {patch: {background}}` changes it; a scene's own
+  `background="…"`, a colour or gradient, fills the frame behind its clips, `{null}` takes it
+  off.
+- **Problems** are the answer's `diagnostics`, not a header line.
 
 ## Elements
 
@@ -75,10 +85,9 @@ text, `matte` (a Video node that cuts the clip out), and on a visual clip `x`, `
 | `animated` | **Read only**: what is keyframed and when, on the clock `start` is in (`"position 13.2s→17.5s, opacity 13s→13.5s"`). Keyframes change with `keyframe.upsert`, `keyframe.move` and `keyframe.delete` (the `editor` skill) |
 
 The header carries the title (the node's name), `rev`, the aspect, the length, `pending`, the
-background (`canvas.update {patch: {background}}` changes it), the times, the layers (**the first
-track listed is on top**), the volume scale and the box, then `variables`, `media`, each caption
-track's segments (read only: by place from 0, the id a pin or a segment's style takes, and its
-words) and `diagnostics`. Objects (`style`, `set`) print their keys in A to Z
+background, then `variables`, `media` and each caption track's segments (read only: by place
+from 0, the id a pin or a segment's style takes, and its words); a graphic's inputs, captions'
+styles and effects add a line on how they read when the timeline has them. Objects (`style`, `set`) print their keys in A to Z
 order, always the same, so an `old` copied from one print matches the next.
 
 ## What an edit means

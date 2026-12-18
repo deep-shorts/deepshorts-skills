@@ -37,9 +37,9 @@ on a timeline is refused: its content is its document's.
 
 | Tool | Does |
 |---|---|
-| `doc_print(node, scene? or from? to?)` | The timeline as text: a header (rev, aspect, length, background, layers, volume, the box, variables, media, each caption track's segments with their ids, diagnostics), then scenes, tracks and clips, times in seconds. A long one is cut near 40,000 characters (it says how much): print one `scene` (name or number) or `from`/`to` seconds. Sets your read mark |
+| `doc_print(node, scene? or from? to?)` | The timeline as text: a header (rev, aspect, length, background, variables, media, each caption track's segments with their ids), then scenes, tracks and clips, times in seconds (how to read it: `references/timeline-text.md`); its problems in `diagnostics`. A long one is cut near 40,000 characters (it says how much): print one `scene` (name or number) or `from`/`to` seconds. Sets your read mark |
 | `doc_edit(node, message, edits)` | Exact `{old, new}` edits on that text: each `old` found exactly once in the timeline as it is now. One change, one Undo |
-| `doc_edit(node, message, ops)` | Operations `{name, args}` for exact values (a clip's start, a track's volume, the background: `{name: "canvas.update", args: {patch: {background: "#0E0E12"}}}`). They stand on your read mark (or `base_rev`). The ids are the print's `item_…`: an op that asks for a `clipId` takes an item's id too, and changes its clip |
+| `doc_edit(node, message, ops)` | Operations `{name, args}` for exact values (a clip's start, a track's volume, the background: `{name: "canvas.update", args: {patch: {background: "#0E0E12"}}}`). They stand on your read mark (or `rev`). The ids are the print's `item_…`: an op that asks for a `clipId` takes an item's id too, and changes its clip |
 | `doc_check(node, edits or ops?)` | The timeline's problems now; with edits or ops, tried and thrown away |
 | `doc_history(node)` | What others changed since your last read |
 | `doc_script(node, source \| script, message, params?)` | Bulk edits (many clips or scenes, one change) or reading with `log` (no ops: nothing lands); one or two changes: `doc_edit`. Your own, or a shipped `.timeline.js` by name |
@@ -356,8 +356,7 @@ The cut-out is silent (`volume={0}`): the full video carries the sound.
 
 ## Volume
 
-**Volume is 0 to 100 in the text, on every clip** (100 is the source as recorded; the header
-says so). `volume={1}` is nearly silent: the check warns (`QUIET_VOICE`).
+**Volume is 0 to 100 in the text, on every clip** (100 is the source as recorded). `volume={1}` is nearly silent: the check warns (`QUIET_VOICE`).
 
 | Sound | Volume |
 |---|---|

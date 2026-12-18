@@ -150,13 +150,13 @@ The six operations:
 
 ```text
 doc_print({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})
-→ {text: "frame: 1080x1920, 30 fps, 150 frames\n\n   1 | const EmiCard = …", rev: 0, draft: false, savedVersion: null, diagnostics: []}
+→ {text: "frame: 1080x1920, 30 fps, 150 frames\n\n   1 | const EmiCard = …", rev: 0, draft: false, diagnostics: []}
 doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "First draft",
           ops: [{op: "source.replace", source: "…"}, {op: "frame.set", durationInFrames: 120}]})
-→ {draft: true, diagnostics: [{severity: "error", code: "SYNTAX", message: "Unexpected token (14:3)", line: 14}]}
+→ {rev: 1, diagnostics: [{severity: "error", code: "SYNTAX", message: "Unexpected token (14:3)", line: 14}]}
 doc_edit({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw", message: "Fixed line 14",
           ops: [{op: "source.edit", old: "spring({ frame fps })", new: "spring({ frame, fps })"}]})
-→ {draft: true, diagnostics: []}
+→ {rev: 2, diagnostics: []}
 doc_check({canvas: "s_k3f9qm2t", node: "n_b9s6d2jw"})  → {diagnostics: [], ok: true}
 run({canvas: "s_k3f9qm2t", target: ["n_b9s6d2jw"]})   → the version and its render (video)
 ```
