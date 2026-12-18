@@ -1,6 +1,6 @@
 ---
 name: canvas
-description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_frames, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
+description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
 metadata:
   version: "40"
 ---
@@ -31,8 +31,8 @@ use. The id stays the same when someone renames the node. A new line you add has
 | Run Drafts and what they need; change a recipe that has run | `run`, or `run: true` on `canvas_edit` |
 | Wait, look, stop | `run_wait`, `run_status`, `run_cancel` |
 | Find nodes by structure | `node_find` |
-| Look at an image or video (to you only) | `node_frames` |
-| Ask the person to fill a node, or pick (MCP) | `node_ask` (a form, a file), `node_show` (shows them nodes, to look or pick; not for you to look: that is `node_frames`) |
+| Look at any node as it is now: a timeline, a motion graphic, a video, an image (to you only) | `node_look` |
+| Ask the person to fill a node, or pick (MCP) | `node_ask` (a form, a file), `node_show` (shows them nodes, to look or pick; not for you to look: that is `node_look`) |
 | What others changed (MCP) | `canvas_changes` |
 | A file from the person's computer (MCP) | `upload_media`, then `node_write(fromUpload)`; with no shell, an empty node they drop it on (`references/nodes.md`) |
 
@@ -49,7 +49,7 @@ it. `upload_media`, `canvas_changes`, `canvas_list` and `canvas_create` exist ov
 3. Place the plan as Drafts with `canvas_edit` (nothing is charged), with a `message`.
 4. Run it: `run: true` on the edit, or `run` with a target. For the price, `estimate` first.
 5. Wait the `checkAfterSeconds` it gives, then `run_status` (see Waiting); fix what failed.
-6. Check the result on the canvas (`canvas_view`, `node_read`, `node_frames`) before you say done.
+6. Check the result on the canvas (`canvas_view`, `node_read`, `node_look`) before you say done.
 
 ## The text view
 
@@ -389,27 +389,33 @@ with its rate in words, so say "about 412, plus" those:
 - `node_find` filters by `group`, `kind`, `tool` (`tool: "agent"` finds agent nodes), `state`,
   `flag`, `name` (a part: `scene_`), `maker` (`you`, `agent`, `claude-code`, `person`), `uses`,
   `usedBy` (those two take a node's id). It answers text-view lines, each with the node's id. It doesn't search content.
-- `node_frames` shows you a video's frames or an image, to you only. It is the one way to look:
-  **never place a node just to see something** (no `extract_frame`, no copy of a render). The
-  canvas is the person's, and a node you placed to look at is clutter in their work. A video
-  gives 4 frames evenly across it by default as one contact sheet, each frame's time under it
-  (`frames` lists them): `node_frames({canvas, node: "n_w3q9h4rj"})`, `count: 2`, or the moments
-  you need, `atMs: [0, 4200, 9800]` (not both). Look when a question needs pixels (a crop, text
-  legibility, what a clip shows at a cut); don't look at every node. A node still
-  being made answers `NOT_READY` naming its run: `run_wait` it, then look. To show the person a
-  node, use `node_show`, not this. Nothing is saved and there
-  is no link: write down what you saw where the work needs it (a node, your reply), because later
-  you keep only a line naming the node, its version and the times (`Looked at @clip v2 at 0 s,
-  4.2 s`); to see it again, ask again with those `atMs`.
-- Any size and length works. `LIMIT` on a video means its frames took too long to find: ask for
-  one moment at a time (`atMs: [42000]`).
-- An Image Editor node: its picture as it is now, with no render (`looks`, `size`: see `image-editor`).
-- A graphic or a timeline: work from `doc_check`, and when pixels matter look at one of its
-  renders, where it is:
+- `node_look` shows you any moment of a node, to you only, up to 8 on one sheet, each in its own
+  shape with its time under it (`frames` lists them). It is the one way to look: **never place a
+  node just to see something** (no `extract_frame`, no copy of a render), and **never render only
+  to look**. The canvas is the person's, and a node you placed to look at is clutter in their work.
+  - **A timeline or a motion graphic** is drawn as it is now, your unsaved edits too, never
+    rendered (someone else's unsaved changes are left out and said). Pick its moments one way:
+    `atMs: [0, 4200]`, `count: 4` (evenly, 4 when you give none), `scene` (a name, id or number:
+    its start, middle and last frame), `around` (a clip's or item's id: its entrance, middle and
+    exit, where titles and graphics go wrong) or `changed: true` (what your own last edit
+    touched). A graphic takes `atMs` or `count`. Beside the sheet, `notes` names a moment that
+    looks black or blank and text that's hard to read on what's behind it. A drawn look costs a
+    little, so look where `doc_check` points or at what you changed, not at every frame.
+  - **A video** gives 4 frames evenly by default, or `count`, or `atMs` (not both), at any size
+    and length (`LIMIT`: its frames took too long to find; ask for one moment at a time). **An
+    image**: its still. Both are free.
+  - **An Image Editor node**: its picture as it is now (`looks`: see `image-editor`).
+  - **A render** (`render: "rd_…"`, from `node_read`) is looked at where it is stored.
+
+  Look when a question needs pixels (a crop, text legibility, what a clip shows at a cut). A node
+  still being made answers `NOT_READY` naming its run: `run_wait` it, then look. To show the
+  person a node, use `node_show`, not this. Nothing is saved and there is no link: write down
+  what you saw where the work needs it, because later you keep only a line naming the node and
+  the times (`Looked at @clip v2 at 0 s, 4.2 s`); to see it again, ask again with those `atMs`.
 
 ```text
-node_read({canvas, node: "n_eeeeeeee"})                                → renders: [{id: "rd_…", state: "ready", …}]
-node_frames({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [500, 6000, 12000]})
+node_look({canvas, node: "n_eeeeeeee", around: "item_title"})          → frames, notes + the sheet
+node_look({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [500, 6000, 12000]})
 ```
 
 ## Bulk changes: canvas_script

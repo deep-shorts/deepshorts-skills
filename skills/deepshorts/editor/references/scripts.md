@@ -229,7 +229,7 @@ function render({ video, kit, log }) {
   graphic that reads the beats follows by itself (`graphics-code`, "Moving on the music's beats").
 - **You can't hear the result: check it by its numbers and its frames.** Log `m.bars` and compare
   them with the scene starts `doc_print` shows (each within a frame of a bar). In a render, look
-  at the frames just before and after a cut, `node_frames` with `atMs` (`canvas`, "Finding and
+  at the frames just before and after a cut, `node_look` with `atMs` (`canvas`, "Finding and
   looking"): the picture changes between them. A time inside a frame answers the next frame, so
   ask about 50 ms either side of the cut.
 

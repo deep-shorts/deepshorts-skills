@@ -118,5 +118,5 @@ first (see `speech`) and link it.
 | `remove_background` | `<video name="speaker_cut" tool="remove_background" model="robust_video_matting" url={@inputs.video} output_type="alpha-mask" />` | The speaker without their background (a talking head over b-roll or a graphic). `output_type` green-screen (default) or alpha-mask; `trim_before`, `trim_after` in seconds. A flavor tags it as `ds://tool/background-removal`, its `output_type` set or yours |
 | `extract_frame` | see `image` | A still of a clip |
 
-Look at a finished clip with `node_frames` where the question needs pixels: 4 frames evenly
+Look at a finished clip with `node_look` where the question needs pixels: 4 frames evenly
 across it by default as one contact sheet, or `count`, or the moments in `atMs`.

@@ -31,8 +31,8 @@ Each level answers a bigger question, and costs a bigger answer. Stop at the fir
 
 | Type | List: `library_search` | Get: `library_get` | View: `library_view` |
 |---|---|---|---|
-| Image | name, description, ratio | file, size, format, `details` (any text in it, exact) | not yet: place it with `library_use`, then `node_frames` |
-| Video | name, description, ratio, length | file, size, length, `details` (a breakdown by time) | not yet: place it with `library_use`, then `node_frames` |
+| Image | name, description, ratio | file, size, format, `details` (any text in it, exact) | not yet: place it with `library_use`, then `node_look` |
+| Video | name, description, ratio, length | file, size, length, `details` (a breakdown by time) | not yet: place it with `library_use`, then `node_look` |
 | Music | name, description, length, `tags` (set, use, mood, vocals) | file, tempo, steady stretches, parts, hits, `beats.count`; author and licence | every beat and bar time |
 | Sound effect | name, description, length, `tags` (set) | file; author and licence; beats when it has them | its beat times when it has them |
 | Voice | name, description, provider, model, language | the whole setting, sample, pace | none: Get is all of it |
@@ -419,7 +419,7 @@ library_save({uploadId: "up_p4k8s2zd", type: "music", name: "Calm bed", descript
 ```
 
 An image or video can't be looked at yet (see "The three levels"): describe it from what the person
-told you or what you made it from, and place it with `library_use` then `node_frames` to see it.
+told you or what you made it from, and place it with `library_use` then `node_look` to see it.
 
 On a voice update, give only what changes: fields you
 leave out keep their values, and the sample is spoken again only when what the provider hears

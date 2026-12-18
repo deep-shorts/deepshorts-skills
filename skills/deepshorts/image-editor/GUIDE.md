@@ -1,6 +1,6 @@
 ---
 name: image-editor
-description: Layered pictures on a DeepShorts canvas (an Image Editor node) - covers, posters, thumbnails, quote cards and carousel slides built from photos, shapes and real text that stay editable, in any script including Hindi. Placing the node, building the picture with a script (doc_script), small text edits (doc_edit), looking at the picture's Draft whole, by layer or close up (node_frames with looks), saving and rendering it to a PNG or JPEG. Read before making or changing one.
+description: Layered pictures on a DeepShorts canvas (an Image Editor node) - covers, posters, thumbnails, quote cards and carousel slides built from photos, shapes and real text that stay editable, in any script including Hindi. Placing the node, building the picture with a script (doc_script), small text edits (doc_edit), looking at the picture's Draft whole, by layer or close up (node_look with looks), saving and rendering it to a PNG or JPEG. Read before making or changing one.
 metadata:
   version: "1"
 ---
@@ -21,11 +21,11 @@ Add the node to a group with nothing in it: `<image-editor name="cover" />` with
 |---|---|
 | 1. Read | `doc_print({canvas, node})`: the picture as text, its problems, and `pictures`, the canvas's images it can use by name |
 | 2. Build | `doc_script({canvas, node, message, source, params?})`: the way to make a picture or change many things |
-| 3. Look | `node_frames({canvas, node})`: the picture's Draft as it is now, as often as you need |
+| 3. Look | `node_look({canvas, node})`: the picture's Draft as it is now, when you need to see it (a look costs a little) |
 | 4. Fix | `doc_edit({canvas, node, message, edits})` for a word or a number, else a small `doc_script`. Look again |
 | 5. Render | `run({canvas, target: ["n_…"]})`: the picture, as the next version (a PNG); read elsewhere as `@cover`. Until then it is Live, a Draft. Problems never block it |
 
-Looks (`looks`, up to 4 on one sheet, 4 to 10 seconds): `whole`, `layer:title` (alone), `upto:title` (with all below it), `without:title`, `area:70,110,400,300` (a close crop). `size`: `phone` (as a feed shows it), `normal`, `detail` (one look). An `area` comes at its real size, never larger. The finished file: `node_frames` with `render: "rd_…"`; `node_read` with it gives its width and height.
+Looks (`looks`, up to 4 on one sheet, 4 to 10 seconds): `whole`, `layer:title` (alone), `upto:title` (with all below it), `without:title`, `area:70,110,400,300` (a close crop, for small text: it comes at its real size, never larger). The finished file: `node_look` with `render: "rd_…"`; `node_read` with it gives its width and height.
 
 A JPEG, or twice the size: `node_write({canvas, node, outputs: {image: {format: "jpeg", scale: 2}}})` sets the picture's format and scale, then run it. `version: 3` in the run renders an older version as it is.
 

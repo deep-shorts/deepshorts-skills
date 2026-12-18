@@ -174,10 +174,10 @@ from doing what they asked, do what they asked and mention the conflict.
 
 | Guide | Read before |
 |---|---|
-| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_ask`, `node_show`, `node_frames`, `run`, `run_wait`, `run_status`, `run_cancel` |
+| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_ask`, `node_show`, `node_look`, `run`, `run_wait`, `run_status`, `run_cancel` |
 | `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
-| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_frames` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |
+| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_look` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |
 | `video` | The `generate_video`, `generate_avatar` and `remove_background` recipes |
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |

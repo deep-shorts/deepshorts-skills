@@ -36,7 +36,7 @@ No other fields, at either level.
 1. One segments node per master scene, named for it (`scene_3_segments`).
 2. The box ids are the scene plan's sub-part ids, one box per sub-part, so later steps match a
    box to the line of the script it illustrates.
-3. Look at the image (`node_frames`), estimate each element's box as percentages, tight with a
+3. Look at the image (`node_look`), estimate each element's box as percentages, tight with a
    little margin so the cut-out neither clips it nor carries its neighbours.
 4. Write it:
 

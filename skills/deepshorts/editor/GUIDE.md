@@ -48,7 +48,9 @@ on a timeline is refused: its content is its document's.
 2. Change it: text edits first (copy `old` from the print, change it); operations when you need
    an exact value. Several changes in one call land as one change.
 3. `doc_check`: fix every error; read each warning. Edits and scripts answer only new problems (`openProblems` counts the rest; `doc_check` lists all) and what changed (`changed`: each clip's id, track, times, name or words; `removed`): no need to print again after an edit.
-4. Render (`run` it) when the person should see it as a version.
+4. Look where `doc_check` points (`node_look` with its `atMs`), or at what you changed
+   (`changed: true`); fix what you see. Never render only to look.
+5. Render (`run` it) when the person should see it as a version, or `node_show` it to them.
 
 The text in full (elements, attributes, what an edit means): `references/timeline-text.md`. Every operation by name, with the arguments of the common ones: `references/ops.md`. A refused edit says which one ("Edit 3 of 5") and what is wrong.
 Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's

@@ -79,7 +79,7 @@ A set of images that all look alike reads as generic.
 
 Short words render well on `gemini-3-pro-image` and `gpt-image-2`; long sentences, prices and
 non-Latin scripts (Devanagari, Tamil) often come out wrong. Put any figure or sentence the viewer
-must read into a graphic or caption instead, and check what's in the image with `node_frames`.
+must read into a graphic or caption instead, and check what's in the image with `node_look`.
 
 ## Applying a Media style
 
@@ -102,11 +102,11 @@ skill_get({skill: "flat-finance"})                     → its Prompt template, 
 | Recipe | Line | Use |
 |---|---|---|
 | `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` | A sharper, larger copy of a finished image (a thumbnail, a 4K frame). `gemini-nano-banana-3-upscale` with `resolution="2K"` or `"4K"` picks the size |
-| `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` | One frame of a video as an image: a start image for the next clip, a thumbnail, a picture to draw boxes on. Never to look at a moment yourself: `node_frames` shows it to you and leaves nothing on the canvas. `at_ms` is from the clip's start, before its `durationMs` |
+| `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` | One frame of a video as an image: a start image for the next clip, a thumbnail, a picture to draw boxes on. Never to look at a moment yourself: `node_look` shows it to you and leaves nothing on the canvas. `at_ms` is from the clip's start, before its `durationMs` |
 
 ## Looking at results
 
-`node_frames({canvas, node: "n_p4w8d2nh", count: 1})` shows the image to you. Look when it
+`node_look({canvas, node: "n_p4w8d2nh", count: 1})` shows the image to you. Look when it
 matters: text in the image, a product's shape, a crop for 9:16. Don't look at every image.
 
 Segment boxes (crop boxes over a scene's image for a zooming or animated scene):
