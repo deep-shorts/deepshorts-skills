@@ -47,7 +47,8 @@ How to read every print:
 - **Problems** are the answer's `diagnostics`, not a header line. A print of a scene or of
   seconds lists only the problems of what it shows, and a `MORE` line counting the rest
   (`doc_check` lists them all). Words every problem of a kind ends with come once, in `rules`
-  by its code: read each of those problems with its rule.
+  by its code: read each of those problems with its rule. A problem on no clip (an empty or a
+  black frame) is in every part's list.
 
 ## Elements
 

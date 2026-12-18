@@ -104,7 +104,7 @@ ear, expressive delivery, Hindi, Hinglish and other Indian languages. Whoever wr
   `@script_spoken`; titles and graphics use `@script`. Change both when a word changes.
 - The voice's captions are what was heard, and may write a number as digits or as words: read them
   (`node_read`) before you style or cut by them, and fix a word there (see `captions`).
-- The result's `media.durationMs` is the truth. If the voice runs long, trim words and run again;
+- `run_wait`'s `media.durationMs`, or `node_read`'s `outputs.audio.durationMs`, is the truth. If the voice runs long, trim words and run again;
   never squeeze timing by guessing.
 
 ## Checking a voice cheaply
