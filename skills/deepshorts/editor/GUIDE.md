@@ -318,6 +318,10 @@ it (the same on the tracks outside every scene). Overlays (text, graphics, stick
 go on tracks **above** the video's track; the full-frame video is the last picture track. A
 full-frame video listed first hides everything under it, and the check says so (`COVERED`).
 
+A printed track's line has its id, `<track name="Music" id="track-music">`: the `trackId` its
+operations take (`track.setVolume`, `track.rename`, `caption.syncSource`…). Keep it as printed in
+a text edit (it can't change); a new track's line has none and gets one when it's made.
+
 Three picture rows and three sound rows cover a reel, listed in this order: **Layer 2, Layer 1,
 Visuals** and **Voice, Music, SFX**. Reuse a layer before adding one; at most two overlay layers
 unless a scene truly needs a third. Name a layer for its place, not its content.
@@ -441,7 +445,7 @@ its card lists a text input; its inputs are what no layer shows (a Style, a Spee
 in has one layer, `Text`, and a Style choice `look`:
 
 ```text
-<track name="Layer 1">
+<track name="Layer 1" id="track-layer-1">
   <code ref="ds://library/li_33dmt209" inputs={{ look: "pop" }} set={{ Text: { text: "Launch day." } }} start={1} end={4} />
 </track>
 ```

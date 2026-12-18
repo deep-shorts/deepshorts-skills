@@ -8,7 +8,7 @@ change. It works like the canvas's text view: copy `old` from the print, change 
 // edit: edit · rev 4 · 9:16 · 0:03 · pending 0 · background #141213 (the operation canvas.update {patch: {background}} changes it)
 // times: seconds. Inside a scene, start and end count from the scene's start. in and out are on the source.
 // a track outside every scene runs over them all, so a text or a graphic there can cross a cut; its times count from the video's start.
-// layers: the first track listed is on top.
+// layers: the first track listed is on top. A track's id is the trackId its operations take; it can't change, and a new track's line has none.
 // volume: 0 to 100 on every clip (100 is the source as recorded).
 // box: x y w h in pixels, shown when a visual clip doesn't fill the frame; animated lists its keyframes, which change only with keyframe ops.
 // variables: none
@@ -16,18 +16,18 @@ change. It works like the canvas's text view: copy `old` from the print, change 
 // diagnostics: none
 <timeline aspect="9:16">
   <scene id="scene_41546db45e75b8e6" name="Scene 1" start={0} end={3}>
-    <track name="Text">
+    <track name="Text" id="track-text">
       <text id="it_t" name="Title" text="Hello world" start={0.5} end={2} x={90} y={1400} w={900} h={200} animated="position 0.6s→1.2s, opacity 0.5s→0.8s" style={{ background: null, color: "#ffffff", fontFamily: "Inter", fontSize: 64, fontWeight: 700, letterSpacing: 0, lineHeight: 1.2, stroke: { color: "#000000", width: 0 }, textAlign: "center" }} />
     </track>
-    <track name="Visuals">
+    <track name="Visuals" id="track-visuals">
       <clip id="it_v" name="Presenter" src="presenter" start={0} end={3} in={0} out={3} volume={100} />
     </track>
   </scene>
-  <track name="Captions" />
-  <track name="Music">
+  <track name="Captions" id="track-captions" />
+  <track name="Music" id="track-music">
     <audio id="it_m" name="Bed" src="calm-pulse" start={0} end={3} in={0} out={3} volume={15} />
   </track>
-  <track name="SFX" />
+  <track name="SFX" id="track-sfx" />
 </timeline>
 ```
 
@@ -40,7 +40,7 @@ prints no box.
 |---|---|
 | `<timeline aspect>` | The video |
 | `<scene id name start end>` | A scene, with its own tracks; its window on a source (`in`, `out`) when it cuts one; `background="#112233"` (a colour or gradient, printed when set) fills the frame behind its clips, over the canvas's background, `{null}` takes it off |
-| `<track name>` | A row: inside a scene, or outside every scene (it runs over them all). A captions track's line also shows `follow` (below) |
+| `<track name id>` | A row: inside a scene, or outside every scene (it runs over them all). `id` is the `trackId` its operations take (`track.setVolume {trackId, volume}`): keep it as printed; a new track's line has none and gets one when it's made. A captions track's line also shows `follow` (below) |
 | `<clip src>` | A video clip |
 | `<image src>` | An image |
 | `<audio src>` | A sound: voice, music, an effect |

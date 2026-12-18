@@ -1,6 +1,6 @@
 # The timeline text: what the engine accepts
 
-Generated from the timeline engine (timeline@2.8.1) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
+Generated from the timeline engine (timeline@2.9.0) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
 
 ## Tags and their attributes
 
@@ -8,7 +8,7 @@ Generated from the timeline engine (timeline@2.8.1) by `make skill-reference` in
 |---|---|
 | `<timeline>` | `aspect` |
 | `<scene>` | `id`, `name`, `says`, `start`, `end`, `in`, `out`, `background`, `transition` |
-| `<track>` | `name`, `follow`, `behind`, `magnetic` |
+| `<track>` | `name`, `id`, `follow`, `behind`, `magnetic` |
 | `<clip>` | `id`, `name`, `src`, `start`, `end`, `in`, `out`, `x`, `y`, `w`, `h`, `opacity`, `rotation`, `effects`, `animated`, `volume`, `pitch`, `keepPitch`, `matte`, `pending` |
 | `<image>` | `id`, `name`, `src`, `start`, `end`, `x`, `y`, `w`, `h`, `opacity`, `rotation`, `effects`, `animated`, `matte`, `pending` |
 | `<audio>` | `id`, `name`, `src`, `start`, `end`, `in`, `out`, `animated`, `volume`, `pitch`, `keepPitch`, `pending` |
