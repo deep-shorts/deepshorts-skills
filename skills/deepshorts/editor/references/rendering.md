@@ -40,7 +40,7 @@ its name (`only: "teaser"`). The render makes the version (your edits are saved 
   it was made from), `output`, `state` (`pending`, `ready`, `failed`), `format`, a ready one's
   `url` and length, a failed one's `failure`, `reused` for a copy of an earlier render;
   `rendersTotal` counts them all (older ones are in History).
-- With `render: "rd_…"`: that render's file in `media`, and `captions: true` when it has captions;
+- With `render: "rd_…"`: that render alone, its file in `media`, and `captions: true` when it has captions;
   their words with `from` and `to` (seconds), a word a line as a Caption node's.
 
 `@edit.video` is the newest ready render of `video`: the highest version's, even when a newer
