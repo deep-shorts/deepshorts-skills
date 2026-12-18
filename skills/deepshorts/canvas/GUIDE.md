@@ -26,7 +26,7 @@ use. The id stays the same when someone renames the node. A new line you add has
 |---|---|
 | See stages, groups, nodes, recipes, links, states | `canvas_view` |
 | Place, change, link, rename, move, delete nodes; add, rename, move or delete stages and groups | `canvas_edit` |
-| Read a node's content (a script, a JSON), a file's link, its versions | `node_read` |
+| Read a node's content (a script, a JSON), a file's link, who made a version | `node_read` |
 | Write a node's content, bring in a file, go back to an old version | `node_write` |
 | Run Drafts and what they need; change a recipe that has run | `run`, or `run: true` on `canvas_edit` |
 | Wait, look, stop | `run_wait`, `run_status`, `run_cancel` |
@@ -299,8 +299,8 @@ run_wait({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
 ## Reading and writing content
 
 The view holds structure; content lives in versions. Read it with `node_read` (text pages by
-lines; a media node answers its file as a link with size, length and stills; `versions` lists
-the newest 5). Write it with `node_write`, from exactly one source:
+lines; a media node answers its file in `outputs`: `outputs.image.url`, size, length, stills).
+Write it with `node_write`, from exactly one source:
 
 | Source | For |
 |---|---|
@@ -341,7 +341,7 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 | A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Every later sound of that node brings new ones |
 | Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged (`estimate` gives the cost); about 15 seconds |
 | Its beats failed (the sound landed) | The same `run` again finds them into that version |
-| To read them | `node_read`: `beats`, the map in a few lines (`bpm`, `perBar`, `steady`, `firstBars`, `parts`, `hits`, `count`). A Library track's are in `library_get` before you place it; every beat is `library_view`'s |
+| To read them | `node_read`: `outputs.beats`, the map in a few lines (`bpm`, `perBar`, `steady`, `firstBars`, `parts`, `hits`, `count`). A Library track's are in `library_get` before you place it; every beat is `library_view`'s |
 | No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["beats"]})`: the sound stays, later sounds come without them |
 
 - **Links:** `@music.beats` is the whole map and `@music.beats.times` every beat, in seconds from
@@ -519,8 +519,7 @@ which makes it current, and its recipe with it (the one a plain rerun then uses)
 a change you made to a node's content has **Undo** on your step in the chat, which brings the
 version before back as a new version. You have no undo tool: to go back on a node's content use
 `node_write(fromVersion)`; to reverse a structure change, make the opposite `canvas_edit`.
-`node_read` with `version` reads an older version and its recipe; `versions` shows who made
-each ("Sumeet", "the canvas agent", "Claude Code").
+Versions are 1 to `v`: `node_read` with `version` reads one, its recipe and who made it (`by`).
 
 ## Node links for people
 

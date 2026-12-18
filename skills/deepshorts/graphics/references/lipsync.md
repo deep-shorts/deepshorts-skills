@@ -14,7 +14,7 @@ beside its captions and beats, never a node of its own. A photo-real talking ava
 | A new voice that brings its lip sync | Write `lipsync={{ model: "rhubarb" }}` on the node's line, after its settings, `captions` and `beats`, and run it. Every later sound of that node brings new lip sync into the same version |
 | Lip sync for a voice that has none (an upload, a Library voice) | `run({canvas, target: ["n_m7u2s5ic"], only: "lipsync"})`: a new version, the same sound |
 | Its lip sync failed (the sound landed) | The same `run` again makes it into that version |
-| To read it | `node_read`: `lipsync`, a short summary |
+| To read it | `node_read`: `outputs.lipsync`, a short summary |
 | No lip sync any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["lipsync"]})`: the sound stays, later sounds come without it |
 
 ```text
@@ -57,7 +57,7 @@ lipsync={{ model: "rhubarb", language: "{@inputs.language}", mode: "words", scri
   `run({canvas, target: ["n_m7u2s5ic"], only: "lipsync", changes: {n_m7u2s5ic: {lipsync: {model: "rhubarb", mode: "phonetic"}}}})`.
   In the sheet, **Advanced settings** holds them until **Make lip sync again**.
 - `lipsync` in `changes` (or on the line) is replaced whole: pass every setting you keep, not only the one you change.
-- The stored data (`@voice.lipsync`) says what was used: `shapes` (the optional shapes allowed) and `scripted` (whether a script was sent). `node_read` reports them as `extra_shapes` and `scripted`; its `shapes` is the count of cues of each mouth shape.
+- The stored data (`@voice.lipsync`) says what was used: `shapes` (the optional shapes allowed) and `scripted` (whether a script was sent). `node_read` reports them in `outputs.lipsync` as `extra_shapes` and `scripted`; its `shapes` is the count of cues of each mouth shape.
 
 ## When it looks wrong
 
@@ -88,8 +88,8 @@ Linked as `@narration.lipsync` (all of it) or `@narration.lipsync.cues` (the cue
 ```
 
 `mode` is `words` (the word recognizer) or `phonetic`. Times are seconds from the start of the
-voice; the cues cover it end to end with no gaps. `node_read` gives the mode, language, duration,
-cue count, a count per shape and the first cues; read every cue in a script, or link them.
+voice; the cues cover it end to end with no gaps. `node_read` gives (in `outputs.lipsync`) the
+mode, language, duration, cue count, a count per shape and the first cues; read every cue in a script, or link them.
 
 ## Mouth shapes
 

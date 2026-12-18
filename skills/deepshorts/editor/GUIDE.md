@@ -175,8 +175,8 @@ out of date: render it again.
 ### Reading and using a render
 
 - `node_read` on the timeline lists its `outputs` (`current` when its newest ready render is of
-  the newest version with its settings) and its `renders`, newest first; with `render: "rd_…"`,
-  that render's file (`media`) and captions (`content`).
+  the newest version with its settings), each with its newest `render`; with `render: "rd_…"`,
+  that render's file (`outputs.video.render`) and captions (`content`, with `from` and `to`).
 - Link `@edit.video` (its newest ready render, even when a newer version has none yet) where a
   video is needed: a recipe's input, a Post (`posting`), a clip in another timeline
   (`ds://node/<id>?output=video`). `@edit.video.captions` is its words; `@edit.teaser` another

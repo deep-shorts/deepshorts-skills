@@ -212,7 +212,7 @@ function render({ video, kit, log }) {
 | `bpm`, `perBar` | The tempo as it plays (the file's, times the clip's speed) and the beats in a bar |
 
 - **`v.beats` can be `null`: check it.** The song has no steady beat under that clip, or its
-  beats were never found (`node_read` on the song says which). With no steady beat, cut on the
+  beats were never found (`node_read` on the song says which, in `outputs.beats`). With no steady beat, cut on the
   song's `parts` and `hits` instead: `kit.node('music').beats` holds them in **seconds from the
   start of the file**, so on a clip placed at 0 with no trim a part's `from` is `from * 1000`
   ms. Never make up beat times from a tempo.

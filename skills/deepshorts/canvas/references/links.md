@@ -40,7 +40,7 @@ A render takes minutes and spends credits. Render an edit when the person asks f
 file, when it's going to be posted, or when a run ends with one (a flavor that says so). To show
 work before that, give the timeline's node link: Live plays it at once and changes with every
 edit. After a render, give the same node link (its panel lists **Renders** beside Live); give
-the file's address (`node_read`'s `renders`) only when they ask for the file itself.
+the file's address (`node_read`'s `outputs.video.render.url`) only when they ask for the file itself.
 
 ## Not possible yet
 

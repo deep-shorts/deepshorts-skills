@@ -75,7 +75,7 @@ run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
 ## Reading and using a render
 
 - `node_read` on the graphic lists its `outputs` (`current` when its newest ready render is of the
-  newest version with these settings) and its `renders`, newest first.
+  newest version with these settings), each with its newest `render` (and its newest `ready` one).
 - Link `@card.video` (its newest ready render), `@card.still` or `@card.video@3` (v3's render)
   where a file is needed: a post's `pins`, a clip in a timeline, a tool's input.
 - A YouTube thumbnail takes an Image node or `@card.still` (`posting`). A post pins a video

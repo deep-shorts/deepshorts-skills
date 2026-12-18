@@ -9,14 +9,14 @@ carries, and asking the person for a file or answers on the canvas.
 node_read({canvas: "s_k3f9qm2t", node: "n_8t3kq7w2", limit: 40})
 → {node: "@script", id: "n_8t3kq7w2", kind: "text", state: "ready", v: 3, content: "Scene 1. A student at a desk…",
    lines: {from: 1, to: 40, total: 61},
-   versions: [{v: 3, state: "ready", by: "the canvas agent", at: "2026-11-07T10:02:00Z"}], versionsTotal: 3}
+   by: "the canvas agent", at: "2026-11-07T10:02:00Z"}
 ```
 
 - Text, JSON, caption and code nodes answer `content`, paged by lines (`offset` from 1,
   `limit` up to 2000, default 500). Lines come without numbers, so you can copy them into a
   `node_write` edit's `old`.
-- Media nodes answer `media`: `url`, `contentType`, `width`, `height`, `durationMs`, `bytes`,
-  and `stills` (`{w540: url}` for an image). Time anything placed after a clip from its
+- Media nodes answer their file in `outputs`, under `image`, `video` or `audio` (`outputs.image.url`,
+  `outputs.audio.durationMs`): `url`, `width`, `height`, `durationMs`, `bytes`, and `stills` (`{w540: url}` for an image). Time anything placed after a clip from its
   `durationMs`, not from the length you asked for. A video brought in (an upload, `fromUrl`, a
   form's file) has its `durationMs`, `width` and `height` too, as it's shown (a phone's portrait
   recording reads tall); one brought in before 2026-11-13, or a WebM, may have none.
@@ -25,13 +25,14 @@ node_read({canvas: "s_k3f9qm2t", node: "n_8t3kq7w2", limit: 40})
   (seconds) keep the words that play then, and the first page carries `text` and `language`
   (`captions`, "Reading the transcript").
 - An Audio node with captions (`captions` on its recipe, or words written on it) answers both:
-  its sound in `media` and its words as `content`, the same lines, with `captions: true`. While
-  its captions are being made it gives what has landed: the sound, no `content` yet.
+  its sound in `outputs.audio` and its words as `content`, the same lines, with
+  `outputs.captions: {words: n}`. While its captions are being made it gives what has landed: the
+  sound, no `content` yet, and `outputs.captions: {note: "No words yet."}`.
 - `recipe` is the recipe in force (the current version's, a failed try's request, or a never-run
   node's plan); `reason` says why its last run failed. `schema` names a JSON node's named schema.
   Its flags, context and order links, Library item and form fields are on its line:
   `canvas_view({canvas, node, full: true})`.
-- `versions` lists the newest 5 with who made each (`versionsTotal`: how many there are);
+- `v` is the newest; versions are 1 to `v`; `by` and `at` say who made the version read and when;
   `version: 2` reads an older one, with the recipe that made it. What changed between a rejected
   take and the kept one tells you what the person wanted.
 

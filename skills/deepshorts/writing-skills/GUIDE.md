@@ -44,8 +44,8 @@ follows.
 
 Start with `canvas_view`, then `node_read` what matters:
 
-- **Versions are decisions.** `node_read` lists the newest versions with who made each; read one
-  with `version` for the recipe that made it. What changed between a rejected take and the kept
+- **Versions are decisions.** `v` is the newest; versions are 1 to `v`; `node_read` with
+  `version` reads one, with the recipe that made it and who made it (`by`). What changed between a rejected take and the kept
   one is usually the rule worth writing.
 - **A version made by the person** (`by: "Sumeet"`) is the strongest signal there is.
 - **Across kept nodes, what stays the same is the method; what changes is the subject.** Compare
@@ -189,7 +189,7 @@ skill_save({markdown: "…Open with [@Word swap · Staircase, red](ds://li_c4fy3
 ```text
 skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n…",
   files: [{path: "references/look.json", content: "{\"accent\": \"#EAB308\"}"},
-          {path: "references/look.png", fromUrl: "<a node's media.url>"},
+          {path: "references/look.png", fromUrl: "<a node's outputs.image.url>"},
           {path: "scripts/setup.canvas.js", content: "/**\n * @use At the start…\n */\n…"},
           {path: "references/old.md", remove: true}]})
 ```

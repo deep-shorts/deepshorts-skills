@@ -34,14 +34,14 @@ its name (`only: "teaser"`). The render makes the version (your edits are saved 
 `node_read` on a timeline answers:
 
 - `outputs`: each output by name with its `settings` as written, `current` (its newest ready
-  render is of the newest version with these settings) and `render`, its newest render's id.
-- `renders`: each output's newest render (and its newest ready one when that's another), newest
-  first, without captions: `id`, `v` (the version
-  it was made from), `output`, `state` (`pending`, `ready`, `failed`), `format`, a ready one's
-  `url` and length, a failed one's `failure`, `reused` for a copy of an earlier render;
-  `rendersTotal` counts them all (older ones are in History).
-- With `render: "rd_…"`: that render alone, its file in `media`, and `captions: true` when it has captions;
-  their words with `from` and `to` (seconds), a word a line as a Caption node's.
+  render is of the newest version with these settings), `render` (its newest render) and `ready`
+  (its newest ready one, when that's another: the newest is being made or failed). A render,
+  without captions: `id`, `v` (the version it was made from), `state` (`pending`, `ready`,
+  `failed`), `format`, a ready one's `url` and length, a failed one's `failure`, `reused` for a
+  copy of an earlier render, and `at`; older ones are in History.
+- With `render: "rd_…"`: that render alone under its output (`outputs.video.render`: its file),
+  and `outputs.video.captions: {words: n}` when it has captions; their words with `from` and `to`
+  (seconds), a word a line as a Caption node's.
 
 `@edit.video` is the newest ready render of `video`: the highest version's, even when a newer
 version has none yet (rendering an older version later doesn't move it). A kept `@edit.video@3`

@@ -87,8 +87,8 @@ its captions too"). Its run's node `note` names any recording in it nobody trans
 its start and end in seconds, the word, and its speaker when there are several
 (`w_k3f9qm2t 2.86–2.98 How (speaker_1)`); a sound it heard is an `event` line
 (`event 36.90–39.18 [outro jingle]`). The first page carries its `language` and any named
-`speakers`, and the full `text` when every word fits in it (with `from` and `to`: those words) (a Caption node's; a voice's, with `captions: true` beside its sound in
-`media`; no `content` yet while its captions are made). A long transcript comes in pages
+`speakers`, and the full `text` when every word fits in it (with `from` and `to`: those words) (a Caption node's; a voice's, with `outputs.captions` (the word count) beside its sound in
+`outputs.audio`; no `content` yet while its captions are made). A long transcript comes in pages
 (`offset`, `limit` by lines, a word a line). Read the stretch you're choosing in with `from` and
 `to` (seconds: the words that play then), not every word; read it all only when the choice needs
 the whole. Never choose cuts or placements from memory
