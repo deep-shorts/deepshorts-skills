@@ -46,7 +46,7 @@ that version (`ds://node/<id>@<version>`), so a newer version later doesn't move
 | Node | What the read gives |
 |---|---|
 | Image, video, audio (a Library one placed with `library_use` too) | `src`, `durationMs`, `width`, `height`, `ref`; a voice with captions also `words`, as a Caption node's, so `captions: kit.node('voice')` lays its captions; a sound or video whose beats were found also `beats` (seconds from the start of its file; `null` with none), read on the timeline's clock with `v.beats(clip)` (below, "Cutting on the music's beats") |
-| Timeline (its renders) | `outputs.video` (each output by name): its newest ready render, read as a video is, with its captions as `words`: `kit.node('cut').outputs.video`. A timeline can't play its own render |
+| Timeline (its renders) | `outputs.video` (each output by name): its newest ready render, read as a video is, with its captions as `words` when its output asks for them (`captions: true`): `kit.node('cut').outputs.video`. A timeline can't play its own render |
 | Caption (a transcript) | `words`: `[{id, word, start, end}]` in **seconds** (`id` is the word's, what a link names), and `ref` |
 | JSON (a word list) | `json`, the node's content |
 | Motion graphic | a graphic for `scene.graphic(...)` (below) |
@@ -72,8 +72,8 @@ function render({ video, kit, log }) {
 A timeline has **one scene for each storyboard scene**, named after it (its `title`), cut where
 its words start: never one long scene with every clip at its own time. Captions, music and sound
 effects go on the main timeline's tracks, across the scenes. With a storyboard over the cut's
-render's captions (`"words_from": "@cut.video.captions"`), its word ranges are the scenes (the cut
-rendered by itself, `kit.node('cut').outputs.video`):
+render's captions (`"words_from": "@cut.video.captions"`, the cut's output with `captions: true`),
+its word ranges are the scenes (the cut rendered by itself, `kit.node('cut').outputs.video`):
 
 ```js
 function render({ video, kit, log }) {

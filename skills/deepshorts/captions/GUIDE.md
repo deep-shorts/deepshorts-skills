@@ -68,7 +68,7 @@ together (speech by characters, the transcription by seconds).
 | A voice-over you made | `generate_speech` with `captions`; link `@voiceover.captions` |
 | The creator's own video | `transcribe` on `{@inputs.video}` directly (a Caption node) |
 | A recording in a form, a podcast or a long talk | `transcribe` on it, then `node_read` in pages to find the best moments |
-| A cut or an edit you rendered | Nothing to transcribe: the render holds the captions of what plays (`@edit.video.captions`, `@cut.video.captions`, free), from the recordings' own transcripts |
+| A cut or an edit you rendered | Nothing to transcribe: ask for the render's captions (`captions: true` on its output) and it holds the words of what plays (`@edit.video.captions`, `@cut.video.captions`, free), from the recordings' own transcripts |
 
 **Placed, captions follow their recording.** Captions whose words were transcribed from a
 recording on the timeline follow it by default (also when it's placed after them): they move,
@@ -86,11 +86,12 @@ its captions too"). Its run's node `note` names any recording in it nobody trans
 `node_read({canvas, node: "n_g4k7z3pa"})` answers the words as `content`, one a line: its id,
 its start and end in seconds, the word, and its speaker when there are several
 (`w_k3f9qm2t 2.86–2.98 How (speaker_1)`); a sound it heard is an `event` line
-(`event 36.90–39.18 [outro jingle]`). The first page carries the full `text`, its `language` and
-any named `speakers` (a Caption node's; a voice's, with `captions: true` beside its sound in
+(`event 36.90–39.18 [outro jingle]`). The first page carries its `language` and any named
+`speakers`, and the full `text` when every word fits in it (with `from` and `to`: those words) (a Caption node's; a voice's, with `captions: true` beside its sound in
 `media`; no `content` yet while its captions are made). A long transcript comes in pages
-(`offset`, `limit` by lines): read it all before choosing word ranges, or read one stretch with
-`from` and `to` (seconds: the words that play then). Never choose cuts or placements from memory
+(`offset`, `limit` by lines, a word a line). Read the stretch you're choosing in with `from` and
+`to` (seconds: the words that play then), not every word; read it all only when the choice needs
+the whole. Never choose cuts or placements from memory
 of the speech; use the word list.
 
 ### Word ids

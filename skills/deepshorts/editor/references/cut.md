@@ -80,8 +80,9 @@ none, so it uses Tight's (0.25 s inside a turn, 0.3 s between speakers): give a 
 `v.cut.pause` when the person wants another. A word fixed in `@words` (Edit word, `node_write`)
 shows in the Cut view without cutting again; `@cut` doesn't ask to be run again for it.
 
-Render the cut once it's made: `run` `@cut` with `only: "video"` (a plain run of `@cut` cuts
-again), read as `@cut.video`; a recording that's only sound takes an output with `format: "mp3"`
+Render the cut once it's made, its captions asked for first (`node_write` `outputs: {video:
+{captions: true}}`; an mp3 output the same): `run` `@cut` with `only: "video"` (a plain run of
+`@cut` cuts again), read as `@cut.video`; a recording that's only sound takes an output with `format: "mp3"`
 (`node_write` `outputs: {audio: {format: "mp3"}}`, read as `@cut.audio`). The render's captions
 are the cut's words, each kept word where it plays, speakers kept. Plan captions and the
 storyboard over them (`"words_from": "@cut.video.captions"`), never over `@words`; a change to the

@@ -17,7 +17,7 @@ its name (`only: "teaser"`). The render makes the version (your edits are saved 
 | `scale` | 0.25 to 2, instead of `size` (never both). |
 | `fps` | 24, 30 or 60. Left out, the timeline's (30). 60 takes about twice as long to render. |
 | `range` | `{"scene": 2}`, or `{"from": 1.5, "to": 4}` in seconds. The whole video when left out. |
-| `captions` | `false`: no captions with its renders. On by default and free. |
+| `captions` | `true`: its renders keep their words (`@edit.video.captions`), free. Off by default: ask when something reads them. |
 | `inputs` | The timeline's variables for this output, by name: plain values and Library items (`ds://library/…`) only, never a node ("Pick a Library item, or change the variable on the timeline."). One output per client, each with its own values. |
 
 - A name is lowercase letters, digits and `_` (up to 40, starting with a letter); `captions` and
@@ -35,11 +35,12 @@ its name (`only: "teaser"`). The render makes the version (your edits are saved 
 
 - `outputs`: each output by name with its `settings` as written, `current` (its newest ready
   render is of the newest version with these settings) and `render`, its newest render's id.
-- `renders`: newest first (every output's, at most 20, without captions): `id`, `v` (the version
+- `renders`: each output's newest render, newest first, without captions: `id`, `v` (the version
   it was made from), `output`, `state` (`pending`, `ready`, `failed`), `format`, a ready one's
-  `url` and length, a failed one's `failure`, `reused` for a copy of an earlier render.
-- With `render: "rd_…"`: that render's file in `media` and its captions as `content` (the
-  transcriber's JSON, in seconds) with `captions: true`.
+  `url` and length, a failed one's `failure`, `reused` for a copy of an earlier render;
+  `rendersTotal` counts them all (older ones are in History).
+- With `render: "rd_…"`: that render's file in `media`, and `captions: true` when it has captions;
+  their words with `from` and `to` (seconds), a word a line as a Caption node's.
 
 `@edit.video` is the newest ready render of `video`: the highest version's, even when a newer
 version has none yet (rendering an older version later doesn't move it). A kept `@edit.video@3`
@@ -51,8 +52,12 @@ other's.
 
 ## Where a render's captions come from
 
-The render holds the words of what plays, in a Caption node's shape (`words` with times on the
-video, speakers, sound tags), read as `@edit.video.captions`:
+A render holds captions only when its output asks: `captions: true` in its settings (`node_write`
+`outputs: {video: {captions: true}}`); left out, it has none and `@edit.video.captions` has no
+words. Ask for them when something reads them: a storyboard's `words_from`, a caption lane over
+the render, a recipe's input. Asked after it was rendered, they land on the same render, nothing
+drawn again. They hold the words of what plays, in a Caption node's shape (`words` with times on
+the video, speakers, sound tags), read as `@edit.video.captions`:
 
 - a caption clip's words where it's placed, shown or hidden, over whatever else plays there;
 - elsewhere each recording's own transcript mapped through its clip (trims, speed, moves): the

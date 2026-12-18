@@ -124,7 +124,8 @@ the binding (keep it as printed). A name in quotes is a plain ref that doesn't f
 
 A timeline renders itself. `run` it (it renders `video`; another output by name, `only:
 "teaser"`): the render makes the version: your edits are saved first, and the video lands in it.
-Link `@edit.video` where a video is needed and `@edit.video.captions` for its words. Add outputs
+Link `@edit.video` where a video is needed, and `@edit.video.captions` for its words once its
+output asks for them (`captions: true`, below). Add outputs
 with `node_write` (`outputs`) for other files (MP4 or MP3): a size, a scene, a client's values.
 
 ```text
@@ -181,8 +182,8 @@ out of date: render it again.
   (`ds://node/<id>?output=video`). `@edit.video.captions` is its words; `@edit.teaser` another
   output. A timeline can't play its own render ("A timeline can't play its own render.").
 
-**A render gives its captions too** (free, no extra step): the words of what plays, in a Caption
-node's shape, read as `@edit.video.captions` (for a recipe's input or a storyboard's
+**A render gives its captions when its output asks** (`captions: true` in its settings; free, no
+render again when asked later): the words of what plays, in a Caption node's shape, read as `@edit.video.captions` (for a recipe's input or a storyboard's
 `words_from`): caption clips' words where they're placed, else each recording's own transcript
 mapped through its clip; a rendered video used as a clip brings its own. A recording nobody
 transcribed has no words there, and the run's node `note` says so (where they come from, and
@@ -237,8 +238,9 @@ re-run it**: running `cut` again replaces everything changed since, so it asks f
 (NEEDS_CONFIRM: ask the person). Strike, restore or set a pause with `v.cut.strike`,
 `v.cut.restore` and `v.cut.pause` in a `doc_script` (`references/cut.md`).
 
-Render the cut once it's made, as any timeline: `run` `@cut` with `only: "video"` (never a plain
-run of `@cut`, which cuts again), read as `@cut.video`; a recording that's only sound takes an
+Render the cut once it's made, as any timeline, with its captions asked for (`node_write`
+`outputs: {video: {captions: true}}`): `run` `@cut` with `only: "video"` (never a plain run of
+`@cut`, which cuts again), read as `@cut.video`; a recording that's only sound takes an
 output with `format: "mp3"` (`outputs: {audio: {format: "mp3"}}`, read as `@cut.audio`). The
 render's captions are the cut's words, each kept word where it plays, speakers kept. Plan captions
 and the storyboard over them (`"words_from": "@cut.video.captions"`), never over `@words`; a

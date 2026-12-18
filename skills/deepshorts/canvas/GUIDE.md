@@ -176,7 +176,7 @@ groups: `references/edits.md`.
 
 In the text view a link names the node: it points at a node or one part of its output: `@hero`, `@inputs.video` (a form field),
 `@script.scenes[1].text` (a JSON path), `@edit.video` (a timeline's render, its words
-`@edit.video.captions`), `@card.video` or `@card.still` (a motion graphic's renders). Links
+`@edit.video.captions` when its output asks for captions), `@card.video` or `@card.still` (a motion graphic's renders). Links
 decide the run order and flag "Input changed" when the part used changes. No loops: a link that would make one is refused.
 
 A media setting (`reference_images`, `start_image`, `video`, `audio`, `url`…) takes, in order of
