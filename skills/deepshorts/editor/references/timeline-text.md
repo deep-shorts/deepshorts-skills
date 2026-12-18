@@ -42,7 +42,12 @@ How to read every print:
 - **Background:** the operation `canvas.update {patch: {background}}` changes it; a scene's own
   `background="…"`, a colour or gradient, fills the frame behind its clips, `{null}` takes it
   off.
-- **Problems** are the answer's `diagnostics`, not a header line.
+- **A graphic's inputs** (`<code>`) are its values by name (a video or sound may be a piece, {src, start, end} in seconds): left out, unchanged; a key null, unset; inputs={{}} unsets all. defaults, read only, are what it declares and doesn't set; set changes one of its elements, by the names elements lists (read only): a Library element's words are its elements, set={{ Text: { text: "…" } }}. min, read only, is its shortest length: an end that would make it shorter lands at it.
+- **A caption style graphic** draws its captions one segment at a time: graphic={{ ref, inputs, text, keywords, look }} on <captions>, always (look is the saved look it was picked from, shown by its name; any change to inputs or text drops it; text is the Text style: font, weight, case, size, letterSpacing, lineHeight, color, accent, outline, shadow, plate, align; given, it replaces the track's, {} clears it). segments gives a segment its own, by its id: { inputs, text } varies the track's, { ref, inputs } is another style, {} the track's, null clears it. segment={{ caption, segment }} on a graphic is the caption segment it reads and follows (the captions' id, the segment's id), {null} unpins it.
+- **Problems** are the answer's `diagnostics`, not a header line. A print of a scene or of
+  seconds lists only the problems of what it shows, and a `MORE` line counting the rest
+  (`doc_check` lists them all). Words every problem of a kind ends with come once, in `rules`
+  by its code: read each of those problems with its rule.
 
 ## Elements
 

@@ -132,7 +132,7 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
 6. **Check it**: `doc_check({canvas, node})` until `ok: true`; fix only the lines its
    diagnostics name, with `source.edit`. A `doc_edit` answers only the problems you weren't
    shown yet (one your edit caused is always there) and counts the rest in `openProblems`;
-   `doc_check` lists them all.
+   `doc_check` lists them all. It lists what it changed in `changed`, a line each.
 7. **Render it** (`run` it, see "Looking and rendering"): that makes the node's
    next version with its compiled graphic (refused while errors remain). It has no frames to look
    at until it renders: you work from `doc_check`.

@@ -49,7 +49,7 @@ on a timeline is refused: its content is its document's.
    outside every scene runs over them all, timed from the video's start.
 2. Change it: text edits first (copy `old` from the print, change it); operations when you need
    an exact value. Several changes in one call land as one change.
-3. `doc_check`: fix every error; read each warning. Edits and scripts answer only new problems (`openProblems` counts the rest; `doc_check` lists all) and what changed (`changed`: each clip's id, track, times, name or words; `removed`): no need to print again after an edit.
+3. `doc_check`: fix every error; read each warning. Edits and scripts answer only new problems (`openProblems` counts the rest; `doc_check` lists all) and what changed (`changed`: each clip's id, track, times, name or words; `removed`; `more` counts the rest): no need to print again after an edit.
 4. Look where `doc_check` points (`node_look` with its `atMs`), or at what you changed
    (`changed: true`); fix what you see. Never render only to look.
 5. Render (`run` it) when the person should see it as a version, or `node_show` it to them.
