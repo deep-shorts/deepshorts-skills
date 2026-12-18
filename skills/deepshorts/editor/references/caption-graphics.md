@@ -7,7 +7,7 @@ Every caption track is drawn by a **caption style graphic** (choosing one: `capt
 styles"): it draws one segment at a time in the captions' box. On the `<captions>` line:
 
 ```text
-<captions id="item_c4p7w2ka" src="voice_words" graphic={{ inputs: { mark: "underline" }, ref: "Highlight", text: { accent: "#FFFC66" } }} segments={{ "segment:w_q4nz8r2e": { text: { accent: "#FF3355" } }, "segment:w_m8d3k6xa": { inputs: {}, ref: "Word pop" } }} x={40} y={1380} w={1000} h={218} />
+<captions id="item_c4p7w2ka" src="voice_words" graphic={{ inputs: { mark: "underline" }, ref: "Highlight", text: { accent: "#FFFC66" } }} segments={{ "segment:w_q4nz8r2e": { text: { accent: "#FF3355" } }, "segment:w_m8d3k6xa": { inputs: {}, ref: "Word pop" } }} x={65} y={1250} w={820} h={218} />
 ```
 
 - `graphic={{ ref, inputs, text }}`: the track's style, its settings and its Text style (below). `ref` is the style's name in
