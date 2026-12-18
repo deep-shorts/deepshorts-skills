@@ -298,6 +298,8 @@ Judge an edit by its text, in this order, and stop as soon as it answers the que
    matte, if it's a cut-out). `EMPTY_FRAME` means nothing plays there, only the background:
    fill the gap or close it (on a black canvas it's `BLACK_FRAME`); while you're still placing
    each scene's picture it's expected, and an overlay meant for a transparent render can ignore it.
+
+   **`SAFE_ZONE`** (a warning, vertical videos only): text or captions sit where Reels, Shorts and similar apps draw their buttons and caption lines. It's optional. When the brief, the flavor or the person says it's for Reels, Shorts, TikTok-style feeds or the like, move it inside the safe area. When it isn't clear, ask the person once whether the video will be posted to those apps; if not, leave it.
 2. `doc_print`: scenes, order, lengths, what sits on which track (first listed on top), each
    scene's words. Does it match the script and the speech?
 
@@ -401,12 +403,9 @@ captions, Region Blur to hide a face or a number, Magnify on a detail, Color Key
 Shine for a reveal. `effects="fx-soft linear-progressive-blur, fx-zoom magnify (off)"` on the
 clip's line is read only.
 
-- **Add**: `effect.add` `{itemId, type, params?, id?}`; your own `id` (like `fx-1a2b3c4d`) lets the
-  same edit key it.
-- **Change** settings, order or on/off, or **remove** one: `clip.update` `{clipId, patch:
-  {effects}}`, the whole list, each effect's settings whole (a removed one's keyframes go too).
-- **Keyframe**: `keyframe.upsert` on `effect.<effectId>.<setting>`, `atMs` on the video's clock.
-  Moving effects (Shine, Wave, Noise…) arrive with two keyframes; a trim doesn't move them.
+- **Add** with `effect.add` (your own `id` lets the same edit key it); **change** or **remove** with
+  `clip.update` and the whole list; **keyframe** with `keyframe.upsert` on
+  `effect.<effectId>.<setting>`.
 - **One or two per clip, one look across a piece.** Duotone or Thermal Vision after a colour fix
   removes it.
 
