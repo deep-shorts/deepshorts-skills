@@ -1,8 +1,8 @@
 ---
 name: agents
-description: Handing work to other agents on a DeepShorts canvas - agent nodes started with agent_start (or the agent recipe) that read the canvas and write their own report, follow-ups with agent_message, waiting with agent_wait, stopping with agent_stop, finding Agent skills, choosing grants and a model that can see what the job needs, and writing a clear brief; plus delegate for our in-app agent's native sub-agents. Read before any agent tool, or when a job is long, self-contained or can run in parallel.
+description: Handing work to other agents on a DeepShorts canvas - agent nodes started with agent_start (or the agent recipe) that write their own report and, with write access, change the canvas and ask the person, follow-ups with agent_message, waiting with agent_wait, stopping with agent_stop, finding Agent skills, choosing grants and a model that can see what the job needs, and writing a clear brief; plus delegate for our in-app agent's native sub-agents. Read before any agent tool, or when a job is long, self-contained or can run in parallel.
 metadata:
-  version: "5"
+  version: "6"
 ---
 
 # Agents
@@ -15,15 +15,21 @@ Two kinds of helper (read `canvas` first):
 |---|---|---|
 | Started by | `agent_start`, or an `agent` recipe placed with `canvas_edit` | `delegate` (our in-app agent only) |
 | Lives | On the canvas, as a Text node; its **report** is the node's content, for everyone | In the chat, under the parent's step; answers only the parent |
-| Writes | Only its own report | Nothing on the canvas |
+| Writes | Its own report; with write access (the default over MCP) the canvas too: nodes, documents, runs | Nothing on the canvas |
+| Asks the person | Yes, on its card (a question, an approval, a costly run's consent) | No |
 | Follow-up | `agent_message`, even days later; each finished report is a new version | A new `delegate` |
 
-Neither edits the canvas, generates media or asks the person. Each reads the whole canvas and
-uses what it was granted: `research` (web_search, web_scrape), `library`
-(library_search, library_get, library_view), `skills` (skill_search, skill_get), `canvas` (reading). All four
-by default, never more than you have.
+**Access** decides writing: `write` lets an agent node change the canvas as you would (what it
+makes starts as a draft; its runs go through `run`, which asks the person first when costly);
+`read` keeps it to reading and its report. Its Agent skill's access when you give none, else
+write. The person can switch it on the node; the next run uses the new one.
 
-Not available yet: the agent tools and the `agent` recipe answer NOT_READY until the agent runtime lands; meanwhile do the job yourself in focused steps, and keep its result as a node (a research or analysis text node) as an agent node would.
+**Grants** are the extra tool groups: `research` (web_search, web_scrape), `library`
+(library_search, library_get, library_view), `skills` (skill_search, skill_get), `canvas`
+(reading). All four by default, never more than you have. They never give writing.
+
+The report is the node's content: the agent writes it, and the server lists beside it what the
+run made, changed or deleted (each of those versions shows "Made by" the agent node).
 
 ## When to hand off
 
@@ -55,7 +61,8 @@ agent_start({canvas: "s_k3f9qm2t", agent: "research", name: "analysis", group: "
 | `task` | Required: the brief (below). It may tag other nodes' text in braces (`"Check {@script} against {@transcript.lines}"`), filled when it starts |
 | `agent` | An Agent skill's slug or id (`skill_search({type: "agent"})`); General when left out |
 | `inputs` | Up to 20 links by id: the nodes it works from. It can read the rest of the canvas too |
-| `grants` | What it may use, from `research`, `library`, `skills`, `canvas` |
+| `access` | `write` or `read` (above); the Agent skill's, else `write`, when left out |
+| `grants` | The extra tool groups, from `research`, `library`, `skills`, `canvas` |
 | `model` | An agent model (below); the Agent skill's, else `claude-sonnet-5-5`, when left out |
 | `name`, `group`, `stage` | The node's name and group (by default from the agent's name and the first input's group; with no input, or with `stage`, the stage's Unsorted: no group, at the top of the stage) |
 
@@ -68,8 +75,13 @@ agent_wait({canvas: "s_k3f9qm2t", agents: ["n_f6v2s8gm"]})
 
 - Over MCP it waits up to 40 s a call (`timeoutSeconds`); call again while `settled` is false.
   `mode: "any"` wakes on the first of several. `answer` is shortened: `node_read` the node for all of it.
+- `state: "waiting"`: it asks the person (`ask`: the question, options, a consent's credits) and
+  its run waits. Share `link` with the person, or ask your user and answer for them with
+  `agent_message` (a costly run's consent takes only `confirm: true` on their yes, or
+  `confirm: false`). Never answer it yourself.
 - `agent_message({canvas, node: "n_f6v2s8gm", message: "Check the 2026 rate too."})` asks it again;
-  its next finished report is the node's next version. It must not be working (`BUSY`): wait first.
+  its next finished report is the node's next version (it revises the current one, the person's
+  edits included). It must not be working (`BUSY`): wait first.
 - `agent_stop({canvas, agent: "n_f6v2s8gm"})` stops it; what it hasn't sent to a provider is cancelled.
 - Find agent nodes with `node_find({canvas, tool: "agent"})`.
 
