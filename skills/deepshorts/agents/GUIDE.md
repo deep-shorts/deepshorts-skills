@@ -2,7 +2,7 @@
 name: agents
 description: Handing work to other agents on a DeepShorts canvas - agent nodes started with agent_start (or the agent recipe) that write their own report and, with write access, change the canvas and ask the person, follow-ups with agent_message, waiting with agent_wait, stopping with agent_stop, finding Agent skills, choosing grants and a model that can see what the job needs, and writing a clear brief; plus delegate for our in-app agent's native sub-agents. Read before any agent tool, or when a job is long, self-contained or can run in parallel.
 metadata:
-  version: "6"
+  version: "7"
 ---
 
 # Agents
@@ -81,7 +81,10 @@ agent_wait({canvas: "s_k3f9qm2t", agents: ["n_f6v2s8gm"]})
   `confirm: false`). Never answer it yourself.
 - `agent_message({canvas, node: "n_f6v2s8gm", message: "Check the 2026 rate too."})` asks it again;
   its next finished report is the node's next version (it revises the current one, the person's
-  edits included). It must not be working (`BUSY`): wait first.
+  edits included). It must not be working (`BUSY`): wait first. A question about the report
+  ("what changed since your last run?") gets `reply` in agent_wait's answer, its words in its
+  chat; the report changes only when it writes one, so such a run makes no version. To edit the
+  report yourself, `node_write` the node.
 - `agent_stop({canvas, agent: "n_f6v2s8gm"})` stops it; what it hasn't sent to a provider is cancelled.
 - Find agent nodes with `node_find({canvas, tool: "agent"})`.
 
