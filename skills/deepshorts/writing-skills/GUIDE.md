@@ -2,7 +2,7 @@
 name: writing-skills
 description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "23"
+  version: "24"
 ---
 
 # Saving work as a skill
@@ -152,6 +152,11 @@ scene's `extra` holds for it (a layout, a zoom); the storyboard's own fields nee
 Another shape is plain JSON, described on the page. A tag only
 points: the agent that runs the page reads a tagged skill with `skill_get` when it reaches that
 step, so never paste a skill's text into the page.
+
+A `brand-kits` skill names its type as **font tags**, one per role (`headline`, `body`, `caption`),
+each with the weight and size the brand uses: `[@Inter · 600 · 88 px](ds://font/Inter#headline)`,
+its settings (`weight`, `size`, `line_height`, `letter_spacing`) in `setup.json` under the key.
+Only a family from DeepShorts' font list can be saved; skills and flavors only, not chat.
 
 Reference files and scripts go with the save (Files it ships, below); samples, a flavor's model and
 its Allow edit marks are the person's, in the editor. What to write per

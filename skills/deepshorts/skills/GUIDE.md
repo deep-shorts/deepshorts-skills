@@ -2,7 +2,7 @@
 name: skills
 description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "14"
+  version: "15"
 ---
 
 # Finding and applying skills
@@ -75,6 +75,8 @@ A tag may end in `#key`: the skill's file `setup.json` (`skill_get({skill, file:
 tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `elements`, and for a
 caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its Get (a `library_get` read just before the message: a graphic's inputs, layers and behaviour, without `elements`) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
 entry's `note` says what no longer fits; over MCP, read `setup.json` again after a skill changes (its `files` size moves); DeepShorts' own in-app agent gets a changed setup with the page again, even at the same version.
+
+A **font** tag, `[@Inter · 600 · 88 px](ds://font/Inter#headline)`, names one family from DeepShorts' font list (spaces as `%20`: `ds://font/Playfair%20Display`). Its `setup.json` entry for the key has `target: "font/Inter"` and `fields`, all optional: `weight` (100 to 900, steps of 100), `size` (1 to 2000 px, in a frame 1080 wide), `line_height` (0.5 to 4, times the size) and `letter_spacing` (-100 to 100 px). Read them from `setup.json`; apply them as given. A font tag with `#key` takes the entry with that key; one without a key takes the entry keyed by its target (`font/Inter`), as a tool tag does. With no entry it is the family alone. Font tags live on skill and flavor pages, not in chat.
 
 A tag points; it never loads anything. What a page tags comes in `skill_get`'s `tags`, in page
 order, by name only: a built-in as `{skill: "skill://editor", name, builtin: true}`, never its
