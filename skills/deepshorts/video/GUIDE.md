@@ -78,9 +78,10 @@ Limits per model (durations, resolutions, references): `references/models.md`.
   start the clips together and keep working, and never promise the person a time.
 - **A cut-out start or end picture.** A see-through background (a mascot made with
   `background="transparent"`) can start the clip on black, then jump to a background the model
-  invents. Google's models (Omni, Veo) put a cut-out on white themselves; for the others, put it
-  on a background first: the pose on its scene, or on a flat colour (`estimate` and `run` warn
-  when one isn't).
+  invents. Omni puts a cut-out on white itself. Veo does too on Google's own route, but when
+  Google is busy it can go to one that reads the picture as it is; so for Veo and every other
+  model, put it on a background first: the pose on its scene, or on a flat colour (`estimate` and
+  `run` warn when one isn't).
 - **`resolution`**: 720p is the default and enough for most reels; 1080p for a hero shot. A 4K
   video asks for consent (`NEEDS_CONFIRM`): ask the person with the cost first.
 - **`negative_prompt`** (Veo, Kling): what to keep out ("text, logos, extra people").
