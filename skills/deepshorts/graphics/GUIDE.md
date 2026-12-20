@@ -76,7 +76,7 @@ A card names each layer and its kind; what it takes comes from the kind, the sam
 | `list` | Rows (`useList`): the words that change, steps, items | `items` (its rows), `box`, `offset`, `scale`, `rotation`, `hidden`; the rows' type is the `typography` of the layer that draws them (Word swap's `Ending`, Pull in's `Place`) |
 | `media` | A picture or a video (`Media`) | Its file (`src`), `fit`, `trimStart`, `trimEnd`, speed (`rate`), volume (`gain`), `offset`, `scale`, `rotation`, `hidden` |
 
-**A font tag's settings are used as given.** When a skill tags a font (`ds://font/Inter#headline`), set that family, weight, size and spacing on the text layer's `typography` (`fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`) from its `setup.json` entry; a field the entry leaves out keeps the graphic's own.
+**A font tag's settings are used as given.** When a skill tags a font (`ds://font/Inter#headline`, or `ds://font/Inter` without a key, whose entry is keyed `font/Inter`), set that family, weight, size and spacing on the text layer's `typography` (`fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`) from its `setup.json` entry; a field the entry leaves out keeps the graphic's own.
 
 **A colour of anything a graphic draws is an element, never an input**: a band, mark, caret or
 point is a box layer's fill (`set={{ Band: { box: { fill: "#433DF3" } } }}`), a word's colour its
