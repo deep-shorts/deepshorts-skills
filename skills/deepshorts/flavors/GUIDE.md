@@ -229,9 +229,10 @@ The page names the stops where the person approves before money is spent on what
 (typically the script before the voice). Every checkpoint counts:
 
 - Prepare first: the node to approve is written and readable.
-- Ask in your own window, with the node's link and the cost of what comes next:
-  "The script is ready: https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_scr1pt0a. The voice,
-  images and render after it cost about <the estimate's credits> credits. Go ahead, or change something?"
+- Ask in your own window, with the node's link:
+  "The script is ready: https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_scr1pt0a. Go ahead with
+  the voice and images, or change something?" Give the cost of what comes next only if the person
+  asks (`estimate`).
 - If the person may be away (a phone, a long run), ask through a form instead: an Input node with
   `source: "agent"` holding the question, shown with `node_ask` (a card in the chat where the app
   shows one, else its link). `run_wait` on that node wakes when they send their answer.

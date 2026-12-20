@@ -126,6 +126,23 @@ group per kind of thing inside a step (by source, by asset type, by scene).** Ad
 plain name) before you put anything in it; add a step in the middle only when the work needs it,
 never a new canvas.
 
+**Add a stage or a group with `canvas_script`** (`canvas.addStage("Audio")`,
+`canvas.addGroup("Music", { stage: "Audio" })`, then `canvas.add(...)` into it): it needs no
+anchor, so it lands even when someone else is adding theirs at the same moment. A `canvas_edit`
+anchored on the canvas's last lines (`  </group>\n</stage>\n</canvas>`) breaks on a shared
+canvas: whoever adds a stage first changes those lines, and your edit is refused as stale or lands
+after their stage. If you use `canvas_edit`, anchor on your own stage's or group's lines, never on
+the end of the canvas while others work on it.
+
+```text
+canvas_script({canvas: "s_k3f9qm2t", source: `
+canvas.addStage("Audio");
+canvas.addGroup("Music", { stage: "Audio" });
+canvas.add("audio", { group: "Music", name: "music", recipe: { tool: "generate_music", model: "music_v2", prompt: "Calm lo-fi piano", settings: { length_ms: 30000 } } });
+`})
+→ applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
+```
+
 Stage and group lines match by `id`, as node lines do. A new line has no `id`; an `id` on the canvas
 is that stage or group, so a changed name is a rename and where the line sits is where it goes.
 
@@ -146,7 +163,7 @@ edits: [{old: '<stage name="Publish" id="st_q9v4b6ne">',
 → applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
 ```
 
-The first edit in an empty canvas is anchored on `</canvas>` (an empty canvas prints only its `<canvas …>` line and `</canvas>`):
+On an empty canvas nobody else is working on, the first edit can be anchored on `</canvas>` (an empty canvas prints only its `<canvas …>` line and `</canvas>`):
 
 ```text
 edits: [{old: '</canvas>',

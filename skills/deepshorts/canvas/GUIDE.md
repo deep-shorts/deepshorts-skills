@@ -25,7 +25,8 @@ use. The id stays the same when someone renames the node. A new line you add has
 | You want to | Use |
 |---|---|
 | See stages, groups, nodes, recipes, links, states | `canvas_view` |
-| Place, change, link, rename, move, delete nodes; add, rename, move or delete stages and groups | `canvas_edit` |
+| Place, change, link, rename, move, delete nodes; rename, move or delete stages and groups | `canvas_edit` |
+| Add a stage or a group (others may be adding theirs too) | `canvas_script` with `canvas.addStage(...)`, `canvas.addGroup(...)` |
 | Read a node's content (a script, a JSON), a file's link, who made a version | `node_read` |
 | Write a node's content, bring in a file, go back to an old version | `node_write` |
 | Run Drafts and what they need; change a recipe that has run | `run`, or `run: true` on `canvas_edit` |
@@ -47,7 +48,8 @@ it. `upload_media`, `canvas_changes`, `canvas_list` and `canvas_create` exist ov
    only that part).
 2. Read the content you'll build on: `node_read` the script, the form (`@inputs`), the research.
 3. Place the plan as Drafts with `canvas_edit` (nothing is charged), with a `message`.
-4. Run it: `run: true` on the edit, or `run` with a target. For the price, `estimate` first.
+4. Run it: `run: true` on the edit, or `run` with a target. If the person asks what it costs,
+   `estimate` first.
 5. Wait the `checkAfterSeconds` it gives, then `run_status` (see Waiting); fix what failed.
 6. Check the result on the canvas (`canvas_view`, `node_read`, `node_look`) before you say done.
 
@@ -94,13 +96,16 @@ it. `upload_media`, `canvas_changes`, `canvas_list` and `canvas_create` exist ov
   recipe (an upload, a written script, a Library node) has no `tool`.
 - **Read-only** (read from the node's versions and jobs, never write them): `state` (draft: never
   run; pending: being made; ready; failed; cancelled. A failed or cancelled run leaves no version:
-  the node keeps its last Ready `v` and the reason is the node's `reason`), `v` (the current Ready
-  version), `flags` (input-changed, not-run, removed-from-library), `reason`, `chars`, `preview`,
+  the node keeps its last Ready `v` and the reason is the node's `reason`), `pending` on a pending
+  node (`queued`: waiting for room; `waiting`: for a node it uses; `making`: being made, `making
+  40%` when its progress is known), `v` (the current Ready version), `flags` (input-changed, not-run, removed-from-library), `reason`, `chars`, `preview`,
   `library`, `form`, `fields`.
 - `id` (`n_k3f9qm2t`) never changes, even when the node is renamed. It sits right after `name` and is
   read-only: leave it as it is, and give a line you add none (it gets one when it's made). It is
   what you pass to a tool to name the node. Details: `references/text-view.md`.
-- `state="pending" v="2"` means v2 is current while v3 is being made.
+- `state="pending" v="2"` means v2 is current while v3 is being made. `pending="queued"` for long
+  is the org's line of runs (others' clips ahead of it), not a stuck node: `run_status` gives the
+  wait.
 - A line's recipe is the **recipe in force**: for a node that has run, the recipe its current
   version was made with (after a failed, cancelled or not-run try, the request that try sent);
   for a node never run, the plan you placed.
@@ -275,7 +280,7 @@ run_status({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
 
 ```text
 run_wait({canvas: "s_k3f9qm2t", run: "rn_c4h8t2qa"})
-→ {run: "rn_c4h8t2qa", state: "failed", settled: true, woke: "failed", credits: {charged: 4},
+→ {run: "rn_c4h8t2qa", state: "failed", settled: true, woke: "failed",
    nodes: [{node: "@voiceover", id: "n_m5b2k8xc", state: "failed", reason: "ElevenLabs doesn't know this voice ID."},
            {node: "@voiceover_scenes", id: "n_w3q9h4rj", state: "draft", reason: "Not run: @voiceover failed"}],
    next: "@voiceover failed: run n_m5b2k8xc+ again, changing its recipe in that run if it needs it"}
@@ -339,7 +344,7 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 | You want | Do |
 |---|---|
 | A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Every later sound of that node brings new ones |
-| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged (`estimate` gives the cost); about 15 seconds |
+| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged; about 15 seconds |
 | Its beats failed (the sound landed) | The same `run` again finds them into that version |
 | To read them | `node_read`: `outputs.beats`, the map in a few lines (`bpm`, `perBar`, `steady`, `firstBars`, `parts`, `hits`, `count`). A Library track's are in `library_get` before you place it; every beat is `library_view`'s |
 | No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["beats"]})`: the sound stays, later sounds come without them |
@@ -356,7 +361,8 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 
 ## What a run will cost
 
-`estimate({canvas, target?, by?})`: free, nothing runs, no wait. `target` left out is every Draft
+Only when the person asks what it costs or gave a budget. `estimate({canvas, target?, by?})`:
+free, nothing runs, no wait. `target` left out is every Draft
 (and Failed or Cancelled) node on the canvas; `st_…` a stage; `g_…` a group; `n_…` a node (a Ready
 one is priced as a new take); `n_…+` it and everything after it. `by` splits the rows: `tool`
 (default), `stage`, `group` or `node`; at most 20 rows, then `more`.
@@ -375,14 +381,27 @@ with its rate in words, so say "about 412, plus" those:
 - a video or avatar with no `duration_seconds` of its own;
 - renders (timelines, motion graphics), agent work and research.
 
-- Ask once the plan is placed, when the person asks, gave a budget, or the drafts hold several
-  videos. Again only when the plan changes. Not before every run.
-- It's a guess: say "about". What was really charged is `credits: {charged: n}` in `run_status`
-  once the run settles.
+A person who asks the price before anything is placed: `plan` instead of `target`, each line one
+node as the text view writes it (no `id`), `times` how many of it. It's priced against this
+canvas as new takes, nothing placed; a link (`{@scene_1}`) is to a node on the canvas or another
+plan line, and what it leaves open (a linked text's length) is in `byUse`. Rows by node name a
+line by its `name`, else its place (`line 2`).
+
+```text
+estimate({canvas: "s_k3f9qm2t", plan: [
+  {line: '<image name="scene_1" tool="generate_image" model="gemini-nano-banana-3" prompt="…" aspect_ratio="9:16" />', times: 5},
+  {line: '<video tool="generate_video" model="gemini-omni-1.2-flash" prompt="…" start_image={@scene_1} duration_seconds={5} />'}]})
+→ {credits: <total>, nodes: 6, by: [{tool: "generate_image", nodes: 5, credits: <n>}, {tool: "generate_video", nodes: 1, credits: <n>}]}
+```
+
+- Ask once the plan is placed (or with `plan` before), and only when the person asks or gave a
+  budget. Again only when the plan changes. Not before every run.
+- It's a guess: say "about". The run's answers carry no credits; the person sees what was spent
+  in the app.
 - A big action still refuses once with its credits (`NEEDS_CONFIRM`), and a run with any `byUse`
   node needs credits left even when nothing in it is priced.
-- A budget the person gave is yours to keep: add up what was charged, and stop and ask before a
-  run that would pass it.
+- A budget the person gave is yours to keep: `estimate` before each costly step, and stop and ask
+  before a run that would pass it.
 
 ## Finding and looking
 
@@ -545,6 +564,9 @@ is a post. Your run of it never sends: it checks the draft, and a person sends i
   Planning, Assets, Edit, Publish…); one group per kind of thing inside a step (by source, by asset
   type, by scene).** Add a stage (a short plain name) before you put anything in it; add a step in
   the middle only when the work needs it, never a new canvas.
+- Add a stage or a group with `canvas_script` (`canvas.addStage(...)`, `canvas.addGroup(...)`): it
+  needs no anchor. A `canvas_edit` anchored on the canvas's last lines is stale as soon as someone
+  else adds a stage first (`references/edits.md`, Stages and groups).
 - A new canvas is empty: add a stage before the first node. A group goes inside a stage; a node
   goes in an existing group, or in no group: then it's in its stage's **Unsorted** (the first
   stage's when no stage is named), at the top of the column with no frame. `node_write`,
