@@ -1,8 +1,8 @@
 ---
 name: skills
-description: Finding and applying the skills DeepShorts and the person's team publish - Media style, Motion graphics, Brand guide, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
+description: Finding and applying the skills DeepShorts and the person's team publish - Media style, Motion graphics, Format, Brand guide, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "12"
+  version: "13"
 ---
 
 # Finding and applying skills
@@ -16,6 +16,7 @@ publish skills on the server. They are read only through the tools, never stored
 |---|---|---|
 | `media-style` | A look for images and video: a prompt template, a video prompt, guidance, reference images | `generate_image` and `generate_video` recipes (see `image`, `video`) |
 | `motion-graphics` | A look and motion language for graphics, with sample code | Code nodes (see `graphics`) |
+| `format` | A way of making one kind of video (its structure, steps, checks and the skills it brings in), shared by the flavors that tag it | The flavor that tags it |
 | `brand-guide` | A brand's colours, type, voice, logo and rules | Everything for that brand: script, visuals, graphics, captions |
 | `agent` | An agent with a fixed model and instructions | `agent_start` (see `agents`) |
 | `general` | Any other instructions, such as rules for captions (words per line, position, highlight) | Whatever it says |
@@ -91,6 +92,10 @@ as files: `skill_get` lists them in `files` (`references/{name}.graphic.tsx`), `
 as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation in `setup.json`). Such
 a graphic is **always copied** into a new graphic node, never placed (`graphics`, "A skill's
 graphic file").
+
+**Format.** Follow it as the method of the flavor that tags it: its structure, steps and checks,
+and load the skills it tags. Where it and the flavor differ, the flavor wins; the person's words
+win over both.
 
 **Brand guide.** Its colours, fonts, logo and voice win over your taste everywhere in the
 piece; its rules on claims and wording apply to the script. Place its logo from the Library as

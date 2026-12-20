@@ -2,7 +2,7 @@
 name: deepshorts
 description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (calendar_list, calendar_get, calendar_save, calendar_run; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "35"
+  version: "36"
 ---
 
 # DeepShorts Studio
@@ -221,7 +221,7 @@ skill_get({skill: "ev-price-breakdown"})                   → its text, tags wr
 skill_get({skill: "flat-finance", file: "references/palette.png"})
 ```
 
-Types: `media-style`, `motion-graphics`, `brand-guide`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
+Types: `media-style`, `motion-graphics`, `format`, `brand-guide`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
 of a name. Over MCP every `skill_get` sends the whole text, so read a skill once and keep it in
 view ("already loaded" and `reload` belong to DeepShorts' own agent only). A published skill is
 read as published; `draft: true` only when the person asks to test a draft.

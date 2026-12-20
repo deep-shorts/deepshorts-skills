@@ -1,8 +1,8 @@
 ---
 name: writing-skills
-description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (media-style, motion-graphics, brand-guide, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
+description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (media-style, motion-graphics, format, brand-guide, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "21"
+  version: "22"
 ---
 
 # Saving work as a skill
@@ -30,10 +30,14 @@ follows.
   |---|---|
   | A look they followed for images and video | `media-style` |
   | A motion graphic's look and motion | `motion-graphics` |
+  | A way of making one kind of video that several flavors share (structure, steps, checks), with no form or look of its own | `format` |
   | A brand's colours, type, voice and rules | `brand-guide` |
   | A helper agent with fixed instructions and a model | `agent` |
   | Any other instructions, such as rules for captions | `general` |
   | How one kind of video is made, with its look | `flavor` |
+
+  A `format` is worth it only when two or more flavors share the method; detail one flavor alone
+  uses stays in that flavor. A flavor tags its format like any skill.
 
 - **One skill or several is the person's call.** If they want a reel reusable, offer the split
   (a style, and a flavor that tags it); save only what they agree to, the style first.
@@ -100,7 +104,7 @@ type: motion-graphics
 | `name` | The skill's **slug**, its handle for agents: lowercase words joined by hyphens, up to 64 characters, unique; locked after the first publish. Leave it out and the server makes it from the title |
 | `title` | The skill's **name**, what people see: any words, up to 120 characters. Name the method, not the video |
 | `description` | What it is and when to use it, for someone who never saw this canvas (up to 1,024 characters): search and people choose by it |
-| `type` | One of the six; it can't move to or from `flavor` later |
+| `type` | One of the seven; it can't move to or from `flavor` later |
 
 The frontmatter is the one place these two words differ from the tools' answers: here `name` is
 the slug and `title` is the name people see (the Agent Skills file format); `skill_search`,
