@@ -53,10 +53,17 @@ Limits per model (durations, resolutions, references): `references/models.md`.
 - **`duration_seconds`**: Veo takes 4, 6 or 8 (only 8 with `reference_images`); Kling and Omni 3
   to 15 (an Omni edit keeps its clip's length, so leave it out); Seedance 2.0 4 to 15, Seedance
   2.5 4 to 30, MiniMax H3 4 to 15. B-roll
-  under a voice is usually 4 to 6 s a shot; plan the clip to the line it covers.
+  under a voice is usually 4 to 6 s a shot; plan the clip to the line it covers. With nothing
+  else to go by, 4 s.
 - **`generate_audio`**: on by default for Veo, Kling, Seedance and MiniMax H3. Set `generate_audio={false}`
   whenever a voice-over or music goes under it: the clip's own sound would fight it, and on Veo
-  it doubles the price.
+  it doubles the price. `gemini-omni-1.2-flash` has no such setting (it's refused): its clip
+  comes with a quiet track, so mute the clip in the editor.
+- **How long it takes:** a clip usually takes 1 to 3 minutes and sometimes up to 10 (Omni most of all);
+  start the clips together and keep working, and never promise the person a time.
+- **`start_image` must be opaque.** A cut-out with a see-through background (a mascot made with
+  `background="transparent"`) starts the clip on black and then jumps to a background the model
+  invents. Start from an opaque copy: the pose on its scene, or on a flat colour.
 - **`resolution`**: 720p is the default and enough for most reels; 1080p for a hero shot. A 4K
   video asks for consent (`NEEDS_CONFIRM`): ask the person with the cost first.
 - **`negative_prompt`** (Veo, Kling): what to keep out ("text, logos, extra people").

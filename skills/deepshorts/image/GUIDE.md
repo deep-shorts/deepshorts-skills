@@ -1,6 +1,6 @@
 ---
 name: image
-description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro, flux-3.1 and flux-3-klein, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
+description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-nano-banana-3 (the default), flux-3.1, gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro and flux-3-klein, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
 metadata:
   version: "8"
 ---
@@ -14,7 +14,7 @@ with `run` (read `canvas` first). It lands as an `image` node with a link, its s
 still.
 
 ```text
-  <image name="scene_1" tool="generate_image" model="gemini-3-pro-image" prompt="A young professional at a Mumbai café table, laptop open to a loan calculator, warm morning window light, 35mm, shallow depth of field" aspect_ratio="9:16" resolution="2K" reference_images={[@hero]} />
+  <image name="scene_1" tool="generate_image" model="gemini-nano-banana-3" prompt="A young professional at a Mumbai café table, laptop open to a loan calculator, warm morning window light, 35mm, shallow depth of field" aspect_ratio="9:16" resolution="2K" reference_images={[@hero]} />
 ```
 
 | Setting | Notes |
@@ -34,9 +34,10 @@ Every model's list: `references/models.md`.
 
 | Need | Model |
 |---|---|
-| The default: quality, legible text, product shots, many references | `gemini-3-pro-image` |
+| The default: any image, up to `4K`, up to 14 references; keeps a character, a face or a product the same across poses and edits; the only transparent background (stickers, cut-outs, logos) | `gemini-nano-banana-3` |
+| A look made from words alone (a drawn, painted or paper style), many takes: `mode="fast"` to try, `quality` for the kept set | `flux-3.1` |
+| The highest quality from Google: legible text, product shots, a style that must come from reference pictures and keeps missing on the default | `gemini-3-pro-image` |
 | Many quick drafts, `512` previews, very wide or tall banners (`4:1`, `1:8`) | `gemini-3.1-flash-image` |
-| The cheapest Google image, up to `4K`; a transparent background (stickers, cut-out products, logos) | `gemini-nano-banana-3` |
 | Fast everyday images from OpenAI | `gpt-image-2.6-flare` |
 | Precise edits to an image across several rounds | `gpt-image-2.6-sunburst` |
 | Text in the image | `gpt-image-2` |
@@ -56,7 +57,7 @@ Place every scene in one edit and run them together; scenes with no links betwee
 ```text
 canvas_edit({canvas: "s_k3f9qm2t", run: true, message: "Scene images 1 to 3", edits: [{
   old: '  <group name="Visuals" id="g_c8w3t5ma">',
-  new: '  <group name="Visuals" id="g_c8w3t5ma">\n    <image name="scene_1" tool="generate_image" model="gemini-3-pro-image" prompt="Wide shot of a Delhi showroom at dusk, one electric SUV under soft spotlights, reflections on a polished floor" aspect_ratio="9:16" reference_images={[@ev_ref]} />\n    <image name="scene_2" tool="generate_image" model="gemini-3-pro-image" prompt="Close-up over the shoulder: a hand holding a phone showing an EMI table, the total circled in red, café table, morning light" aspect_ratio="9:16" />\n    <image name="scene_3" tool="generate_image" model="gemini-3-pro-image" prompt="Top-down view of a family loading groceries into the same SUV in a housing society parking lot, late afternoon" aspect_ratio="9:16" reference_images={[@ev_ref]} />'}]})
+  new: '  <group name="Visuals" id="g_c8w3t5ma">\n    <image name="scene_1" tool="generate_image" model="gemini-nano-banana-3" prompt="Wide shot of a Delhi showroom at dusk, one electric SUV under soft spotlights, reflections on a polished floor" aspect_ratio="9:16" reference_images={[@ev_ref]} />\n    <image name="scene_2" tool="generate_image" model="gemini-nano-banana-3" prompt="Close-up over the shoulder: a hand holding a phone showing an EMI table, the total circled in red, café table, morning light" aspect_ratio="9:16" />\n    <image name="scene_3" tool="generate_image" model="gemini-nano-banana-3" prompt="Top-down view of a family loading groceries into the same SUV in a housing society parking lot, late afternoon" aspect_ratio="9:16" reference_images={[@ev_ref]} />'}]})
 → {applied: [...], run: {run: "rn_…", state: "running", etaSeconds: 30, checkAfterSeconds: 30, …}}
 ```
 
@@ -91,11 +92,19 @@ skill_search({type: "visual", query: "finance"}) → flat-finance
 skill_get({skill: "flat-finance"})                     → its Prompt template, Guidance, files
 ```
 
-1. Fill the style's prompt template: `{subject}` becomes this scene's subject; fill any other slot.
-2. Bring its reference images onto the canvas once (`node_write(fromUrl)` with each file's url,
-   in a References group) and link them from every scene's `reference_images`.
-3. Follow its guidance (palette, composition, model, what to avoid); vary framing within it.
-4. Name the style in the nodes' `context` or the edit's `message`, so later work can match it.
+1. **A style picture first:** fill the prompt template for the main subject (its look block word for
+   word, `{subject}` and any other slot filled) with the model its Tools part recommends. Show it to
+   the person and wait for their OK before making more.
+2. **Shots from it:** pass the approved style picture as `reference_images` and say what to take from
+   it ("the look: line, paint, palette, texture; not the subject, the layout or the place"). Give
+   every shot its own place and camera, so the reference's layout isn't copied.
+3. **A recurring character:** one fixed sentence (shape, clothes and their colours) pasted word for
+   word into every prompt; a character sheet, if the style has a template for one, linked too.
+4. If the style ships reference images, bring them onto the canvas once (`node_write(fromUrl)` with
+   each file's url, in a References group) and link them as its text says.
+5. Follow its guidance (palette, composition, what to avoid); a clip comes last, from an approved
+   shot, with the style's Video prompt (see `video`).
+6. Name the style in the nodes' `context` or the edit's `message`, so later work can match it.
 
 ## Other image recipes
 
