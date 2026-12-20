@@ -450,7 +450,7 @@ One call for a whole plan (stages, groups, drafts and their links) or for many s
 | A Library item, a text's content, frames, a search | Their own tools: a script can't (`library_use`, `node_write`) |
 
 On a new canvas: one script for the stages and groups, the texts and Library items into them, then
-one script for everything that links them. Log what you'll need next (`console.log(node.name, node.id)` comes back as `log`), not another
+one script for everything that links them. Log what you'll need next (`log(node.name, node.id)` comes back as `log`), not another
 `node_find`.
 
 A script is a short JavaScript. It runs once over the latest canvas (no network, no files, up to
@@ -481,8 +481,8 @@ run(canvas.find({ name: "scene_" }));
   `canvas.addGroup("Visuals", { stage })`, `stage` required). A script never makes a group on the
   fly: `canvas.add(kind, { group })` needs a group that is there; with `{ stage }` instead, or
   neither, the node goes in that stage's (or the first stage's) Unsorted. Details: `references/scripts.md`.
-- Plain statements, no function around them. `canvas`, `run`, `console.log` (comes back as
-  `log`) and `params` (what you passed as `params`, `{}` when nothing) are there; `fetch`,
+- Plain statements, no function around them. `canvas`, `run`, `log` (or `console.log`; what it prints comes back
+  as `log`) and `params` (what you passed as `params`, `{}` when nothing) are there; `fetch`,
   timers and `await` aren't.
 - A refusal names the line and the call: `[INVALID] Line 3: canvas.add: There's already a node
   called @scene_1: pick another name.` Nothing is changed; fix the script and send it again.
