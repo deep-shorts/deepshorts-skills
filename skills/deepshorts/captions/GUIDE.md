@@ -2,7 +2,7 @@
 name: captions
 description: Transcribing speech on a DeepShorts canvas (scribe_v2, whisper-1) - a voice's own captions (`captions` on its Audio recipe, read as `@voice.captions`), a Caption node's transcribe recipe for a video or a form's recording, the language setting for Hindi and other languages, the Caption node and its word timings, reading long transcripts, fixing names and numbers before they go on screen, a render's own captions (no transcription after a cut or an edit), word ids (stable across fixes and re-transcribing), and caption styles (a Library caption style graphic on a track, a segment's own style or variation, and writing a new caption style on `useSegment()`). Read before placing your first transcribe recipe, working with word timings or choosing how captions look.
 metadata:
-  version: "23"
+  version: "24"
   taggable: "true"
 ---
 
@@ -189,7 +189,7 @@ what job, and the better pick when one doesn't fit: the `typography` skill):
 
 Some styles play a small sound as they move (Typewriter, Decode, Keyword mark, Stack, Word pop, Roll). A caption track's volume is its styles' sound: 30% until set, 0 silent (`track.setVolume` on the Captions track); a style with no sound is silent whatever it is.
 
-A flavor or brand guide that names a caption style fixes it. A team's rules for captions (where they sit, a highlight colour) can be a General
+A flavor or brand kit that names a caption style fixes it. A team's rules for captions (where they sit, a highlight colour) can be a General
 skill (`skill_search({type: "general", query: "captions"})`).
 
 ### Picking a caption style graphic

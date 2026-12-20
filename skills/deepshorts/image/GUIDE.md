@@ -1,8 +1,8 @@
 ---
 name: image
-description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro, flux-3.1 and flux-3-klein, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Media style skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
+description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro, flux-3.1 and flux-3-klein, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
 metadata:
-  version: "7"
+  version: "8"
 ---
 
 # Images
@@ -81,13 +81,13 @@ Short words render well on `gemini-3-pro-image` and `gpt-image-2`; long sentence
 non-Latin scripts (Devanagari, Tamil) often come out wrong. Put any figure or sentence the viewer
 must read into a graphic or caption instead, and check what's in the image with `node_look`.
 
-## Applying a Media style
+## Applying a Visual skill
 
 When the person names a look ("flat finance", "our brand illustrations"), or images keep coming
 out generic, find a style (see `skills`):
 
 ```text
-skill_search({type: "media-style", query: "finance"}) → flat-finance
+skill_search({type: "visual", query: "finance"}) → flat-finance
 skill_get({skill: "flat-finance"})                     → its Prompt template, Guidance, files
 ```
 
