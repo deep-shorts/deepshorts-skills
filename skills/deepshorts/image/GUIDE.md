@@ -97,7 +97,9 @@ skill_get({skill: "flat-finance"})                     → its Prompt template, 
    the person and wait for their OK before making more.
 2. **Shots from it:** pass the approved style picture as `reference_images` and say what to take from
    it ("the look: line, paint, palette, texture; not the subject, the layout or the place"). Give
-   every shot its own place and camera, so the reference's layout isn't copied.
+   every shot its own place and camera, so the reference's layout isn't copied. A linked picture
+   still carries its layout: write where things sit into each shot's prompt, and when the style
+   picture already holds the shot's subject or place, link the character sheet alone.
 3. **A recurring character:** one fixed sentence (shape, clothes and their colours) pasted word for
    word into every prompt; a character sheet, if the style has a template for one, linked too.
 4. If the style ships reference images, bring them onto the canvas once (`node_write(fromUrl)` with
@@ -105,6 +107,13 @@ skill_get({skill: "flat-finance"})                     → its Prompt template, 
 5. Follow its guidance (palette, composition, what to avoid); a clip comes last, from an approved
    shot, with the style's Video prompt (see `video`).
 6. Name the style in the nodes' `context` or the edit's `message`, so later work can match it.
+
+## Editing an image
+
+There is no separate edit recipe: an edit is a `generate_image` with the picture to change as the
+only `reference_images` and a prompt saying what changes and what stays ("Keep the drawing
+exactly; change the background to cobalt"). A skill's or flavor's image-edit tag
+(`ds://tool/image-edit`) means this line, on the model it names.
 
 ## Other image recipes
 
