@@ -43,7 +43,7 @@ wait `checkAfterSeconds`, then `run_status`.
 
 A voice with `captions` on its recipe runs as one node with two jobs: its sound, then its words
 from that sound into the same version. It's **Creating** until both land; the sound plays (and
-`node_read` gives it) as soon as it lands. The run's answer lists it once, its credits the two
+`node_read` gives it) as soon as it lands. The run's answer lists it once; it costs the two
 together (speech by characters, the transcription by seconds).
 
 | You want | Do |

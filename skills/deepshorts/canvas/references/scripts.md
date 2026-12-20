@@ -76,7 +76,7 @@ jobs), `recipe` (the recipe in force, with the script's own changes), `note`, `u
 
 | Call | Does |
 |---|---|
-| `node.update({name?, recipe?, prompt?, settings?, note?})` | `recipe` replaces the recipe (inputs it doesn't name stay); `settings` alone merges, `null` removes a key |
+| `node.update({name?, recipe?, prompt?, settings?, inputs?, note?, schema?, outputs?})` | `recipe` replaces the recipe (inputs it doesn't name stay); `settings` alone merges, `null` removes a key; `inputs` relinks the fields it names (`{ start_image: still }`, a list for a list field, `null` clears one). Any other key is refused by name. Its line says only what changed |
 | `node.link(input, refs)` / `node.unlink(input)` | Sets or clears one input's links |
 | `node.move(group, {before?})` | Moves it to an existing group, last or before a node there; `node.move(stage)` (a stage handle) or `node.move(undefined, {stage})` to that stage's Unsorted |
 | `node.delete()` | Deletes it |

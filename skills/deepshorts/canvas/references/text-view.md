@@ -53,6 +53,7 @@ outputs.").
 | `preview` | The first ~120 characters of a text, JSON or caption node's content | No |
 | `fields` | An Input node's form fields, by name | No |
 | `state` | Read from the node's versions and jobs: draft (never run), pending (being made), ready, failed, cancelled. A failed or cancelled run leaves no version: the node keeps its last Ready one (`v`) and the reason is the node's (`reason`) | No |
+| `pending` | On a pending node, right after `state`: `queued` (waiting for room: the org's other jobs or a busy provider), `waiting` (for a node it uses), `making` (being made; `making 40%` when its progress is known). `node_read` answers it too. Left out of a line you copy into `canvas_edit`, or kept: it is read only and never matched | No |
 | `v` | The current version (the newest Ready one); absent when none is Ready | No |
 | `flags` | input-changed, not-run, removed-from-library | No |
 | `reason` | A failed node's reason, shortened | No |
