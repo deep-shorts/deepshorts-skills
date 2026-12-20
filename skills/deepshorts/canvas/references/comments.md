@@ -1,12 +1,12 @@
 # Comments, in full
 
-Part of the `canvas` skill. A comment is a person's note on a whole node: what to change, said where
-it belongs. People leave them on the board while they review; you read them, make the change and
+Part of the `canvas` skill. A comment is a person's note on a whole node, or on one clip or scene of
+a timeline: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
-comment_list({canvas, status?, node?, cursor?})   → {threads: [{id, node: {id, name, deleted}, status, first, by, replies, made_on, now}], cursor?}
-comment_read({canvas, thread})                    → {id, status, node: {id, name, deleted, line, made_on, now}, messages: [{id, kind, text, by, at}], next}
+comment_list({canvas, status?, node?, cursor?})   → {threads: [{id, node: {id, name, deleted}, status, first, by, replies, made_on, now, item?}], cursor?}
+comment_read({canvas, thread})                    → {id, status, node: {id, name, deleted, line, made_on, now}, item?, messages: [{id, kind, text, by, at}], next}
 comment_reply({canvas, thread, text})             → {id, thread, status}
 comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
 ```
@@ -26,8 +26,9 @@ comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
    the node's line, and `made_on` beside `now`: the version the person was looking at and the
    version it is now. If `now` is newer, check what the node shows now: the comment may already
    be done, or the node may have moved on.
-2. Read what it points at with `node_read` (`next` says how), then make the change with the tools
-   that fit: `canvas_edit`, `node_write`, `run`.
+2. Read what it points at as `next` says (`node_read` for a node, `doc_print` for a timeline's
+   part), then make the change with the tools that fit: `canvas_edit`, `node_write`, `run`,
+   `doc_edit` for a timeline.
 3. Close it: `comment_resolve` with a `reply` naming what changed and the version it made:
    `comment_resolve({canvas, thread, reply: "Done: @hero v4, logo smaller"})`. One call adds the
    reply and resolves.
@@ -48,6 +49,21 @@ comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
   was deleted keeps its threads (`deleted: true`, no line): read and answer them, and say in the
   reply that the node is gone if that is the point.
 - Text can name other nodes as `[@name](ds://node/n_…)` tags: node ids are in them.
+
+## A comment on a clip or a scene
+
+On a Timeline node a comment can sit on one part: `item: {kind: clip | scene, id, name, gone}`.
+
+- `id` is the item's id in the timeline, as `doc_print` prints it and `doc_edit` takes it.
+- `name` is the clip's name or the scene's place now ("scene 3"); the comment follows the part
+  when it moves.
+- `next` is `doc_print` narrowed to it: `scene="…"` for a scene or a clip in one, `from`/`to`
+  seconds for a clip on a lane outside the scenes (captions, music, an overlay).
+- `gone: true`: the part is no longer in the timeline (deleted, merged, the cut made again);
+  `name` is what it was called. Read the comment as one on the whole timeline; if what it asked
+  for can't be done any more, say so in the reply.
+- The comment lives beside the timeline, never in it: `doc_print` doesn't show it, and your edits
+  never move or delete it.
 
 ## Refusals
 
