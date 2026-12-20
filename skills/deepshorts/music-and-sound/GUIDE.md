@@ -20,7 +20,7 @@ library_use({canvas: "s_k3f9qm2t", pick: {type: "music", query: "calm"}, name: "
 ```
 
 A line has a track's `description` (genre, instruments, mood, where it fits) and `tags`; pick by
-them, then place it. For a track you will cut to, `library_get` gives its tempo and sections first
+them, then place it. For a track you will cut to, `library_get` gives its tempo and sections first (older beats show `parts` and `hits`)
 (`music`, "A track's beats"). The filters `set`, `use` and `vocals` narrow music.
 
 Generate when nothing fits, or when the flavor asks for a fresh bed.
@@ -82,8 +82,8 @@ the track: its beats are what you plan from (`music`, "A track's beats").
 5. **Two or three whole-screen hits in a video**, on the track's `jumps`: the product, the number,
    the logo. No jump in the stretch you play: the start of a bar, best where a `full` section begins.
 6. **Under a voice, the voice leads.** Scenes and graphics go on the words (`editor`); beats only
-   place what the words don't. Put a voice line where the music is quiet: `sound.quiet`, or the
-   curve by window (`music`, "A track's beats").
+   place what the words don't. Put a voice line where the curve is low: read it by window
+   (`music`, "A track's beats").
 7. **Read `beats.times` before you cut**, not only `firstBars` (`music`).
 
 A track with no steady beat still has its sections and jumps: `music` says what to do then.
