@@ -2,7 +2,7 @@
 name: graphics
 description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit with its six operations, doc_check, a render; never node_write for its content), a skill's graphic file, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
-  version: "34"
+  version: "35"
   taggable: "true"
 ---
 
@@ -75,6 +75,8 @@ A card names each layer and its kind; what it takes comes from the kind, the sam
 | `box` | A shape or group the code draws: a band, a mark, a caret, a point, a beam, a card | `box` (`fill`, `borderWidth`, `borderColor`, `borderStyle`, `radius`, `shadow`, `padding`, `opacity`), `typography` when it draws words (its `color` is theirs), `offset`, `scale`, `rotation`, `hidden` |
 | `list` | Rows (`useList`): the words that change, steps, items | `items` (its rows), `box`, `offset`, `scale`, `rotation`, `hidden`; the rows' type is the `typography` of the layer that draws them (Word swap's `Ending`, Pull in's `Place`) |
 | `media` | A picture or a video (`Media`) | Its file (`src`), `fit`, `trimStart`, `trimEnd`, speed (`rate`), volume (`gain`), `offset`, `scale`, `rotation`, `hidden` |
+
+**A font tag's settings are used as given.** When a skill tags a font (`ds://font/Inter#headline`), set that family, weight, size and spacing on the text layer's `typography` (`fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`) from its `setup.json` entry; a field the entry leaves out keeps the graphic's own.
 
 **A colour of anything a graphic draws is an element, never an input**: a band, mark, caret or
 point is a box layer's fill (`set={{ Band: { box: { fill: "#433DF3" } } }}`), a word's colour its
