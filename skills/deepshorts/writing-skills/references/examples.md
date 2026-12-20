@@ -110,7 +110,7 @@ export const StatCard = ({ target }) => {
 ```
 ````
 
-## Brand kit
+## Brand kits
 
 The brand's rules in numbers and words: colours (hex), fonts, the logo and where it goes, the
 voice (how it talks, words it never uses), claims it can and can't make, caption rules. Tag the
@@ -121,7 +121,7 @@ brand's Library items (logo, end card) once the person has added them to the Lib
 name: example-brand
 title: Example Brand brand
 description: Example Brand's colours, type, logo and voice for every reel. Use for any Example Brand video.
-type: brand-kit
+type: brand-kits
 ---
 
 # Example Brand brand

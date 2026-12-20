@@ -221,7 +221,7 @@ skill_get({skill: "ev-price-breakdown"})                   → its text, tags wr
 skill_get({skill: "flat-finance", file: "references/palette.png"})
 ```
 
-Types: `writing`, `visual`, `motion-graphics`, `sound`, `editing`, `format`, `brand-kit`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
+Types: `writing`, `visual`, `motion-graphics`, `sound`, `editing`, `format`, `brand-kits`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
 of a name. Over MCP every `skill_get` sends the whole text, so read a skill once and keep it in
 view ("already loaded" and `reload` belong to DeepShorts' own agent only). A published skill is
 read as published; `draft: true` only when the person asks to test a draft.

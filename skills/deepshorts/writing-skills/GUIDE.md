@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kit, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
+description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
   version: "23"
 ---
@@ -34,7 +34,7 @@ follows.
   | Voice direction, music or sound effect choices, levels | `sound` |
   | Pace, cuts, transitions and timing on the timeline | `editing` |
   | A way of making one kind of video that several flavors share (structure, steps, checks), with no form or look of its own | `format` |
-  | A brand's colours, type, voice and rules | `brand-kit` |
+  | A brand's colours, type, voice and rules | `brand-kits` |
   | A helper agent with fixed instructions and a model | `agent` |
   | Any other instructions, such as rules for captions | `general` |
   | How one kind of video is made, with its look | `flavor` |

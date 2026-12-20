@@ -1,6 +1,6 @@
 ---
 name: skills
-description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kit, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
+description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
   version: "14"
 ---
@@ -20,7 +20,7 @@ publish skills on the server. They are read only through the tools, never stored
 | `sound` | How it sounds: voice direction, music choice, sound effects, levels | Speech, music and sound effect nodes (see `speech`, `music-and-sound`) |
 | `editing` | How the pieces fit: pace, cuts, transitions, timing, cutting on the beat, when captions show | The timeline (see `editor`); nothing new is made |
 | `format` | A way of making one kind of video (its structure, steps, checks and the skills it brings in), shared by the flavors that tag it | The flavor that tags it |
-| `brand-kit` | Whose video it is: a brand's colours, type, voice, logo, and words or claims to avoid | Everything for that brand: script, visuals, graphics, captions |
+| `brand-kits` | Whose video it is: a brand's colours, type, voice, logo, and words or claims to avoid | Everything for that brand: script, visuals, graphics, captions |
 | `agent` | An agent with a fixed model and instructions | `agent_start` (see `agents`) |
 | `general` | Any other instructions, such as rules for captions (words per line, position, highlight) | Whatever it says |
 | `flavor` | How one kind of video is made (see `flavors`) | The whole canvas |
@@ -109,7 +109,7 @@ transitions and when captions show. It never asks for new media.
 and load the skills it tags. Where it and the flavor differ, the flavor wins; the person's words
 win over both.
 
-**Brand kit.** Its colours, fonts, logo and voice win over your taste everywhere in the
+**Brand kits.** A kit's colours, fonts, logo and voice win over your taste everywhere in the
 piece; its rules on claims and wording apply to the script. Place its logo from the Library as
 the kit tags it.
 
