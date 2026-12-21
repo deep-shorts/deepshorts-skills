@@ -419,8 +419,12 @@ estimate({canvas: "s_k3f9qm2t", plan: [
     exit) or `changed: true` (what your own last edit
     touched). A graphic takes `atMs` or `count`. Beside the sheet, `notes` names a moment that
     looks black or blank and text that's hard to read on what's behind it. A drawn look costs a
-    little, so look where `doc_check` points or at what you changed, not at every frame. Ask for
-    3 or 4 moments when you need to read small text; one moment for detail.
+    little, so look where `doc_check` points or at what you changed, not at every frame.
+  - **Close up**: look at the whole frame first, then again with `area: "x,y,w,h"` (in the
+    video's pixels) on what needs checking: a fine edge, small words, Hindi. It is cut at full
+    size and drawn up to 3 times bigger, the same box at every moment, on a timeline, a graphic,
+    a video, an image or a render. Many moments make every cell small: when a detail isn't
+    clear, look again with one or two moments and an `area`, not up to 8 at once.
   - **A video** gives 4 frames evenly by default, or `count`, or `atMs` (not both), at any size
     and length (`LIMIT`: its frames took too long to find; ask for one moment at a time). **An
     image**: its still. Both are free.
@@ -436,6 +440,7 @@ estimate({canvas: "s_k3f9qm2t", plan: [
 ```text
 node_look({canvas, node: "n_eeeeeeee", around: "item_title"})          → frames, notes + the sheet
 node_look({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [500, 6000, 12000]})
+node_look({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [6000], area: "60,1500,420,200"})
 ```
 
 ## Bulk changes: canvas_script

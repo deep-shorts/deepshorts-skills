@@ -167,7 +167,10 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
    `doc_check` lists them all. It lists what it changed in `changed`, a line each.
 7. **Look at it** before you render: `node_look({canvas, node})` draws the Live graphic as it is
    now, unsaved edits too (`atMs` for the moments that matter: each step's last frame, where text
-   is longest). A drawn look is charged a little; a render's frames are free.
+   is longest). A drawn look is charged a little; a render's frames are free. Look at the whole
+   frame first, then with `area: "x,y,w,h"` (the graphic's pixels) on what needs checking: a
+   fine edge, small words, Hindi; it is cut at full size and drawn up to 3 times bigger. When a
+   detail isn't clear, look again with one or two moments and an `area`, not 8 at once.
 8. **Render it** (`run` it, see "Looking and rendering"): that makes the node's
    next version with its compiled graphic (refused while errors remain).
 
