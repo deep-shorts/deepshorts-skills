@@ -2,7 +2,7 @@
 name: skills
 description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Design systems, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "16"
+  version: "17"
 ---
 
 # Finding and applying skills
@@ -15,8 +15,8 @@ publish skills on the server. They are read only through the tools, never stored
 | Type | Holds | Applied to |
 |---|---|---|
 | `writing` | What the video says: research, scripts, hooks, story shapes, titles; reads fine as plain text | The script and every word on screen or spoken |
-| `visual` | A look an image or video model draws: a prompt template, a video prompt, guidance, reference images | `generate_image` and `generate_video` recipes (see `image`, `video`) |
-| `motion-graphics` | A look and motion language for coded graphics, with sample code | Code nodes (see `graphics`) |
+| `visual` | A look an image or video model draws: a prompt template, a video prompt, guidance, the models it suits (Tools); rarely a reference swatch | `generate_image` and `generate_video` recipes (see `image`, `video`) |
+| `motion-graphics` | A look and motion language for coded graphics: colour and font roles with a theme, helpers, an example graphic | Code nodes (see `graphics`) |
 | `sound` | How it sounds: voice direction, music choice, sound effects, levels | Speech, music and sound effect nodes (see `speech`, `music-and-sound`) |
 | `editing` | How the pieces fit: pace, cuts, transitions, timing, cutting on the beat, when captions show | The timeline (see `editor`); nothing new is made |
 | `format` | A way of making one kind of video (its structure, steps, checks and the skills it brings in), shared by the flavors that tag it | The flavor that tags it |
@@ -89,14 +89,17 @@ without an installed copy, or when the server's `skillsVersion` is newer).
 **Writing.** Follow its principles and checks when you write the script and any words in the
 piece; its voice is the one you write in.
 
-**Visual.** Fill its prompt template (`{subject}` and any other slot) for each image; bring
-its reference images onto the canvas once (`node_write(fromUrl)` with each file's url) and link
+**Visual.** Fill its prompt template (`{subject}` and any other slot) for each image, with the
+model its Tools part recommends; a style picture comes first and, once approved, is the reference
+(see `image`). Bring any reference images it ships onto the canvas once (`node_write(fromUrl)` with each file's url) and link
 them from `reference_images`; follow its guidance; vary the framing within it. For video, use
 its Video prompt and guidance on `generate_video`, starting from the approved still (see `video`).
 
 **Motion graphics.** Follow its instructions (type, palette, easing, pacing); adapt its sample
 code to your content, it's reference, not a graphic to paste; write the reel's `style_ref`
-graphic from it first. Every rule in `graphics` and `graphics-code` still applies. A skill may ship its own graphics
+graphic from it first. Every rule in `graphics` and `graphics-code` still applies. Set its theme once
+(`<Theme theme={THEMES.…}>`, or a brand kit's colours and fonts mapped as its Theme section says)
+and import its helpers; never restyle by changing a constant they export. A skill may ship its own graphics
 as files: `skill_get` lists them in `files` (`references/{name}.graphic.tsx`), `file` gives one's card (`code: true` its source), and its page tags them
 as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation in `setup.json`). Such
 a graphic is **always copied** into a new graphic node, never placed (`graphics`, "A skill's
@@ -119,7 +122,8 @@ values (colours, fonts, logo) over it.
 
 **Design systems.** Its colours, type scale, spacing, parts and motion are the look: use them
 for pictures and graphics instead of inventing your own. If it ships helpers, import them in
-graphics as `graphics` says (*A skill's helpers*). A brand kit's values win over the system's.
+graphics as `graphics` says (*A skill's helpers*). A brand kit's values win over the system's;
+they go in through the helpers' theme or props.
 
 **Agent.** Start it by its slug: `agent_start({canvas, agent: "<slug>", task, inputs})`.
 

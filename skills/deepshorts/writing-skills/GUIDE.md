@@ -1,8 +1,8 @@
 ---
 name: writing-skills
-description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, design-systems, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type, a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
+description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, design-systems, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type (for every type tags not prose, no sources file, no prices, samples and a cover; references/visual.md; references/motion-graphics.md for a theme and helpers), a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "25"
+  version: "26"
 ---
 
 # Saving work as a skill
@@ -90,6 +90,29 @@ checkpoint.
   or becomes a slot or an input.
 - With only one example you can't tell its rules from its accidents: ask what they liked.
 
+## What to write
+
+**Every type**
+
+- **Tags, not prose.** Point at what the skill uses with our tags: a tool with its model in
+  `setup`, built-in and team skills, references (*Tags in the text*, below). Generic tool facts
+  (speed, lengths, settings, prices) live in the built-in guides: never repeat them.
+- **No prices or credit figures.**
+- **No sources file** (no `sources.md` in `references/`). Research and sources stay outside the skill.
+- **Samples and the cover** are the person's: they add them in the skill editor, not with
+  `skill_save`. Pictures or videos, each at most 1,500,000 bytes, up to four; one is marked the
+  cover. Tell the person what would make good ones: the cover, and clips showing different subjects
+  and themes. A video's card still is its first frame, so a look that opens on an empty frame takes
+  a still picture as its cover (rendered at its strongest frame) and its clips as the other samples.
+
+**By type.** Each type has its own rules; Visual's are for Visual only.
+
+| Type | Read |
+|---|---|
+| `visual` | `references/visual.md`: the look, the model choice, no checks, no reference scenes |
+| `motion-graphics` | `references/motion-graphics.md`: the page order, the theme, the helpers file, the test before it ships |
+| Every other type | `references/examples.md` |
+
 ## The text
 
 One Markdown text: YAML frontmatter, then the body, up to 60,000 characters.
@@ -161,8 +184,7 @@ its settings (`weight`, `size`, `line_height`, `letter_spacing`) in `setup.json`
 Only a family from DeepShorts' font list can be saved; skills and flavors only, not chat.
 
 Reference files and scripts go with the save (Files it ships, below); samples, a flavor's model and
-its Allow edit marks are the person's, in the editor. What to write per
-type, with full examples: `references/examples.md`.
+its Allow edit marks are the person's, in the editor.
 
 A flavor's page holds only what's its own: the rules every run shares (the person's message
 and the form first, their instructions over the page's defaults, the plan in one line, the Input
@@ -214,6 +236,7 @@ skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n�
 | A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a JPEG, PNG, WebP, MP4, MOV, WebM, MP3, WAV or M4A on the person's computer (`upload_media` on any of their canvases, as in `canvas`) |
 | A script | `scripts/{name}.canvas.js` or `.timeline.js` | `content` |
 | A motion graphic | `references/{name}.graphic.tsx` (200 KB) | `content` |
+| A look's helpers (Motion graphics, Design systems), one at most | `references/{slug}.helpers.tsx` (64 KB) | `content` |
 
 Up to 20 files, lower-case paths, no folders under `scripts/`. **A file that can't be taken is in the
 answer's `rejected`, with the reason, and the rest is saved**: send that file again alone, with the
@@ -278,6 +301,8 @@ graphic's source with its card as a header comment (`graphics-code`, its skill g
 - The save compiles each file; a header that doesn't match the code (a layer it names or misses),
   a code error or a chip setting the graphic doesn't take is a problem to fix before publishing.
 - On a flavor a graphic tag only points: no variation.
+- A graphic file can't import its own skill's helpers: keep it standalone
+  (`references/motion-graphics.md`, *The skill's own example graphic*).
 
 ## Saving
 
