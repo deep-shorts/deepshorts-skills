@@ -213,9 +213,10 @@ function render({ video, kit, log }) {
 
 - **`v.beats` can be `null`: check it.** The song has no steady beat under that clip, or its
   beats were never found (`node_read` on the song says which, in `outputs.beats`). With no steady beat, cut on the
-  song's `parts` and `hits` instead: `kit.node('music').beats` holds them in **seconds from the
-  start of the file**, so on a clip placed at 0 with no trim a part's `from` is `from * 1000`
-  ms. Never make up beat times from a tempo.
+  song's sections and jumps instead: `kit.node('music').beats.sound.sections` (`{from, to, level}`) and
+  `.sound.jumps` (older beats have no `sound`: read `parts` and `hits`; both names work on newer
+  beats too). They are in **seconds from the start of the file**, so on a clip placed at 0 with
+  no trim a section's `from` is `from * 1000` ms. Never make up beat times from a tempo.
 - **The clip** is what `v.music.insert()` or `v.music()` answered, or a song already on the
   timeline, `v.select({ track: 'Music' })`.
 - **Start later in the song** (at its full part, past a long intro) with `trim`, the ms of the file
