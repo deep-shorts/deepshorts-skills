@@ -138,7 +138,7 @@ the end of the canvas while others work on it.
 canvas_script({canvas: "s_k3f9qm2t", source: `
 canvas.addStage("Audio");
 canvas.addGroup("Music", { stage: "Audio" });
-canvas.add("audio", { group: "Music", name: "music", recipe: { tool: "generate_music", model: "music_v2", prompt: "Calm lo-fi piano", settings: { length_ms: 30000 } } });
+canvas.add("audio", { group: "Music", name: "music", recipe: { tool: "generate_music", model: "music_v2_5", prompt: "Calm lo-fi piano", settings: { length_ms: 30000 } } });
 `})
 → applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
 ```
@@ -159,7 +159,7 @@ Add a stage after an existing stage. `</stage>` appears once per stage, so ancho
 
 ```text
 edits: [{old: '<stage name="Publish" id="st_q9v4b6ne">',
-         new: '<stage name="Audio">\n  <group name="Music">\n    <audio name="music" tool="generate_music" model="music_v2" prompt="Calm lo-fi piano, slow, no vocals, gentle fade at the end" length_ms={30000} />\n  </group>\n</stage>\n<stage name="Publish" id="st_q9v4b6ne">'}]
+         new: '<stage name="Audio">\n  <group name="Music">\n    <audio name="music" tool="generate_music" model="music_v2_5" prompt="Calm lo-fi piano, slow, no vocals, gentle fade at the end" length_ms={30000} />\n  </group>\n</stage>\n<stage name="Publish" id="st_q9v4b6ne">'}]
 → applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
 ```
 

@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.107. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.108. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -316,7 +316,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `generate_video` | Video | gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini, seedance-2.5, minimax-h3 |
 | `generate_avatar` | Video | kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v |
 | `generate_speech` | Audio | eleven_v4, eleven_v4_turbo, sonic-3.6, bulbul:v4-flash, gemini-3.8-flash-tts |
-| `generate_music` | Audio | music_v2 |
+| `generate_music` | Audio | music_v2_5, music_v2 |
 | `generate_sound` | Audio | elevenlabs-sound-effects |
 | `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v2, whisper-1 |
 | `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale |
