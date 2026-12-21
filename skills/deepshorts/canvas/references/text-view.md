@@ -124,7 +124,7 @@ recipe.
 | `generate_image` | `<image name="scene_1" tool="generate_image" model="gemini-3-pro-image" prompt="…" aspect_ratio="9:16" resolution="2K" reference_images={[@hero]} />` |
 | `generate_video` | `<video name="scene_1_clip" tool="generate_video" model="veo-3.1-fast" prompt="…" start_image={@scene_1} aspect_ratio="9:16" duration_seconds={6} generate_audio={false} />` |
 | `generate_avatar` | `<video name="presenter" tool="generate_avatar" model="kling-avatar-v2" start_image={@face} audio={@voiceover} mode="std" />` |
-| `generate_speech` | `<audio name="voiceover" tool="generate_speech" model="eleven_v3" voices={[{voice_id: @narrator, text: @script}]} language="hi" captions={{ model: "scribe_v2", language: "hi" }} />` (`captions` when its words are needed) |
+| `generate_speech` | `<audio name="voiceover" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: @script}]} language="hi" captions={{ model: "scribe_v2", language: "hi" }} />` (`captions` when its words are needed) |
 | `generate_music` | `<audio name="music" tool="generate_music" model="music_v2" prompt="…" length_ms={30000} />` |
 | `generate_sound` | `<audio name="whoosh" tool="generate_sound" model="elevenlabs-sound-effects" prompt="…" length_ms={1200} />` |
 | `transcribe` | `<caption name="talk_words" tool="transcribe" model="scribe_v2" url={@inputs.video} language="hi" />` (words with no Audio node of their own: a video, a form's recording) |

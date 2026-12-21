@@ -18,7 +18,7 @@ beside its captions and beats, never a node of its own. A photo-real talking ava
 | No lip sync any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["lipsync"]})`: the sound stays, later sounds come without it |
 
 ```text
-  <audio name="narration" tool="generate_speech" model="eleven_v3" voices={[{voice_id: @narrator, text: @script}]} language="hi" lipsync={{ model: "rhubarb" }} />
+  <audio name="narration" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: @script}]} language="hi" lipsync={{ model: "rhubarb" }} />
 ```
 
 - Only an Audio node takes it. On any other node it is refused: "Lip sync goes on an Audio node."
