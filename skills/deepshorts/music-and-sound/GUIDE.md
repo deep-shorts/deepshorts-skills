@@ -20,7 +20,7 @@ library_use({canvas: "s_k3f9qm2t", pick: {type: "music", query: "calm"}, name: "
 ```
 
 A line has a track's `description` (genre, instruments, mood, where it fits) and `tags`; pick by
-them, then place it. For a track you will cut to, `library_get` gives its tempo and parts first
+them, then place it. For a track you will cut to, `library_get` gives its tempo and sections first (older beats show `parts` and `hits`)
 (`music`, "A track's beats"). The filters `set`, `use` and `vocals` narrow music.
 
 Generate when nothing fits, or when the flavor asks for a fresh bed.
@@ -71,20 +71,24 @@ A montage, a launch film or pictures cut to a track follow the music, not a voic
 the track: its beats are what you plan from (`music`, "A track's beats").
 
 1. **Music first, then the scenes in bars.** Choose the track and get its beats before you plan a
-   scene. Then give each scene its length in bars ("scene 3: 2 bars"), slow shots in a `quiet`
-   part and fast ones in a `full` part. Only then cut: a timeline script places the song and cuts
+   scene, and play a stretch inside its `steady` (an intro often has no beat). Then give each scene its length in bars ("scene 3: 2 bars"), slow shots in a `quiet`
+   section and fast ones in a `full` one. Only then cut: a timeline script places the song and cuts
    on its beats (`editor`, `references/scripts.md`, "Cutting on the music's beats").
 2. **Cut on a beat, change the layout on a bar.** Not on every beat: that looks cheap.
 3. **A move starts 40 to 190 ms early, so it lands on the beat.** A hard cut sits on the beat
    itself. A graphic does this from the beats it reads (`graphics-code`, "Moving on the music's
    beats").
 4. **A word to read stays at least one beat.**
-5. **Two or three whole-screen hits in a video**, on the track's `hits`: the product, the number,
-   the logo. No hit in the stretch you play: the start of a bar, best where a `full` part begins.
+5. **Two or three whole-screen hits in a video**, on the track's `jumps`: the product, the number,
+   the logo. No jump in the stretch you play: the start of a bar, best where a `full` section begins.
 6. **Under a voice, the voice leads.** Scenes and graphics go on the words (`editor`); beats only
-   place what the words don't.
+   place what the words don't. Put a voice line where the curve is low: read it by window
+   (`music`, "A track's beats").
+7. **Read `beats.times` before you cut**, not only `firstBars` (`music`).
+8. **A graphic that follows the music reads both**: the beats for its pulses, the sound for its
+   energy between them and where there is no beat (`graphics-code`, `useBeats()` and `useSound()`).
 
-A track with no steady beat still has its parts and hits: `music` says what to do then.
+A track with no steady beat still has its sections and jumps: `music` says what to do then.
 
 ## Mixing
 

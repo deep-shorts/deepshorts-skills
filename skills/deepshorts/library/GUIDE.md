@@ -131,15 +131,20 @@ search for its name to find its `id`.
 
 ### A track's beats
 
-A track or sound whose beats are known answers `library_get` with `beats` in a few lines: `bpm`
-and `perBar`, `steady` (the stretches with a steady beat), `firstBars`, `parts` (quiet, middle or
-full), `hits` and `count` (how many beats). Nothing steady: `bpm: null`, `steady: []`, and a
-`note`. Read it before you place a song you will cut a video to. Every beat is `library_view`'s:
+A track or sound whose beats are known answers `library_get` with `beats`, the grid in a few
+lines: `bpm` and `perBar`, `steady` (the stretches with a steady beat), `firstBars` and `count`
+(how many beats). Nothing steady: `bpm: null`, `steady: []`, and a `note`. Beside it, `sound`
+says what the sound is like: `lufs` and `peak`, its `sections` (quiet, middle or full, and
+whether one climbs or falls), where it `jumps` and `drops`, its `quiet` stretches, and a short
+sound effect's `hit`. Older beats have `parts` and `hits` in `beats` instead, and no `sound`,
+until they are found again. Read it before you place a song you will cut a video to:
 
 ```text
-library_view({item: "li_b2q9w4ze"})
-→ {id: "li_b2q9w4ze", type: "music", name: "Calm piano", beats: {bpm: 120.0, perBar: 4, sure: 0.93, steady: [[0.0, 15.509]], times: [0.0, 0.5, 1.0, …], bars: [0, 4, 8, …], parts: […], hits: […]}}
+library_get({item: "li_b2q9w4ze"})
+→ {id: "li_b2q9w4ze", type: "music", name: "Calm piano", …, beats: {bpm: 120.0, perBar: 4, steady: [[0.0, 15.509]], firstBars: [0.0, 2.0, 4.0, 6.0], count: 31}, sound: {lufs: -16.2, peak: -1.1, sections: [{from: 0.0, to: 8.0, level: "quiet", moves: "climbs"}, {from: 8.0, to: 15.6, level: "full"}], jumps: [8.0], drops: [], quiet: []}}
 ```
+
+Every beat is `library_view`'s (`times`, `bars`, and the whole `sound` with its curve).
 
 `bars` are places in `times`. Once the track is placed, `@music.beats.times` links every beat with
 no read (`canvas`, "A sound's beats"; `music`). A view of a track with no beats is refused.

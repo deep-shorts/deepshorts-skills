@@ -343,17 +343,17 @@ beats"). They are found from the sound, into the same version, as a voice's capt
 
 | You want | Do |
 |---|---|
-| A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Every later sound of that node brings new ones |
-| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. Only the finding is charged; about 15 seconds |
+| A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Later sounds of that node bring new ones |
+| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. About 15 seconds |
 | Its beats failed (the sound landed) | The same `run` again finds them into that version |
-| To read them | `node_read`: `outputs.beats`, the map in a few lines (`bpm`, `perBar`, `steady`, `firstBars`, `parts`, `hits`, `count`). A Library track's are in `library_get` before you place it; every beat is `library_view`'s |
+| To read them | `node_read`: `outputs.beats` (the grid) and `outputs.sound` (`sections`, `jumps`, `drops`, `quiet`, `hit`); `from`/`to` add the loudness curve. Also in `library_get`; every beat is `library_view`'s |
 | No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["beats"]})`: the sound stays, later sounds come without them |
 
 - **Links:** `@music.beats` is the whole map and `@music.beats.times` every beat, in seconds from
   the start of the file; the rest by name: `.bars` (which of `times` start a bar,
-  counted from 0: places, not seconds; a script's and a graphic's `bars` are times), `.bpm`, `.perBar`,
-  `.steady`, `.parts`, `.hits`, `.sure`. In a prompt, `{@music.beats.bpm}`. A run that reads them
-  waits for them; with none it is refused: "@music has no beats yet: generate its beats, then run
+  from 0: places, not seconds; a script's and a graphic's `bars` are times), `.bpm`, `.perBar`,
+  `.steady`, `.sound.sections`, `.sound.jumps`, `.sound.curve`, `.sure` (`.parts`, `.hits` still work). In a prompt, `{@music.beats.bpm}`. A run that reads them
+  waits; with none it is refused: "@music has no beats yet: generate its beats, then run
   this again."
 - A sound with no steady beat still lands Ready, and a link to its tempo is refused:
   "@music.beats.bpm has no value: @music has no steady beat."
