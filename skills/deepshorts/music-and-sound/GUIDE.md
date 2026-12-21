@@ -71,7 +71,7 @@ A montage, a launch film or pictures cut to a track follow the music, not a voic
 the track: its beats are what you plan from (`music`, "A track's beats").
 
 1. **Music first, then the scenes in bars.** Choose the track and get its beats before you plan a
-   scene. Then give each scene its length in bars ("scene 3: 2 bars"), slow shots in a `quiet`
+   scene, and play a stretch inside its `steady` (an intro often has no beat). Then give each scene its length in bars ("scene 3: 2 bars"), slow shots in a `quiet`
    section and fast ones in a `full` one. Only then cut: a timeline script places the song and cuts
    on its beats (`editor`, `references/scripts.md`, "Cutting on the music's beats").
 2. **Cut on a beat, change the layout on a bar.** Not on every beat: that looks cheap.
@@ -85,6 +85,8 @@ the track: its beats are what you plan from (`music`, "A track's beats").
    place what the words don't. Put a voice line where the curve is low: read it by window
    (`music`, "A track's beats").
 7. **Read `beats.times` before you cut**, not only `firstBars` (`music`).
+8. **A graphic that follows the music reads both**: the beats for its pulses, the sound for its
+   energy between them and where there is no beat (`graphics-code`, `useBeats()` and `useSound()`).
 
 A track with no steady beat still has its sections and jumps: `music` says what to do then.
 

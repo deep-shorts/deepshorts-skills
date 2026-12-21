@@ -33,7 +33,7 @@ see `skills`) and follow it.
 | **Card** | What a Library graphic says about itself: how it is driven, its inputs, its layers |
 | **Look** | A graphic's input values and element styling, kept as its own Library item |
 | **Cue** | A moment in a graphic linked to a word said in the captions, never a time written in code |
-| **Beats** | Where the music under a graphic clip falls: the code reads them (`graphics-code`, `useBeats()`), never a beat's time written in code |
+| **Beats and sound** | Where the music under a graphic clip falls and how loud it is: the code reads them (`graphics-code`, `useBeats()` and `useSound()`), never a beat's time or a level written in code |
 | **Caption style** | A graphic that draws one segment of the captions at a time (`captions`) |
 
 | | An **Element** | A **composition** |

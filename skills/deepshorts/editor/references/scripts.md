@@ -215,7 +215,10 @@ function render({ video, kit, log }) {
   beats were never found (`node_read` on the song says which, in `outputs.beats`). With no steady beat, cut on the
   song's sections and jumps instead: `kit.node('music').beats.sound.sections` (`{from, to, level}`) and
   `.sound.jumps` (older beats have no `sound`: read `parts` and `hits`; both names work on newer
-  beats too). They are in **seconds from the start of the file**, so on a clip placed at 0 with
+  beats too). `.sound.curve` is its loudness a second (`curve[i]` is second i to i + 1; 1 is its loud level).
+- **A song's intro often has no steady beat** (one track has none for its first 30 s): `v.beats`
+  counts only inside the song's `steady` stretches, so check `steady` and `firstBars` before you pick
+  the trim, and start the clip inside a steady stretch when the cuts follow the beat. They are in **seconds from the start of the file**, so on a clip placed at 0 with
   no trim a section's `from` is `from * 1000` ms. Never make up beat times from a tempo.
 - **The clip** is what `v.music.insert()` or `v.music()` answered, or a song already on the
   timeline, `v.select({ track: 'Music' })`.
@@ -227,7 +230,12 @@ function render({ video, kit, log }) {
   whole frame, and lengths added up one after another drift off the music.
 - **Cuts stay where the script put them.** After another song ("swap the music"), or a new trim or
   speed of this one, build the edit again on a fresh timeline (the skill, "A script makes scenes once"). A
-  graphic that reads the beats follows by itself (`graphics-code`, "Moving on the music's beats").
+  graphic that reads the beats or the sound follows by itself (`graphics-code`, "Moving on the music's
+  beats" and "Moving with the sound").
+- **A graphic clip keeps the version of the graphic it was placed with.** After changing a graphic's
+  code or inputs, render the graphic (`run` with `only: "video"`) to make its new version, then place
+  the clip again (`item.delete`, then `scene.graphic(kit.node('…'))`): the timeline still plays the
+  old one until then.
 - **You can't hear the result: check it by its numbers and its frames.** Log `m.bars` and compare
   them with the scene starts `doc_print` shows (each within a frame of a bar). In a render, look
   at the frames just before and after a cut, `node_look` with `atMs` (`canvas`, "Finding and
