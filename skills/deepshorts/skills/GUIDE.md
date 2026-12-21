@@ -1,8 +1,8 @@
 ---
 name: skills
-description: Finding and applying the skills DeepShorts and the person's team publish - Media style, Motion graphics, Brand guide, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
+description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "12"
+  version: "15"
 ---
 
 # Finding and applying skills
@@ -14,9 +14,13 @@ publish skills on the server. They are read only through the tools, never stored
 
 | Type | Holds | Applied to |
 |---|---|---|
-| `media-style` | A look for images and video: a prompt template, a video prompt, guidance, reference images | `generate_image` and `generate_video` recipes (see `image`, `video`) |
-| `motion-graphics` | A look and motion language for graphics, with sample code | Code nodes (see `graphics`) |
-| `brand-guide` | A brand's colours, type, voice, logo and rules | Everything for that brand: script, visuals, graphics, captions |
+| `writing` | What the video says: research, scripts, hooks, story shapes, titles; reads fine as plain text | The script and every word on screen or spoken |
+| `visual` | A look an image or video model draws: a prompt template, a video prompt, guidance, reference images | `generate_image` and `generate_video` recipes (see `image`, `video`) |
+| `motion-graphics` | A look and motion language for coded graphics, with sample code | Code nodes (see `graphics`) |
+| `sound` | How it sounds: voice direction, music choice, sound effects, levels | Speech, music and sound effect nodes (see `speech`, `music-and-sound`) |
+| `editing` | How the pieces fit: pace, cuts, transitions, timing, cutting on the beat, when captions show | The timeline (see `editor`); nothing new is made |
+| `format` | A way of making one kind of video (its structure, steps, checks and the skills it brings in), shared by the flavors that tag it | The flavor that tags it |
+| `brand-kits` | Whose video it is: a brand's colours, type, voice, logo, and words or claims to avoid | Everything for that brand: script, visuals, graphics, captions |
 | `agent` | An agent with a fixed model and instructions | `agent_start` (see `agents`) |
 | `general` | Any other instructions, such as rules for captions (words per line, position, highlight) | Whatever it says |
 | `flavor` | How one kind of video is made (see `flavors`) | The whole canvas |
@@ -32,11 +36,11 @@ Don't search for every image: without a look to match, follow `image` and `graph
 ## Search, then read
 
 ```text
-skill_search({type: "media-style", query: "finance"})
-→ {items: [{id: "sk_h3n8q2wd", slug: "flat-finance", name: "Flat finance", type: "media-style", scope: "global", description: "Flat shapes, two colours…", version: 4}]}
+skill_search({type: "visual", query: "finance"})
+→ {items: [{id: "sk_h3n8q2wd", slug: "flat-finance", name: "Flat finance", type: "visual", scope: "global", description: "Flat shapes, two colours…", version: 4}]}
 
 skill_get({skill: "flat-finance"})
-→ {id: "sk_h3n8q2wd", slug: "flat-finance", name: "Flat finance", type: "media-style", version: 4, body: "# Flat finance\n…", files: ["references/palette.png"]}
+→ {id: "sk_h3n8q2wd", slug: "flat-finance", name: "Flat finance", type: "visual", version: 4, body: "# Flat finance\n…", files: ["references/palette.png"]}
 
 skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: {path, url}}   (text files come inline)
 ```
@@ -72,6 +76,8 @@ tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `
 caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its Get (a `library_get` read just before the message: a graphic's inputs, layers and behaviour, without `elements`) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
 entry's `note` says what no longer fits; over MCP, read `setup.json` again after a skill changes (its `files` size moves); DeepShorts' own in-app agent gets a changed setup with the page again, even at the same version.
 
+A **font** tag, `[@Inter · 600 · 88 px](ds://font/Inter#headline)`, names one family from DeepShorts' font list (spaces as `%20`: `ds://font/Playfair%20Display`). Its `setup.json` entry for the key has `target: "font/Inter"` and `fields`, all optional: `weight` (100 to 900, steps of 100), `size` (1 to 2000 px, in a frame 1080 wide), `line_height` (0.5 to 4, times the size) and `letter_spacing` (-100 to 100 px). Read them from `setup.json`; apply them as given. A font tag with `#key` takes the entry with that key; one without a key takes the entry keyed by its target (`font/Inter`), as a tool tag does. With no entry it is the family alone. Font tags live on skill and flavor pages, not in chat.
+
 A tag points; it never loads anything. What a page tags comes in `skill_get`'s `tags`, in page
 order, by name only: a built-in as `{skill: "skill://editor", name, builtin: true}`, never its
 text. Read it from your installed DeepShorts skill when the work reaches it (`skill_get({skill: "skill://editor"})` only
@@ -79,7 +85,10 @@ without an installed copy, or when the server's `skillsVersion` is newer).
 
 ## Applying each type
 
-**Media style.** Fill its prompt template (`{subject}` and any other slot) for each image; bring
+**Writing.** Follow its principles and checks when you write the script and any words in the
+piece; its voice is the one you write in.
+
+**Visual.** Fill its prompt template (`{subject}` and any other slot) for each image; bring
 its reference images onto the canvas once (`node_write(fromUrl)` with each file's url) and link
 them from `reference_images`; follow its guidance; vary the framing within it. For video, use
 its Video prompt and guidance on `generate_video`, starting from the approved still (see `video`).
@@ -92,9 +101,19 @@ as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation i
 a graphic is **always copied** into a new graphic node, never placed (`graphics`, "A skill's
 graphic file").
 
-**Brand guide.** Its colours, fonts, logo and voice win over your taste everywhere in the
+**Sound.** Follow its direction for voices (tags, pace), its picks for music and sound effects
+and its levels; tracks and voices it names come from the Library.
+
+**Editing.** Apply it on the timeline: the order, length and rhythm of clips already made, the
+transitions and when captions show. It never asks for new media.
+
+**Format.** Follow it as the method of the flavor that tags it: its structure, steps and checks,
+and load the skills it tags. Where it and the flavor differ, the flavor wins; the person's words
+win over both.
+
+**Brand kits.** A kit's colours, fonts, logo and voice win over your taste everywhere in the
 piece; its rules on claims and wording apply to the script. Place its logo from the Library as
-the guide tags it.
+the kit tags it.
 
 **Agent.** Start it by its slug: `agent_start({canvas, agent: "<slug>", task, inputs})`.
 

@@ -2,12 +2,12 @@
 name: deepshorts
 description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (calendar_list, calendar_get, calendar_save, calendar_run; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
 metadata:
-  version: "35"
+  version: "37"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.93. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.99. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -120,8 +120,8 @@ the examples in these skills pass it, as you must.
 4. **Spend credits well.** Check a cheap step (the script, one image) before the costly steps
    built on it. The same recipe and inputs never charge twice; ask for a new take (`fresh: true`)
    only when you want a different result. Ask the price
-   (`estimate({canvas, target})`: free, nothing runs) when the person asks, gave a budget, or the
-   drafts hold several videos; once for the whole plan, not before every run. Work priced by use
+   (`estimate({canvas, target})`: free, nothing runs) only when the person asks what it costs or
+   gave a budget; once for the whole plan, not before every run. Work priced by use
    (a speech line linked to another node, a length that comes from an input: transcribing,
    lip sync, background removal, captions, an avatar's linked sound; renders, agent work and
    research) comes back in `byUse`
@@ -188,7 +188,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_history`, and `doc_script` for bulk edits; rendering one makes its version, with its captions (`run` renders `video`, its other outputs by name with `only`, set with `node_write`: an mp3, another size, a scene or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
 | `posting` | Posting nodes (the `post` tool): sending finished work to Instagram (Reel, post, carousel) or the org's webhook, the account, the caption, when it goes; only a person sends it |
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
-| `skills` | `skill_search`, `skill_get`: finding and applying a media style, motion style, brand guide |
+| `skills` | `skill_search`, `skill_get`: finding and applying a writing, visual, motion, sound or editing skill, a brand kit |
 | `writing-skills` | `skill_save`: saving work as a Private skill or flavor draft, with its files and form, only when asked |
 | `deepshorts` (this one, Routines and the Calendar below) | `calendar_list`, `calendar_get`, `calendar_save`, `calendar_run`: work that starts on its own later, drafts until the person approves them |
 
@@ -221,7 +221,7 @@ skill_get({skill: "ev-price-breakdown"})                   → its text, tags wr
 skill_get({skill: "flat-finance", file: "references/palette.png"})
 ```
 
-Types: `media-style`, `motion-graphics`, `brand-guide`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
+Types: `writing`, `visual`, `motion-graphics`, `sound`, `editing`, `format`, `brand-kits`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
 of a name. Over MCP every `skill_get` sends the whole text, so read a skill once and keep it in
 view ("already loaded" and `reload` belong to DeepShorts' own agent only). A published skill is
 read as published; `draft: true` only when the person asks to test a draft.

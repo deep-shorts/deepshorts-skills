@@ -3,7 +3,7 @@
 Part of the `writing-skills` skill. Each example is a whole `skill_save` text. The section names
 are what later agents look for; keep them.
 
-## Media style
+## Visual
 
 A look for images and video. `## Prompt template` is one prompt with `{subject}` where the subject goes (other named slots only
 for something that really varies), built from the wording the kept prompts share. `## Video prompt` says how a still in this look
@@ -17,7 +17,7 @@ avoid. Reference images go in `files`.
 name: cut-paper-diorama
 title: Cut-paper diorama
 description: Layered cut-paper scenes with soft shadows and a warm limited palette. Use for explainer stills and thumbnails that should feel handmade.
-type: media-style
+type: visual
 ---
 
 # Cut-paper diorama
@@ -110,7 +110,7 @@ export const StatCard = ({ target }) => {
 ```
 ````
 
-## Brand guide
+## Brand kits
 
 The brand's rules in numbers and words: colours (hex), fonts, the logo and where it goes, the
 voice (how it talks, words it never uses), claims it can and can't make, caption rules. Tag the
@@ -121,7 +121,7 @@ brand's Library items (logo, end card) once the person has added them to the Lib
 name: example-brand
 title: Example Brand brand
 description: Example Brand's colours, type, logo and voice for every reel. Use for any Example Brand video.
-type: brand-guide
+type: brand-kits
 ---
 
 # Example Brand brand

@@ -2,7 +2,7 @@
 name: flavors
 description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "39"
+  version: "40"
 ---
 
 # Running a flavor
@@ -229,9 +229,10 @@ The page names the stops where the person approves before money is spent on what
 (typically the script before the voice). Every checkpoint counts:
 
 - Prepare first: the node to approve is written and readable.
-- Ask in your own window, with the node's link and the cost of what comes next:
-  "The script is ready: https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_scr1pt0a. The voice,
-  images and render after it cost about <the estimate's credits> credits. Go ahead, or change something?"
+- Ask in your own window, with the node's link:
+  "The script is ready: https://deepshorts.ai/canvas/?id=s_k3f9qm2t&node=n_scr1pt0a. Go ahead with
+  the voice and images, or change something?" Give the cost of what comes next only if the person
+  asks (`estimate`).
 - If the person may be away (a phone, a long run), ask through a form instead: an Input node with
   `source: "agent"` holding the question, shown with `node_ask` (a card in the chat where the app
   shows one, else its link). `run_wait` on that node wakes when they send their answer.
@@ -272,7 +273,7 @@ canvas.add("caption", {group: "Source", name: "transcript", recipe: {tool: "tran
 Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice, fixed).
 
 ```text
-1. node_read the inputs node (its id from the view); skill_get the tagged brand guide and caption style.
+1. node_read the inputs node (its id from the view); skill_get the tagged brand kit and caption style.
 2. canvas_edit (Source): transcribe {@inputs.video} directly (scribe_v2, language="hi"), run: true.
 3. web_search / web_scrape the on-road price and loan rates; write @research with sources (see research).
 4. node_write name "script" (context: the research and transcript nodes' ids); checkpoint: the script.

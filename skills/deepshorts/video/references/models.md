@@ -7,7 +7,7 @@ pick. Times are typical per clip; "extra" settings are passed straight to the pr
 
 | Model | Time | Inputs | `aspect_ratio` | `resolution` | `duration_seconds` | Other |
 |---|---|---|---|---|---|---|
-| `gemini-omni-1.2-flash` | ~90 s | `start_image`, `end_image`, `reference_images` ≤6, `video` | 16:9, 9:16 | 360p, 720p (default), 1080p, 4k | 3 to 15 (an edit keeps the clip's length) | extras: `previous_interaction_id`, `task`, `delivery` |
+| `gemini-omni-1.2-flash` | ~90 s | `start_image`, `end_image`, `reference_images` ≤6, `video` | 16:9, 9:16 | 360p, 720p (default), 1080p, 4k | 3 to 15 (3 to 10 with an end image; an edit keeps the clip's length; an extension adds 3 to 10) | `task`: auto (default), text_to_video, image_to_video, reference_to_video, edit, extend (`video` GUIDE "Omni's task"); always has sound, no `generate_audio` |
 | `veo-3.1` | ~120 s | `start_image`, `end_image`, `reference_images` (only at 8 s) | 16:9, 9:16 | 720p (default), 1080p, 4k | 4, 6, 8 | `negative_prompt`; `generate_audio` (default on), `seed` |
 | `veo-3.1-fast` | ~60 s | `start_image`, `end_image`, `reference_images` (only at 8 s) | 16:9, 9:16 | 720p (default), 1080p | 4, 6, 8 | `negative_prompt`; `generate_audio`, `seed` |
 | `veo-3.1-lite` | ~60 s | `start_image`, `end_image` (no references) | 16:9, 9:16 | 720p (default), 1080p | 4, 6, 8 | `negative_prompt`; `generate_audio`, `seed` |
