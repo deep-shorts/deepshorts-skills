@@ -2,7 +2,7 @@
 name: graphics
 description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit and its operations, doc_check, node_look on the Live graphic, a render; never node_write for its content), a skill's graphic file and its helpers, size by width and height inputs, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
-  version: "36"
+  version: "37"
   taggable: "true"
 ---
 
@@ -129,6 +129,11 @@ you write only the subject.
 - `lib.update {slug}` moves the pin to the newest helpers and checks again. `lib.copy {slug}`
   puts the pinned helpers into the source and unpins them: only when their props can't do what
   you need, as that graphic gets no later fixes.
+
+A Design systems skill may ship helpers the same way (its parts: cards, labels, charts), imported
+from `skill:{slug}` like any other. When a brand kit tags that system, pass the kit's colours and
+font family through the helpers' props rather than editing the helpers; the graphic places the
+kit's logo itself.
 
 ## The loop
 
