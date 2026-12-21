@@ -170,7 +170,8 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
    is longest). A drawn look is charged a little; a render's frames are free. Look at the whole
    frame first, then with `area: "x,y,w,h"` (the graphic's pixels) on what needs checking: a
    fine edge, small words, Hindi; it is cut at full size and drawn up to 3 times bigger. When a
-   detail isn't clear, look again with one or two moments and an `area`, not 8 at once.
+   detail isn't clear, look again with one or two moments (each drawn bigger), or an `area`, not 8
+   at once.
 8. **Render it** (`run` it, see "Looking and rendering"): that makes the node's
    next version with its compiled graphic (refused while errors remain).
 

@@ -423,8 +423,9 @@ estimate({canvas: "s_k3f9qm2t", plan: [
   - **Close up**: look at the whole frame first, then again with `area: "x,y,w,h"` (in the
     video's pixels) on what needs checking: a fine edge, small words, Hindi. It is cut at full
     size and drawn up to 3 times bigger, the same box at every moment, on a timeline, a graphic,
-    a video, an image or a render. Many moments make every cell small: when a detail isn't
-    clear, look again with one or two moments and an `area`, not up to 8 at once.
+    a video, an image or a render. The moments share one sheet, so fewer are drawn bigger (one
+    fills it, eight are small): when a detail isn't clear, look again with one or two moments, or
+    an `area`, not up to 8 at once.
   - **A video** gives 4 frames evenly by default, or `count`, or `atMs` (not both), at any size
     and length (`LIMIT`: its frames took too long to find; ask for one moment at a time). **An
     image**: its still. Both are free.
