@@ -238,7 +238,9 @@ skill_save({skill: "numbered-tips-reel", baseVersion: 1795â€¦, markdown: "---\nâ
 | A motion graphic | `references/{name}.graphic.tsx` (200 KB) | `content` |
 | A look's helpers (Motion graphics, Design systems), one at most | `references/{slug}.helpers.tsx` (64 KB) | `content` |
 
-Up to 20 files, lower-case paths, no folders under `scripts/`. **A file that can't be taken is in the
+Up to 20 files. A path may have capitals (a design system's `DESIGN.md`), but two that differ only in
+capitals are one file on a Mac or Windows disk: to rename one that way, remove the old path in the same call.
+Scripts, graphics and helpers keep lowercase names (their tags name them); no folders under `scripts/`. **A file that can't be taken is in the
 answer's `rejected`, with the reason, and the rest is saved**: send that file again alone, with the
 answer's `draftVersion`. The file it would have replaced stays. A script or a graphic whose code is wrong is
 saved and named in `problems`: it can't be published until it's fixed.
