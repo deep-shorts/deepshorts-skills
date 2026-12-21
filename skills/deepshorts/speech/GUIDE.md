@@ -2,7 +2,7 @@
 name: speech
 description: Making voice-overs and dialogue on a DeepShorts canvas with the generate_speech recipe - voices as [{voice_id, text}], Library voices and their providers, choosing among eleven_v4, eleven_v3, eleven_multilingual_v2, eleven_flash_v2_5, sonic-3.6, bulbul:v4-flash, bulbul:v3 and gemini-3.8-flash-tts, several speakers, language and instructions, checking a voice cheaply. Read before placing your first speech recipe; before writing a script that will be spoken, read speech-direction with skill_get.
 metadata:
-  version: "5"
+  version: "6"
 ---
 
 # Speech
@@ -31,7 +31,7 @@ A Library voice is a **voice setting**: the provider's voice id, the model it sp
 language, speed, instructions and other settings. Link it and leave the model out:
 
 ```text
-library_search({type: "voice", query: "calm teacher", language: "hi"})
+library_search({type: "voice", query: "teacher", language: "hi"})
 → items: [{id: "li_v8k2m4qa", type: "voice", name: "Example narrator", scope: "private", status: "ready", description: "A calm Hindi teacher…", voice: {provider: "elevenlabs", model: "eleven_v4", language: "hi"}}]
 library_use({canvas: "s_k3f9qm2t", item: "li_v8k2m4qa", name: "narrator", group: "Voice"})
   <audio name="voiceover" tool="generate_speech" voices={[{voice_id: @narrator, text: "{@script}"}]} />
@@ -96,7 +96,8 @@ Before writing or marking up a script, read `skill_get({skill: "speech-direction
 ear, expressive delivery, Hindi, Hinglish and other Indian languages. Whoever writes it:
 
 - Square-bracket audio tags (`[laughs]`, `[whispers]`) work **only on eleven_v3 and eleven_v4**.
-  Every other model reads them aloud: remove them.
+  Other models read a bracket word aloud, except their own few marks (`references/models.md`,
+  *What each model reads aloud*): remove every other one.
 - Numbers, currency and abbreviations are read as written: write them as they are said.
 - **The words shown and the words said may differ.** Keep `@script` as the person reads and approves
   it ("₹5 lakh at 9%") and, when it has numbers or abbreviations, `@script_spoken` as it's said

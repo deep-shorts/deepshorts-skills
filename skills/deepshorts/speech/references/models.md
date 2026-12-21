@@ -28,6 +28,33 @@ A voice, or a node, may set these (a value outside its range is refused with the
 
 `language` is on every model.
 
+## What each setting does, measured
+
+| Model | Setting | What it does |
+|---|---|---|
+| `eleven_v4`, `eleven_v3` | `stability` | How far the voice follows its audio tags: about 0.5 lets them through; 0.7 and up is steady and ignores most; at 0 a voice ignored a tag and left long silences. Lower stability is also quieter: about 5 dB at 0 against 1 |
+| `eleven_v4` | — | Follows tags more reliably than v3 and takes longer scripts; on the same line a little faster and quieter than v3 |
+| `sonic-3.6` | `emotion` | One feeling for the whole node, English only, and weak: on a plain line `excited` and `sad` changed almost nothing |
+| `sonic-3.6` | `speed` | A nudge: 0.8 against 1.2 changed a line by about 13% |
+| `sonic-3.6` | `volume` | Loudness. English voices at 1 came out around −34 LUFS, Hindi ones around −18: raise a quiet voice to 1.5–2 |
+| `bulbul:v4-flash` | `temperature` | Variety, and pace too: the same line took 5.3 s at 0.2 and 4.8 s at 0.8 |
+| `bulbul:v4-flash` | `speed` | Exact: 0.9 against 1.15 was 5.4 s against 4.4 s |
+| `bulbul:v3` | voice | Its own persona names (`kavya`), not v4's |
+| `gemini-3.8-flash-tts` | `instructions` | A style line of two to eight words, never spoken; a long persona text makes the voice drift. One line covers both speakers |
+| `gemini-3.8-flash-tts` | — | No speed setting: pace comes from the words |
+
+## What each model reads aloud
+
+| Model | Performed, never spoken | Spoken |
+|---|---|---|
+| `eleven_v4`, `eleven_v3` | Square-bracket audio tags | — |
+| `eleven_multilingual_v2`, `eleven_flash_v2_5` | — | Every bracket |
+| `sonic-3.6` | `<emotion value="…"/>`, `<break time="…"/>`, `[laughter]` | Other brackets; an all-capitals word is spelled out letter by letter |
+| `gemini-3.8-flash-tts` | `[short pause]`, `[medium pause]`, `[long pause]`, `[whispering]` (may add a spoken "Shh") | Feeling words in brackets, angle-bracket marks |
+| `bulbul:v4-flash`, `bulbul:v3` | — | Every bracket and mark |
+
+Gemini voices in the Library carry no language: set `language` on the node.
+
 ## Voice ids by provider
 
 | Provider | A voice id looks like |
