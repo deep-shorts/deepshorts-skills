@@ -60,9 +60,9 @@ const voice = canvas.addGroup("Voice", { stage: "Assets" });   // the stage Asse
 canvas.add("audio", { group: voice, name: "voiceover",
   recipe: { tool: "generate_speech", model: "eleven_v4",
     settings: { voices: [{ voice_id: "FZkK3TvQ0pjyDmT8fzIW", text: "@n_8t3kq7w2" }], language: "hi" },
-    captions: { model: "scribe_v2", language: "hi" } } });
+    captions: { model: "scribe_v3", language: "hi" } } });
 canvas.add("caption", { group: voice, name: "talk_words",
-  recipe: { tool: "transcribe", model: "scribe_v2", settings: { url: "@n_t5n7c3hb", language: "hi" } } });
+  recipe: { tool: "transcribe", model: "scribe_v3", settings: { url: "@n_t5n7c3hb", language: "hi" } } });
 ```
 
 In a script a node is named by its id (the `id` on its view line); its `name` is a field you can read.
@@ -149,7 +149,7 @@ node's rerun sends the same request again. A target the script deletes is refuse
 A refusal changes nothing. It names the line and the call, in the canvas's own words:
 
 ```text
-[INVALID] Line 3: canvas.add: scribe_v2 needs a file.
+[INVALID] Line 3: canvas.add: scribe_v3 needs a file.
 [INVALID] Line 3: canvas.add: There's already a node called @scene_1: pick another name.
 [INVALID] Line 1: canvas.node: No node n_z9x4w2qa on the canvas.
 [INVALID] Line 1: canvas.node: Use the node's id (n_…) from the view: @scene_2 is n_p4w8d2nh.

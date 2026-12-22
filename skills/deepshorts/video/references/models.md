@@ -11,12 +11,15 @@ pick. Times are typical per clip; "extra" settings are passed straight to the pr
 | `veo-3.1` | ~120 s | `start_image`, `end_image`, `reference_images` (only at 8 s) | 16:9, 9:16 | 720p (default), 1080p, 4k | 4, 6, 8 | `negative_prompt`; `generate_audio` (default on), `seed` |
 | `veo-3.1-fast` | ~60 s | `start_image`, `end_image`, `reference_images` (only at 8 s) | 16:9, 9:16 | 720p (default), 1080p | 4, 6, 8 | `negative_prompt`; `generate_audio`, `seed` |
 | `veo-3.1-lite` | ~60 s | `start_image`, `end_image` (no references) | 16:9, 9:16 | 720p (default), 1080p | 4, 6, 8 | `negative_prompt`; `generate_audio`, `seed` |
-| `kling-v3` | ~150 s | `start_image`, `end_image` | 16:9, 9:16, 1:1 | (by `mode`) | 3 to 15 | `negative_prompt`; `generate_audio`, `mode` standard (default), pro, 4k; `multi_prompt` |
-| `seedance-2.0` | ~150 s | `start_image`, `end_image`, `reference_images` ≤9, `reference_videos` ≤3, `reference_audios` | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9, 9:21 | 480p, 720p (default), 1080p, 4k | 4 to 15 | `generate_audio`, `seed` |
-| `seedance-2.0-fast` | ~90 s | as Seedance 2.0 | as Seedance 2.0 | 480p, 720p (default) | 4 to 15 | as Seedance 2.0 |
-| `seedance-2.0-mini` | ~60 s | as Seedance 2.0 | as Seedance 2.0 | 480p, 720p (default) | 4 to 15 | as Seedance 2.0 |
+| `kling-v4.0` | ~165 s | `start_image`, `end_image`, `reference_images` ≤10, `reference_videos` ≤5, `video` (a clip to edit) | 16:9, 9:16, 1:1, 21:9 | 720p (default), 1080p | 3 to 30 (default 5) | an edit keeps its clip's length; no sound switch |
+| `kling-v4.0-flash` | ~100 s | `start_image`, `reference_images` ≤10, `reference_videos` ≤5, `video` (a clip to edit) | 16:9, 9:16, 1:1, 21:9 | 720p (default) | 3 to 20 (default 5) | as Kling 4.0 |
+| `seedance-2.6` | ~180 s | `start_image`, `end_image`, `reference_images` ≤30, `reference_videos` ≤10, `reference_audios` ≤10 | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 | 720p (default), 1080p, 4k | 4 to 30 | `generate_audio` (default on), `seed` |
+| `seedance-2.6-flash` | ~90 s | `start_image`, `end_image`, `reference_images` ≤30, `reference_videos` ≤10, `reference_audios` ≤10 | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 | 720p (default), 1080p | 4 to 30 | as Seedance 2.6 |
 | `seedance-2.5` | ~180 s | `start_image`, `end_image`, `reference_images` ≤30, `reference_videos` ≤10, `reference_audios` ≤10 | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 | 480p, 720p (default), 1080p, 4k | 4 to 30 | `generate_audio` (default on), `seed` |
 | `minimax-h3` | ~120 s | `start_image`, `end_image`, `reference_images` ≤9, `reference_videos` ≤3 (15 s in all), `reference_audios` ≤3 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 768p, 2K (default) | 4 to 15 | `generate_audio` (default on) |
+| `minimax-h3-lite` | ~80 s | `start_image`, `end_image`, `reference_images` ≤9, `reference_videos` ≤3, `reference_audios` ≤3 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 480p, 768p (default) | 4 to 15 | always has sound |
+| `happywan` | ~120 s | `start_image`, `end_image`, `reference_images` ≤50, `reference_videos` ≤10, `reference_audios` ≤10 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 480p, 720p (default), 1080p | 2 to 45 | `task`: generate, edit, extend; `generate_audio` |
+| `grok-imagine-video-1.5-lite` | ~40 s | `start_image` | 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3, 21:9 | 480p, 720p (default), 1080p | 1 to 15 (default 5) | from a start image only |
 
 `prompt` is required on every generate_video model.
 
@@ -24,16 +27,18 @@ Some settings are served by one provider only, so they narrow where a clip can r
 provider makes is refused before anything is charged ("Seedance 2.5 can't make 1080p with … on
 any provider"): pick another value or another model.
 
-- `seedance-2.5`: 1080p and 4k come from different providers, both fine on their own. A start or
+- `seedance-2.5`: 1080p and 4k come from different providers, both fine on their own; 4k takes no
+  `reference_videos` (`seedance-2.6` does). A start or
   end frame doesn't mix with references on one of them; keep frames and references apart.
 - `minimax-h3`: 768p, 4 s, and audio off are each served by one provider, so 768p with audio
   off is refused.
 
-Rough price order, cheapest first, per second at 720p: veo-3.1-lite, gemini-omni-1.2-flash,
-seedance-2.0-mini, veo-3.1-fast, minimax-h3 (at 2K), seedance-2.0-fast, seedance-2.0,
-seedance-2.5, kling-v3, veo-3.1. MiniMax H3 also bills each second of a
-reference video. Native
-audio raises the price on Veo and Kling; a 4K clip costs the most and asks for consent. The
+Rough price order, cheapest first, per second at 720p: grok-imagine-video-1.5-lite,
+minimax-h3-lite (at 768p), veo-3.1-lite, kling-v4.0-flash, gemini-omni-1.2-flash,
+seedance-2.6-flash, veo-3.1-fast, happywan, minimax-h3 (at 2K), kling-v4.0, seedance-2.5,
+seedance-2.6, veo-3.1. Kling, Seedance, MiniMax H3 and HappyWan also bill each second of a
+video given (`reference_videos`, or Kling's `video`): trim it to the part that matters. Native
+audio raises the price on Veo; a 4K clip costs the most and asks for consent. The
 `estimate({canvas, target})` gives the real figure.
 
 ## generate_avatar
@@ -42,10 +47,10 @@ audio raises the price on Veo and Kling; a 4K clip costs the most and asks for c
 |---|---|---|
 | `kling-avatar-v2` | ~180 s | `start_image` (required), `audio` (required), `prompt`; extra `mode`: std (default), pro |
 | `p-video-avatar` | ~90 s | `start_image` (required), `audio`, `prompt`, `negative_prompt`, `resolution`: 720p (default), 1080p; extras: `voice_script`, `voice`, `voice_language`, `voice_prompt`, `seed`, `strength_negative_prompt` (0 to 4), `disable_prompt_upsampling` |
-| `fabric-1.0` | ~120 s | `start_image` (required), `audio` (required), `resolution`: 480p (default), 720p |
-| `wan-2.2-s2v` | ~180 s | `start_image` (required), `audio` (required), `prompt`; extras: `seed`, `num_frames_per_chunk` |
+| `p-video-2-pro-avatar` | ~90 s | `start_image` (required), `audio` or `voice_script`, `prompt`, `resolution`: 480p, 768p (default), 1080p, 4k; extras: `voice`, `voice_language`, `voice_prompt`, `seed` |
+| `heygen-avatar-6-turbo` | ~100 s | `start_image` (required), `audio` (required), `prompt`, `resolution`: 1080p (default), 2K |
 
-`p-video-avatar` needs `audio` or a non-empty `voice_script`; audio wins when both are given.
+`p-video-avatar` and `p-video-2-pro-avatar` need `audio` or a non-empty `voice_script`; audio wins when both are given.
 
 ## remove_background
 

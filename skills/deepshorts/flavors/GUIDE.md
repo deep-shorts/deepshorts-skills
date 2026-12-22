@@ -264,8 +264,8 @@ runs, then wait for it and read what came back before the next part (`canvas` sk
 For a part done with `canvas_edit`, a script's `canvas.add(...)` as a line:
 
 ```text
-canvas.add("caption", {group: "Source", name: "transcript", recipe: {tool: "transcribe", model: "scribe_v2", settings: {url: "@n_b2m6t9xk.video"}}})
-→ '    <caption name="transcript" tool="transcribe" model="scribe_v2" url={@inputs.video} />'   (the first line in Source)
+canvas.add("caption", {group: "Source", name: "transcript", recipe: {tool: "transcribe", model: "scribe_v3", settings: {url: "@n_b2m6t9xk.video"}}})
+→ '    <caption name="transcript" tool="transcribe" model="scribe_v3" url={@inputs.video} />'   (the first line in Source)
 ```
 
 ## A worked run: "EV price breakdown"
@@ -274,11 +274,11 @@ Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice,
 
 ```text
 1. node_read the inputs node (its id from the view); skill_get the tagged brand kit and caption style.
-2. canvas_edit (Source): transcribe {@inputs.video} directly (scribe_v2, language="hi"), run: true.
+2. canvas_edit (Source): transcribe {@inputs.video} directly (scribe_v3, language="hi"), run: true.
 3. web_search / web_scrape the on-road price and loan rates; write @research with sources (see research).
 4. node_write name "script" (context: the research and transcript nodes' ids); checkpoint: the script.
 5. canvas_edit (Voice, Visuals): generate_speech with voice_id {@voice}, text {@script}, and
-   captions={{ model: "scribe_v2", language: "hi" }} when its words are needed (a voice carries its
+   captions={{ model: "scribe_v3", language: "hi" }} when its words are needed (a voice carries its
    own; never a Caption node transcribing it); one generate_image per scene at the flavor's model
    and 9:16; run: true.
 6. The timeline; give the person @edit's node link to watch it Live (no render yet). Once

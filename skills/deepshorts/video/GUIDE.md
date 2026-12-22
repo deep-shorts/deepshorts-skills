@@ -1,6 +1,6 @@
 ---
 name: video
-description: Making video on a DeepShorts canvas - the generate_video recipe (gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini, seedance-2.5, minimax-h3) and its modes from text, start and end images, references, a video to edit; applying a Visual skill; durations, aspect ratios, resolutions and native audio; talking avatars with generate_avatar (kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v); and the remove_background recipe. Read before placing your first video or avatar recipe.
+description: Making video on a DeepShorts canvas - the generate_video recipe (gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v4.0, kling-v4.0-flash, seedance-2.6, seedance-2.6-flash, seedance-2.5, minimax-h3, minimax-h3-lite, happywan, grok-imagine-video-1.5-lite) and its modes from text, start and end images, references, a video to edit; applying a Visual skill; durations, aspect ratios, resolutions and native audio; talking avatars with generate_avatar (kling-avatar-v2, p-video-avatar, p-video-2-pro-avatar, heygen-avatar-6-turbo); and the remove_background recipe. Read before placing your first video or avatar recipe.
 metadata:
   version: "11"
 ---
@@ -54,23 +54,25 @@ link `@edit.video` (`video={@edit.video}`), never the timeline itself.
 | The best quality (a hero shot, a product reveal) | `veo-3.1` (also 4K) |
 | Veo for about a quarter of the price | `veo-3.1-fast` |
 | The cheapest Veo; no references | `veo-3.1-lite` |
-| Start and end frames, 3 to 15 s, `mode` standard, pro or 4k | `kling-v3` |
-| Reference videos and audio (up to 9 images, 3 videos) | `seedance-2.0` |
-| Seedance up to 720p, cheaper | `seedance-2.0-fast`, then `seedance-2.0-mini` (the cheapest) |
-| Top quality from references (up to 30 images, 10 videos, 10 audio), one take up to 30 s, 4K | `seedance-2.5` |
+| Start and end frames, one take up to 30 s, or a clip to edit (`video`) | `kling-v4.0`; `kling-v4.0-flash` for less, up to 20 s, no end frame |
+| Seedance for less than half the price, up to 1080p | `seedance-2.6-flash` |
+| Top quality from references (up to 30 images, 10 videos, 10 audio), one take up to 30 s, 4K | `seedance-2.6`; `seedance-2.5` is the version before |
+| The cheapest moving shot from a picture, 1 to 15 s | `grok-imagine-video-1.5-lite` |
+| Drafts from references for little | `minimax-h3-lite` |
+| Up to 45 s in one clip, or a clip to extend | `happywan` |
 | Sharp 2K for little: about a third of Veo's 720p price a second | `minimax-h3` |
 
 Limits per model (durations, resolutions, references): `references/models.md`.
 
 ## Settings that matter
 
-- **`duration_seconds`**: Veo takes 4, 6 or 8 (only 8 with `reference_images`); Kling and Omni 3
-  to 15 (Omni with both `start_image` and `end_image` 3 to 10; an Omni edit keeps its clip's
-  length, so leave it out; to choose what an extension adds, set `task="extend"`); Seedance 2.0
-  4 to 15, Seedance 2.5 4 to 30, MiniMax H3 4 to 15. B-roll
+- **`duration_seconds`**: Veo takes 4, 6 or 8 (only 8 with `reference_images`); Omni 3
+  to 15 (with both `start_image` and `end_image` 3 to 10; an Omni edit keeps its clip's
+  length, so leave it out; to choose what an extension adds, set `task="extend"`); Kling 4.0
+  3 to 30 (Flash to 20), Seedance 4 to 30, MiniMax H3 4 to 15. B-roll
   under a voice is usually 4 to 6 s a shot; plan the clip to the line it covers. With nothing
   else to go by, 4 s.
-- **`generate_audio`**: on by default for Veo, Kling, Seedance and MiniMax H3. Set `generate_audio={false}`
+- **`generate_audio`**: on by default for Veo, Seedance and MiniMax H3. Set `generate_audio={false}`
   whenever a voice-over or music goes under it: the clip's own sound would fight it, and on Veo
   it doubles the price. `gemini-omni-1.2-flash` always has sound: it has no such setting (it's
   refused), so for a silent clip mute it in the editor.
@@ -84,7 +86,7 @@ Limits per model (durations, resolutions, references): `references/models.md`.
   `run` warn when one isn't).
 - **`resolution`**: 720p is the default and enough for most reels; 1080p for a hero shot. A 4K
   video asks for consent (`NEEDS_CONFIRM`): ask the person with the cost first.
-- **`negative_prompt`** (Veo, Kling): what to keep out ("text, logos, extra people").
+- **`negative_prompt`** (Veo): what to keep out ("text, logos, extra people").
 - Write motion into the prompt: the camera (push-in, pan, orbit, handheld), the subject's action,
   the pace. One clear action per clip works better than a story.
 
@@ -126,8 +128,8 @@ first (see `speech`) and link it.
 |---|---|---|
 | `kling-avatar-v2` | `start_image`, `audio` (both required), `prompt`, `mode` std or pro | The default; pro for a hero piece |
 | `p-video-avatar` | `start_image` required; `audio`, or `voice_script` to speak a script itself; `resolution` 720p or 1080p | When there's no voice-over yet; cheap |
-| `fabric-1.0` | `start_image`, `audio` (required), `resolution` 480p or 720p | Plain lip sync |
-| `wan-2.2-s2v` | `start_image`, `audio` (required), `prompt` | The cheapest |
+| `p-video-2-pro-avatar` | As P-Video; `resolution` 480p to 4k | A sharper P-Video, up to 4K |
+| `heygen-avatar-6-turbo` | `start_image`, `audio` (both required), `prompt`, `resolution` 1080p or 2K | A natural talking head at 1080p |
 
 - `prompt` on an avatar describes how the person looks and behaves; it is not spoken.
 - Use a clear, front-facing face image at the reel's shape; the person's own photo only with

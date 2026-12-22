@@ -1,6 +1,6 @@
 ---
 name: captions
-description: Transcribing speech on a DeepShorts canvas (scribe_v2, whisper-1) - a voice's own captions (`captions` on its Audio recipe, read as `@voice.captions`), a Caption node's transcribe recipe for a video or a form's recording, the language setting for Hindi and other languages, the Caption node and its word timings, reading long transcripts, fixing names and numbers before they go on screen, a render's own captions (no transcription after a cut or an edit), word ids (stable across fixes and re-transcribing), and caption styles (a Library caption style graphic on a track, a segment's own style or variation, and writing a new caption style on `useSegment()`). Read before placing your first transcribe recipe, working with word timings or choosing how captions look.
+description: Transcribing speech on a DeepShorts canvas (scribe_v3, scribe_v2, gemini-transcribe-1) - a voice's own captions (`captions` on its Audio recipe, read as `@voice.captions`), a Caption node's transcribe recipe for a video or a form's recording, the language setting for Hindi and other languages, the Caption node and its word timings, reading long transcripts, fixing names and numbers before they go on screen, a render's own captions (no transcription after a cut or an edit), word ids (stable across fixes and re-transcribing), and caption styles (a Library caption style graphic on a track, a segment's own style or variation, and writing a new caption style on `useSegment()`). Read before placing your first transcribe recipe, working with word timings or choosing how captions look.
 metadata:
   version: "24"
   taggable: "true"
@@ -13,15 +13,15 @@ In an installed copy: if a tool refuses something this guide says, see *When som
 Words with their times, which the editor uses to cut on words, place b-roll on a line and draw
 captions (read `canvas` first). They live in one of two places:
 
-- **A voice that needs captions carries them**: put `captions: {model: scribe_v2}` on its recipe
+- **A voice that needs captions carries them**: put `captions: {model: scribe_v3}` on its recipe
   and link `@voice.captions` where words are needed. The Audio node holds its sound and its words
   in one version; every new sound (a run, an upload, a Library pick) makes new captions with it.
 - **A Caption node is for words with no Audio node of their own**: a video, a recording in a form.
   It's made by a `transcribe` recipe. A canvas takes no SRT or VTT file.
 
 ```text
-  <audio name="voiceover" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: @script}]} language="hi" captions={{ model: "scribe_v2", language: "hi" }} />
-  <caption name="talk_words" tool="transcribe" model="scribe_v2" url={@inputs.video} language="hi" />
+  <audio name="voiceover" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: @script}]} language="hi" captions={{ model: "scribe_v3", language: "hi" }} />
+  <caption name="talk_words" tool="transcribe" model="scribe_v3" url={@inputs.video} language="hi" />
 ```
 
 | Setting | Notes |
@@ -29,12 +29,13 @@ captions (read `canvas` first). They live in one of two places:
 | `captions` (an Audio recipe) | `{model, language?}`: the model below and the spoken language. Left out, the sound has no captions |
 | `url` (a Caption node) | Required: a link to a video or audio node (`{@inputs.video}`, `{@audio}`). A video's sound is read for you; a file with no sound fails |
 | `language` | The spoken language (`en`, `hi`, `ta`…). Left out, the model detects it; set it for Hindi and Hinglish |
-| `speaker_count` | A Caption node's, `scribe_v2` only: how many people talk (1 to 32), when you know. Left out, Scribe works it out |
+| `speaker_count` | A Caption node's, Scribe only: how many people talk (1 to 32), when you know. Left out, Scribe works it out |
 
 | Model | Time | Use |
 |---|---|---|
-| `scribe_v2` (default) | ~15 s | ElevenLabs Scribe: word timings, Indian languages, mixed Hindi and English |
-| `whisper-1` | ~20 s | OpenAI Whisper: a second opinion, or when Scribe struggles with a recording |
+| `scribe_v3` (default) | ~15 s | ElevenLabs Scribe: word timings, Indian languages, mixed Hindi and English |
+| `scribe_v2` | ~15 s | The version before |
+| `gemini-transcribe-1` | ~20 s | Google: a second opinion, or when Scribe struggles with a recording. It tells speakers apart up to 15 minutes, and keeps no sound tags |
 
 A short transcription often comes back done in the same call; a long recording runs longer:
 wait `checkAfterSeconds`, then `run_status`.
@@ -48,7 +49,7 @@ together (speech by characters, the transcription by seconds).
 
 | You want | Do |
 |---|---|
-| A new voice with captions | Write `captions={{ model: "scribe_v2", language: "hi" }}` on its line and run it |
+| A new voice with captions | Write `captions={{ model: "scribe_v3", language: "hi" }}` on its line and run it |
 | Captions on a voice that has none | `run({canvas, target: ["n_m5b2k8xc"], only: "captions"})`: a new version, the same sound, only the transcription charged |
 | Its captions failed (the sound landed) | The same `run` with `only: "captions"` makes them again into that version; a plain run of the unchanged voice does too |
 | Words fixed | `node_write` edits on the voice (below): a new version, the same sound |
@@ -116,7 +117,7 @@ stays with the word, never with a place in the list:
 
 ## Speakers and sound tags
 
-`scribe_v2` marks who says each word and keeps the sounds it hears (music, laughter):
+Scribe marks who says each word and keeps the sounds it hears (music, laughter):
 
 ```json
 {"words": [{"id": "w_k3f9qm2t", "word": "How", "start": 2.86, "end": 2.98, "speaker_id": "speaker_1"}],

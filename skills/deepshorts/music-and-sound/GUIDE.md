@@ -1,6 +1,6 @@
 ---
 name: music-and-sound
-description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2_5 or music_v2, length_ms 3000 to 600000, force_instrumental) and the generate_sound recipe (elevenlabs-sound-effects, length_ms 500 to 30000, prompt_influence, loop), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
+description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2_5, music_v2 or lyria-4, length_ms, force_instrumental) and the generate_sound recipe (elevenlabs-sound-effects, length_ms 500 to 30000, prompt_influence, loop), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
 metadata:
   version: "6"
 ---
@@ -32,12 +32,13 @@ Generate when nothing fits, or when the flavor asks for a fresh bed.
 ```
 
 Models: `music_v2_5` (the first, ElevenLabs' newest: better sound and closer to the prompt) and
-`music_v2`. Both take the same settings.
+`music_v2` take the same settings. `lyria-4` is Google's: 45 seconds to 5 minutes, songs with a real
+structure; its length is only asked for, so check `durationMs` when it's done.
 
 | Setting | Notes |
 |---|---|
 | `prompt` | Required. Mood, tempo, instruments, genre and how it ends, in one clear sentence |
-| `length_ms` | Required, 3000 to 600000: the video's length plus a second or two for the fade (30 s is `30000`) |
+| `length_ms` | Required, 3000 to 600000 (`lyria-4`: 45000 to 300000): the video's length plus a second or two for the fade (30 s is `30000`) |
 | `force_instrumental` | Optional, `true` or `false` (left out: off). On, the track is sure to have no singing; off, the prompt decides |
 
 - Music under narration must have **no singing**: set `force_instrumental={true}`. Without it the

@@ -199,7 +199,7 @@ Unsorted, before its groups). A `<group>` line outside any
 | `[INVALID] Line 12: gemini-3.1-flash-image takes reference images up to 14, not 16.` | Fit the model's limits (the media skill lists them) |
 | `[INVALID] Line 12: reference_images takes images; @script is a text node.` | Link a node of the right kind |
 | `[INVALID] Line 9: @scene_3 would use itself through @prompt_3: links can't make a loop.` | Remove the link that closes the loop |
-| `[INVALID] seedance-2.0-fast goes up to 720p.` | Use a value the model takes, or another model |
+| `[INVALID] seedance-2.6-flash goes up to 1080p.` | Use a value the model takes, or another model |
 | `[INVALID] MiniMax H3 can't make 768p without generated audio.` | Each setting is fine alone, not together: change one of those named, or pick another model |
 | `[INVALID] @clip: Veo 3.1 on openrouter can't take 1 reference image.` | That provider (or every provider, with no `on`) takes fewer links with these settings: remove a link, change the setting named, or pick another model |
 | `[STALE] Read the canvas first.` | `canvas_view` the canvas, then send the same edits |

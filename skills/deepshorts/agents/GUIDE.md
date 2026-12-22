@@ -105,10 +105,13 @@ A vague task gives a vague report.
 | Model | Reads | Use |
 |---|---|---|
 | `claude-sonnet-5-5` | text, images, documents | The default for most jobs |
-| `claude-opus-5-5` | text, images, documents | The hardest reasoning and writing |
+| `claude-opus-5-6`, `claude-opus-5-5` | text, images, documents | The hardest reasoning and writing |
+| `claude-sonnet-5-6` | text, images, documents | The newest Sonnet |
+| `claude-haiku-5-5` | text, images, documents | Short, simple jobs, quickly |
+| `gpt-6.2-sol`, `gpt-6.1-sol` | text, images | Clean, quick work for less |
 | `gemini-4-neon` | text, images, video, audio, documents | Not for watching or listening yet (below) |
-| `gemini-4-hydrogen` | text, images, video, audio, documents | The same, faster and cheaper |
-| `gpt-oss-120b` | text only | Fast text work; it can't look at images or video |
+| `gemini-helium`, `gemini-4-hydrogen` | text, images, video, audio, documents | The same, faster and cheaper |
+| `deepseek-v4.1-flash`, `muse-ember-1.1` | text, images | The cheapest: plain text work |
 
 No agent is sent a sound or a video yet, whatever its model reads: what reaches it is text and
 pictures. For speech, give it the captions; for music, the track's beats (`music`, "A track's

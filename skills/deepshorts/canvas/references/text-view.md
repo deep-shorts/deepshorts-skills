@@ -42,7 +42,7 @@ outputs.").
 | `tool` | The recipe's tool | Yes (with a run, once the node has run) |
 | `model` | The recipe's model (left out for one-engine tools) | Yes (with a run, once the node has run) |
 | a setting | Each recipe setting by the model's own name, in the model's order | Yes (with a run, once the node has run) |
-| `captions` | An Audio recipe's captions, after its settings: `captions={{ model: "scribe_v2", language: "hi" }}`. Every new sound brings its words, read as `@voiceover.captions`; taken off, a sound only (`node_write` `remove: ["captions"]`) | Yes (with a run, once the node has run) |
+| `captions` | An Audio recipe's captions, after its settings: `captions={{ model: "scribe_v3", language: "hi" }}`. Every new sound brings its words, read as `@voiceover.captions`; taken off, a sound only (`node_write` `remove: ["captions"]`) | Yes (with a run, once the node has run) |
 | `beats` | An Audio or a Video recipe's beats, after its `captions`: `beats={{ model: "beat-this" }}`. Every new sound brings its beats, read as `@music.beats` (the skill, "A sound's beats") | Yes (with a run, once the node has run) |
 | `lipsync` | An Audio recipe's lip sync, after its `beats`: `lipsync={{ model: "rhubarb" }}`, optionally with `language`, `mode` (`words`/`phonetic`), `script` (words and `@` tags, like a prompt) and `shapes` (letters of `GHX`, in order); a node with no tool (an upload) may hold `lipsync` alone. Every new sound brings its mouth cues, read as `@voiceover.lipsync.cues`; taken off, a sound only (`node_write` `remove: ["lipsync"]`). Not on any other node ("Lip sync goes on an Audio node."); an old `tool="lipsync"` node is refused when run | Yes (with a run, once the node has run) |
 | `outputs` | A timeline's or a motion graphic's outputs by name, each its render settings (format, size or scale, fps, range, values…; a graphic's `png` still and its frame `at`); `video` always there. Written whole (`node_write` `outputs`, or on the line) | Yes |
@@ -124,10 +124,10 @@ recipe.
 | `generate_image` | `<image name="scene_1" tool="generate_image" model="gemini-3-pro-image" prompt="…" aspect_ratio="9:16" resolution="2K" reference_images={[@hero]} />` |
 | `generate_video` | `<video name="scene_1_clip" tool="generate_video" model="veo-3.1-fast" prompt="…" start_image={@scene_1} aspect_ratio="9:16" duration_seconds={6} generate_audio={false} />` |
 | `generate_avatar` | `<video name="presenter" tool="generate_avatar" model="kling-avatar-v2" start_image={@face} audio={@voiceover} mode="std" />` |
-| `generate_speech` | `<audio name="voiceover" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: @script}]} language="hi" captions={{ model: "scribe_v2", language: "hi" }} />` (`captions` when its words are needed) |
+| `generate_speech` | `<audio name="voiceover" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: @script}]} language="hi" captions={{ model: "scribe_v3", language: "hi" }} />` (`captions` when its words are needed) |
 | `generate_music` | `<audio name="music" tool="generate_music" model="music_v2_5" prompt="…" length_ms={30000} />` |
 | `generate_sound` | `<audio name="whoosh" tool="generate_sound" model="elevenlabs-sound-effects" prompt="…" length_ms={1200} />` |
-| `transcribe` | `<caption name="talk_words" tool="transcribe" model="scribe_v2" url={@inputs.video} language="hi" />` (words with no Audio node of their own: a video, a form's recording) |
+| `transcribe` | `<caption name="talk_words" tool="transcribe" model="scribe_v3" url={@inputs.video} language="hi" />` (words with no Audio node of their own: a video, a form's recording) |
 | `upscale_image` | `<image name="hero_large" tool="upscale_image" model="recraft-crisp-upscale" image={@hero} />` |
 | `remove_background` | `<video name="speaker_cut" tool="remove_background" model="robust_video_matting" url={@inputs.video} output_type="alpha-mask" />` |
 | `extract_frame` | `<image name="scene_3_frame" tool="extract_frame" video={@scene_3_clip} at_ms={1200} />` |

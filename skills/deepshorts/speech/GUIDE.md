@@ -114,7 +114,7 @@ an approved script.
 
 ## Next steps
 
-- Word timings (captions, a cut, a storyboard's words): put `captions={{ model: "scribe_v2", language: "hi" }}` on
+- Word timings (captions, a cut, a storyboard's words): put `captions={{ model: "scribe_v3", language: "hi" }}` on
   the voice's own line and link `@voiceover.captions`; every new sound brings new words (see
   `captions`). Never a separate Caption node transcribing a voice you made.
 - A talking avatar: `audio={@voiceover}` on `generate_avatar` (see `video`).

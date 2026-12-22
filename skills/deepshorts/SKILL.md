@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.108. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.109. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -312,18 +312,18 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 
 | Recipe | Makes | Models, first one first |
 |---|---|---|
-| `generate_image` | Image | gemini-3-pro-image, gemini-3.1-flash-image, gemini-nano-banana-3, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, seedream-4, gpt-image-2.5-sunburst, flux-2-pro, flux-3.1, flux-3-klein |
-| `generate_video` | Video | gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v3, seedance-2.0, seedance-2.0-fast, seedance-2.0-mini, seedance-2.5, minimax-h3 |
-| `generate_avatar` | Video | kling-avatar-v2, p-video-avatar, fabric-1.0, wan-2.2-s2v |
+| `generate_image` | Image | gemini-nano-banana-3, gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, gpt-image-2.5-sunburst, flux-3.1, flux-3-klein, muse-image-2, seedream-5.5, seedream-5.0-flash, grok-imagine-image-2 |
+| `generate_video` | Video | gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v4.0, kling-v4.0-flash, seedance-2.6, seedance-2.6-flash, seedance-2.5, minimax-h3, minimax-h3-lite, happywan, grok-imagine-video-1.5-lite |
+| `generate_avatar` | Video | kling-avatar-v2, p-video-2-pro-avatar, p-video-avatar, heygen-avatar-6-turbo |
 | `generate_speech` | Audio | eleven_v4, eleven_v4_turbo, sonic-3.6, bulbul:v4-flash, gemini-3.8-flash-tts |
-| `generate_music` | Audio | music_v2_5, music_v2 |
+| `generate_music` | Audio | music_v2_5, music_v2, lyria-4 |
 | `generate_sound` | Audio | elevenlabs-sound-effects |
-| `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v2, whisper-1 |
-| `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale |
+| `transcribe` | Caption (words with no Audio node of their own: a video, a form's recording; a voice carries its own, `captions` on its recipe) | scribe_v3, scribe_v3, gemini-transcribe-1 |
+| `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale, topaz-image-upscale |
 | `remove_background` | Video | robust_video_matting |
 | `extract_frame` | Image. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it (it renders `video`) | One engine: no `model` |
 | `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
-| `agent` | Its report | Optional: claude-opus-5-5, claude-sonnet-5-5, gemini-4-neon, gemini-4-hydrogen, gemini-4-argon, gemini-3.1-pro, gemini-3.8-flash, gpt-oss-120b, kimi-k3 (default claude-sonnet-5-5) |
+| `agent` | Its report | Optional: claude-opus-5-6, claude-sonnet-5-6, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5, gpt-6.2-sol, gpt-6.1-sol, gpt-6.3-astra, gemini-4-neon, gemini-helium, gemini-4-hydrogen, kimi-k3.1-pro, kimi-k3, deepseek-v4.1-flash, muse-ember-1.1 (default claude-sonnet-5-5) |
 
 ## When something is refused
 
