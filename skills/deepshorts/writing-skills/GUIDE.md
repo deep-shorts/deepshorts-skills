@@ -2,7 +2,7 @@
 name: writing-skills
 description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, design-systems, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type (for every type tags not prose, no sources file, no prices, samples and a cover; references/visual.md; references/motion-graphics.md for a theme and helpers), a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "26"
+  version: "27"
 ---
 
 # Saving work as a skill
@@ -234,7 +234,7 @@ skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n�
 |---|---|---|
 | Notes, a look, a list | `references/*.md`, `.txt`, `.json` (up to 1 MB) | `content`, or `fromUrl` |
 | A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a JPEG, PNG, WebP, MP4, MOV, WebM, MP3, WAV or M4A on the person's computer (`upload_media` on any of their canvases, as in `canvas`) |
-| A script | `scripts/{name}.canvas.js` or `.timeline.js` | `content` |
+| A script | `scripts/{name}.canvas.js`, `.timeline.js` or `.image.js` | `content` |
 | A motion graphic | `references/{name}.graphic.tsx` (200 KB) | `content` |
 | A look's helpers (Motion graphics, Design systems), one at most | `references/{slug}.helpers.tsx` (64 KB) | `content` |
 
@@ -261,7 +261,8 @@ as a file in `scripts/`:
   a flavor's scripts few. A setup script may lay out the whole pipeline as Drafts linked to each
   other, so each later step is only a `run`.
 - **The kind is in the file name**: `setup.canvas.js` runs with `canvas_script`,
-  `first-cut.timeline.js` with `doc_script`. Nothing else goes in `scripts/`, and no folders: each
+  `first-cut.timeline.js` with `doc_script` on a timeline, `poster.image.js` with `doc_script` on an
+  Image Editor node. Nothing else goes in `scripts/`, and no folders: each
   script sits straight in it, its name lowercase (`setup`, `first-cut`, `v1.2`).
 - **Start it with this comment**, `@use` first (one line: when to use it), then one `@param` per
   value the next run may change, no brackets for a required one:
@@ -280,7 +281,8 @@ if (params.research) { /* … */ }
 - Types: `boolean`, `number`, `string`, `text` (a long text such as a prompt), `string[]`,
   `number[]` (default like `[scenes=[]]`), choices (`"a"|"b"`), `node` or `node:image` (a node,
   no default). The code reads them as `params.research`; a timeline script's function takes
-  `{ video, kit, params, log }`.
+  `{ video, kit, params, log }`, a picture's `{ image, kit, params, log }`, where a `node` param is
+  the node: `image.picture("photo", kit.node(params.photo))`.
 - **Defaults that make it work as is**: a run with no params should do the usual thing.
 - The flavor's check validates it: a missing `@use`, an unknown type, a default that doesn't fit
   its type, no code, or another kind of file in `scripts/` is a problem to fix before publishing.

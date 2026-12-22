@@ -168,7 +168,8 @@ A refusal changes nothing. It names the line and the call, in the canvas's own w
 ## Scripts a flavor or skill ships
 
 A flavor or skill can ship scripts in its `scripts/` folder; the kind is in the file name:
-`*.canvas.js` runs with `canvas_script`, `*.timeline.js` with `doc_script`. `skill_get` gives each
+`*.canvas.js` runs with `canvas_script`, `*.timeline.js` with `doc_script` on a timeline,
+`*.image.js` with `doc_script` on an Image Editor node. `skill_get` gives each
 as `{path, kind, tool, use, params, header, code}`: `header` is a comment DeepShorts writes from
 the script's own (when to use it, how to run it as is, each param), `code` is the code alone.
 
@@ -183,7 +184,7 @@ canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", para
   defaults. Types: `boolean`, `number`, `string`, `text` (long text; @tags in it go as written),
   `string[]`, `number[]`, choices (`"en"|"hi"`), and `node` or `node:image` (give a node's id or
   name; the script gets the node). At most 16 KB.
-- `script` or `source`, never both. A `.timeline.js` sent here is refused, naming `doc_script`.
+- `script` or `source`, never both. A `.timeline.js` or an `.image.js` sent here is refused, naming `doc_script`.
 - Run it as is, or write your own from it (`source`): it's a starting point. A script you write
   needs no comment; `params` with `source` go to it as given, but a source that opens with a
   params comment (copied with its header, say) gets that comment's defaults, and its required

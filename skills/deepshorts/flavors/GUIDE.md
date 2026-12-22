@@ -2,7 +2,7 @@
 name: flavors
 description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "40"
+  version: "41"
 ---
 
 # Running a flavor
@@ -186,7 +186,7 @@ Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 in its first read; over MCP they are files you read as below.)
 
 A flavor may ship scripts in `scripts/`: `*.canvas.js` for `canvas_script`, `*.timeline.js` for
-`doc_script`. `skill_get` lists each in `files`; read one with `skill_get({skill, file:
+`doc_script` on a timeline, `*.image.js` for `doc_script` on an Image Editor node. `skill_get` lists each in `files`; read one with `skill_get({skill, file:
 "scripts/setup.canvas.js"})` for the header DeepShorts writes (when to use it, each param, how to
 run it as is), and add `code: true` for its code. Read the header when a step might use it; read the
 code only to adapt it. When its `@use` fits the step:
