@@ -11,7 +11,7 @@ typical seconds per image.
 | `gpt-image-2.6-flare` | ~40 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 1:2, 2:1, 1:3, 3:1; `resolution`: 1K, 2K, 4K (default 1K); `quality`: low, medium, high, xhigh, max (default medium); `background`: auto, opaque, transparent; `reference_images` |
 | `gpt-image-2.6-sunburst` | ~40 s | As Flare |
 | `gpt-image-2` | ~45 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9; `resolution`: 1K, 2K, 4K (default 1K); `quality`: low, medium, high (default medium); `background`: auto, opaque (no transparent: OpenAI refuses it for this model); `reference_images` |
-| `seedream-5.5` | ~20 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1; `resolution`: 1K, 2K (default); `reference_images`: up to 10 |
+| `seedream-5.5` | ~20 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1; `resolution`: 1K, 2K (default); `reference_images`: up to 10; `background`: auto, opaque, transparent |
 | `seedream-5.0-flash` | ~10 s | `prompt` (required); `aspect_ratio`: as Seedream 5.5; `resolution`: 1K, 2K (default); `reference_images`: up to 14; `background`: auto, opaque, transparent |
 | `muse-image-2` | ~15 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1, 5:7, 7:5; `resolution`: 1K, 1.5K, 2K (default); `reference_images`: up to 10 |
 | `grok-imagine-image-2` | ~15 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9, 1:2, 2:1; `resolution`: 1K (default), 2K; `quality`: low, medium (default); `reference_images`: up to 5 |
@@ -28,7 +28,7 @@ Notes:
 - GPT Image at `4K` in `1:1`, `2:3`, `3:4` or `4:5` (and their turns) comes out a little under 4K,
   the largest OpenAI makes at that shape (2880×2880 at `1:1`).
 - `background="transparent"` (`gemini-nano-banana-3`, GPT Image 2.6 Flare and Sunburst,
-  `seedream-5.0-flash`) gives a cut-out PNG: a sticker, a
+  `seedream-5.5`, `seedream-5.0-flash`) gives a cut-out PNG: a sticker, a
   product or a logo to lay over video.
 - GPT Image 2.5 and 2.6 at `xhigh` or `max` are the most detailed and the slowest: `max` costs
   about four times `high`. Keep it for a hero image or a dense layout.

@@ -19,7 +19,7 @@ pick. Times are typical per clip; "extra" settings are passed straight to the pr
 | `minimax-h3` | ~120 s | `start_image`, `end_image`, `reference_images` ≤9, `reference_videos` ≤3 (15 s in all), `reference_audios` ≤3 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 768p, 2K (default) | 4 to 15 | `generate_audio` (default on) |
 | `minimax-h3-lite` | ~80 s | `start_image`, `end_image`, `reference_images` ≤9, `reference_videos` ≤3, `reference_audios` ≤3 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 480p, 768p (default) | 4 to 15 | always has sound |
 | `happywan` | ~120 s | `start_image`, `end_image`, `reference_images` ≤50, `reference_videos` ≤10, `reference_audios` ≤10 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 480p, 720p (default), 1080p | 2 to 45 | `task`: generate, edit, extend; `generate_audio` |
-| `grok-imagine-video-1.5-lite` | ~40 s | `start_image` | 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3, 21:9 | 480p, 720p (default), 1080p | 1 to 15 (default 5) | from a start image only |
+| `grok-imagine-video-1.5-lite` | ~40 s | `start_image` | 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3, 21:9 | 480p, 720p (default), 1080p | 1 to 15 (default 5) | text or a start image; no references |
 
 `prompt` is required on every generate_video model.
 
@@ -34,7 +34,7 @@ any provider"): pick another value or another model.
   off is refused.
 
 Rough price order, cheapest first, per second at 720p: grok-imagine-video-1.5-lite,
-minimax-h3-lite (at 768p), veo-3.1-lite, kling-v4.0-flash, gemini-omni-1.2-flash,
+minimax-h3-lite (at 768p), veo-3.1-lite, gemini-omni-1.2-flash, kling-v4.0-flash,
 seedance-2.6-flash, veo-3.1-fast, happywan, minimax-h3 (at 2K), kling-v4.0, seedance-2.5,
 seedance-2.6, veo-3.1. Kling, Seedance, MiniMax H3 and HappyWan also bill each second of a
 video given (`reference_videos`, or Kling's `video`): trim it to the part that matters. Native
