@@ -13,7 +13,6 @@ typical seconds per image.
 | `gpt-image-2` | ~45 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9; `resolution`: 1K, 2K, 4K (default 1K); `quality`: low, medium, high (default medium); `background`: auto, opaque (no transparent: OpenAI refuses it for this model); `reference_images` |
 | `seedream-5.5` | ~20 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1; `resolution`: 1K, 2K (default); `reference_images`: up to 10; `background`: auto, opaque, transparent |
 | `seedream-5.0-flash` | ~10 s | `prompt` (required); `aspect_ratio`: as Seedream 5.5; `resolution`: 1K, 2K (default); `reference_images`: up to 14; `background`: auto, opaque, transparent |
-| `muse-image-2` | ~15 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1, 5:7, 7:5; `resolution`: 1K, 1.5K, 2K (default); `reference_images`: up to 10 |
 | `grok-imagine-image-2` | ~15 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9, 1:2, 2:1; `resolution`: 1K (default), 2K; `quality`: low, medium (default); `reference_images`: up to 5 |
 | `gpt-image-2.5-sunburst` | ~20 s | `prompt` (required); `aspect_ratio`: as 2.6 Sunburst; `resolution`: 1K, 2K, 4K (default 1K); `quality`: low, medium, high, xhigh, max (default medium); `reference_images` |
 | `flux-3.1` | ~15 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1, 5:7, 7:5; `resolution`: 1K, 1.5K, 2K, 2.5K, 3.5K, 4K (default 1.5K, about 2 megapixels: 1080×1920 at 9:16); `mode`: quality, fast (default quality; fast costs about half); `reference_images`: up to 10 |
@@ -34,7 +33,7 @@ Notes:
   about four times `high`. Keep it for a hero image or a dense layout.
 - FLUX sizes go in steps between 1K and 4K: `1.5K` is about 2 megapixels, enough for a reel.
 - `seedream-5.5` and `grok-imagine-image-2` charge a little for each reference image too.
-- `flux-3-klein` and `muse-image-2` are the cheapest images: drafts and many quick
+- `flux-3-klein` is the cheapest image: drafts and many quick
   variations.
 
 ## Upscale

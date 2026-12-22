@@ -1,6 +1,6 @@
 ---
 name: image
-description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-nano-banana-3 (the default), flux-3.1, gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, gpt-image-2.5-sunburst, seedream-5.5, seedream-5.0-flash, flux-3-klein, muse-image-2 and grok-imagine-image-2, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
+description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-nano-banana-3 (the default), flux-3.1, gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, gpt-image-2.5-sunburst, seedream-5.5, seedream-5.0-flash, flux-3-klein and grok-imagine-image-2, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
 metadata:
   version: "8"
 ---
@@ -44,7 +44,7 @@ Every model's list: `references/models.md`.
 | The cheapest good image; editing one image while keeping it recognisable | `seedream-5.5` |
 | The most detail OpenAI gives: dense layouts, a hero image (`quality="xhigh"` or `"max"`) | `gpt-image-2.5-sunburst` |
 | A quick, cheap image with a transparent background | `seedream-5.0-flash` |
-| A second look from another maker: photoreal people and scenes | `muse-image-2`, `grok-imagine-image-2` |
+| A second look from another maker: photoreal people and scenes | `grok-imagine-image-2` |
 | The newest FLUX: fine detail and typography up to `4K`, up to 10 references, a `fast` mode | `flux-3.1` |
 | The cheapest image of all: drafts and many variations | `flux-3-klein` |
 

@@ -110,7 +110,7 @@ A vague task gives a vague report.
 | `claude-haiku-5-5` | text, images, documents | Short, simple jobs, quickly |
 | `gpt-6.2-sol`, `gpt-6.1-sol` | text, images | Clean, quick work for less |
 | `gemini-4-neon` | text, images, video, audio, documents | Not for watching or listening yet (below) |
-| `gemini-helium`, `gemini-4-hydrogen` | text, images, video, audio, documents | The same, faster and cheaper |
+| `gemini-4-hydrogen` | text, images, video, audio, documents | The same, faster and cheaper |
 | `deepseek-v4.1-flash`, `muse-ember-1.1` | text, images | The cheapest: plain text work |
 
 No agent is sent a sound or a video yet, whatever its model reads: what reaches it is text and
