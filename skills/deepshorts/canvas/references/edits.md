@@ -219,3 +219,16 @@ Unsorted, before its groups). A `<group>` line outside any
 | `[INVALID] Line 11: @scene_1 is being made: wait for it or cancel it, then change its recipe.` | wait for it as the `canvas` skill says (or `run_cancel`), then change it with `run: true` |
 
 Every problem in a call is listed at once: fix them all before you send it again.
+
+## When others change it too
+
+- Answers may carry `others`: "4 changes by others since rev 44: canvas_changes for the list",
+  once for those changes (again only when more come).
+  Call `canvas_changes({canvas})` (add `patch: true` for the changes as JSON Patch) and read
+  those nodes again before you build on them. `canvas_changes` never shows less than everything
+  since what you were last shown, whatever `since` you pass.
+- A view that shows part of the canvas
+  (one group or node, groups collapsed, or cut for length) counts as reading the rest only when
+  you haven't read the canvas yet, or what you read is too old to check from
+  (`[STALE] Read the canvas again…`).
+- A node deleted since is named by its last name and id in answers: `@paint (deleted, n_5nh605s5)`.
