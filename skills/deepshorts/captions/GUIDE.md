@@ -35,7 +35,7 @@ captions (read `canvas` first). They live in one of two places:
 |---|---|---|
 | `scribe_v3` (default) | ~15 s | ElevenLabs Scribe: word timings, Indian languages, mixed Hindi and English |
 | `scribe_v2` | ~15 s | The version before |
-| `gemini-transcribe-1` | ~20 s | Google: a second opinion, or when Scribe struggles with a recording. It tells speakers apart up to 15 minutes, and keeps no sound tags |
+| `gemini-transcribe-1` | ~20 s | Google: a second opinion, or when Scribe struggles with a recording. It tells speakers apart up to 15 minutes, and keeps no sound tags. Its words run on to the next one's start, so pauses don't show: use Scribe to cut silences. It takes a language only with its region (`hi-IN`), and finds any other itself |
 
 A short transcription often comes back done in the same call; a long recording runs longer:
 wait `checkAfterSeconds`, then `run_status`.
