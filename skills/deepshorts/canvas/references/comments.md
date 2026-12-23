@@ -1,12 +1,12 @@
 # Comments, in full
 
-Part of the `canvas` skill. A comment is a person's note on a whole node, or on one clip or scene of
-a timeline: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
+Part of the `canvas` skill. A comment is a person's note on a whole node, or on one clip, scene or
+moment of a timeline: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
-comment_list({canvas, status?, node?, cursor?})   → {threads: [{id, node: {id, name, deleted}, status, first, by, replies, made_on, now, item?}], cursor?}
-comment_read({canvas, thread})                    → {id, status, node: {id, name, deleted, line, made_on, now}, item?, messages: [{id, kind, text, by, at}], next}
+comment_list({canvas, status?, node?, cursor?})   → {threads: [{id, node: {id, name, deleted}, status, first, by, replies, made_on, now, item?, moment?}], cursor?}
+comment_read({canvas, thread})                    → {id, status, node: {id, name, deleted, line, made_on, now}, item?, moment?, messages: [{id, kind, text, by, at}], next}
 comment_reply({canvas, thread, text})             → {id, thread, status}
 comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
 ```
@@ -64,6 +64,17 @@ On a Timeline node a comment can sit on one part: `item: {kind: clip | scene, id
   for can't be done any more, say so in the reply.
 - The comment lives beside the timeline, never in it: `doc_print` doesn't show it, and your edits
   never move or delete it.
+
+## A comment on a moment
+
+A comment can sit on a time of a timeline's video: `moment: {at: "0:12.6", ms, scene?, gone}`.
+
+- `at` and `ms` are where it is **now**: it is pinned inside its scene and moves with it. The words
+  are about what shows or sounds then.
+- `next` is `node_look` with that `atMs`, so you see the frame the person saw, then `doc_print` for
+  its scene. Look before you change anything.
+- `gone: true`: its scene is no longer in the timeline; `at` is the time it was. Read the comment as
+  one on the whole timeline.
 
 ## Refusals
 
