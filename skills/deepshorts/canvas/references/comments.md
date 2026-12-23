@@ -62,7 +62,8 @@ On a Timeline node a comment can sit on one part: `item: {kind: clip | scene, id
 - `next` looks at just that part, then reads it. `node_look` with `scene="…"` draws a scene's
   start, middle and end; with `around="…"` a clip's entrance, middle and exit. A small clip comes
   with an `area` too: add it to the same look when the words are about a detail (text, an edge, a
-  gap). A sound has nothing to look at.
+  gap). A clip pressed on one frame has that frame first: the words are likely about what shows then.
+  A sound has nothing to look at.
 - Then `doc_print`, narrowed to it: `scene="…"` for a scene or a clip in one, `from`/`to`
   seconds for a clip on a lane outside the scenes (captions, music, an overlay).
 - `gone: true`: the part is no longer in the timeline (deleted, merged, the cut made again);
