@@ -1,7 +1,7 @@
 # Comments, in full
 
 Part of the `canvas` skill. A comment is a person's note on a whole node, on one clip, scene or
-moment of a timeline, or on a layer or moment of a motion graphic: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
+moment of a timeline, on a line of its captions, or on a layer or moment of a motion graphic: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
@@ -85,9 +85,19 @@ graphic: the clip's `item`, with `layer` naming the layer inside it.
   say which, ask with `comment_reply`.
 - `gone: true`: the source no longer names it.
 
+## A comment on a caption line
+
+On a timeline's captions: the clip's `item`, with `line: {id, text}`: one segment of them.
+
+- `line.id` is the segment's id, as `doc_print` lists it (`// segments of item_…`) and the caption ops
+  take it. `line.text` is what it said when the comment was written.
+- `next` is `node_look` at the frame the person was on, then `doc_print` round it. A fix to the words is the
+  captions' own (the `captions` skill); how it looks is the segment's style or the track's.
+- If no segment has that id now, the captions were cut again: find the line by its words.
+
 ## One comment on several things
 
-`item.others` lists the rest: clips, scenes or layers of the same node. The words are about all of
+`item.others` lists the rest: clips, scenes, layers or caption lines of the same node. The words are about all of
 them, so change each one, and look at them together (`next` has one frame, or each one's) before
 you resolve it. One that is `gone` is skipped; say so in the reply.
 
