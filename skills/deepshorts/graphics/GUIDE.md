@@ -2,7 +2,7 @@
 name: graphics
 description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit and its operations, doc_check, node_look on the Live graphic, a render; never node_write for its content), a skill's graphic file and its helpers, size by width and height inputs, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
-  version: "37"
+  version: "38"
   taggable: "true"
 ---
 
@@ -124,6 +124,9 @@ you write only the subject.
   On the edit, the server pins the skill's newest helpers to this graphic; `doc_print` shows
   the pin (`lib pixel-art v4`, with `(v5 available)` when there's a newer one). A pin holds
   when the skill changes: a graphic never changes by itself.
+- **Set the theme once** when the skill ships one (`## Theme` on its page): wrap the scene in
+  `<Theme theme={THEMES.warm}>` (or a brand kit's colours and font by role) and every helper
+  draws in it; `useTheme()` reads it only inside `<Theme>`.
 - **Pass props** for what the look varies (colours, sizes, a banner): `<Sprite colors={{…}} />`.
   `doc_check` warns on a prop a helper doesn't take.
 - `lib.update {slug}` moves the pin to the newest helpers and checks again. `lib.copy {slug}`
@@ -164,7 +167,11 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
    `doc_check` lists them all. It lists what it changed in `changed`, a line each.
 7. **Look at it** before you render: `node_look({canvas, node})` draws the Live graphic as it is
    now, unsaved edits too (`atMs` for the moments that matter: each step's last frame, where text
-   is longest). A drawn look is charged a little; a render's frames are free.
+   is longest). A drawn look is charged a little; a render's frames are free. Look at the whole
+   frame first, then with `area: "x,y,w,h"` (the graphic's pixels) on what needs checking: a
+   fine edge, small words, Hindi; it is cut at full size and drawn up to 3 times bigger. When a
+   detail isn't clear, look again with one or two moments (each drawn bigger), or an `area`, not 8
+   at once.
 8. **Render it** (`run` it, see "Looking and rendering"): that makes the node's
    next version with its compiled graphic (refused while errors remain).
 

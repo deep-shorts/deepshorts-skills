@@ -2,7 +2,7 @@
 name: flavors
 description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "40"
+  version: "41"
 ---
 
 # Running a flavor
@@ -186,7 +186,7 @@ Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 in its first read; over MCP they are files you read as below.)
 
 A flavor may ship scripts in `scripts/`: `*.canvas.js` for `canvas_script`, `*.timeline.js` for
-`doc_script`. `skill_get` lists each in `files`; read one with `skill_get({skill, file:
+`doc_script` on a timeline, `*.image.js` for `doc_script` on an Image Editor node. `skill_get` lists each in `files`; read one with `skill_get({skill, file:
 "scripts/setup.canvas.js"})` for the header DeepShorts writes (when to use it, each param, how to
 run it as is), and add `code: true` for its code. Read the header when a step might use it; read the
 code only to adapt it. When its `@use` fits the step:
@@ -264,8 +264,8 @@ runs, then wait for it and read what came back before the next part (`canvas` sk
 For a part done with `canvas_edit`, a script's `canvas.add(...)` as a line:
 
 ```text
-canvas.add("caption", {group: "Source", name: "transcript", recipe: {tool: "transcribe", model: "scribe_v2", settings: {url: "@n_b2m6t9xk.video"}}})
-→ '    <caption name="transcript" tool="transcribe" model="scribe_v2" url={@inputs.video} />'   (the first line in Source)
+canvas.add("caption", {group: "Source", name: "transcript", recipe: {tool: "transcribe", model: "scribe_v3", settings: {url: "@n_b2m6t9xk.video"}}})
+→ '    <caption name="transcript" tool="transcribe" model="scribe_v3" url={@inputs.video} />'   (the first line in Source)
 ```
 
 ## A worked run: "EV price breakdown"
@@ -274,11 +274,11 @@ Inputs: `car_and_price`, `video` (the creator's take), `voice` (a Library voice,
 
 ```text
 1. node_read the inputs node (its id from the view); skill_get the tagged brand kit and caption style.
-2. canvas_edit (Source): transcribe {@inputs.video} directly (scribe_v2, language="hi"), run: true.
+2. canvas_edit (Source): transcribe {@inputs.video} directly (scribe_v3, language="hi"), run: true.
 3. web_search / web_scrape the on-road price and loan rates; write @research with sources (see research).
 4. node_write name "script" (context: the research and transcript nodes' ids); checkpoint: the script.
 5. canvas_edit (Voice, Visuals): generate_speech with voice_id {@voice}, text {@script}, and
-   captions={{ model: "scribe_v2", language: "hi" }} when its words are needed (a voice carries its
+   captions={{ model: "scribe_v3", language: "hi" }} when its words are needed (a voice carries its
    own; never a Caption node transcribing it); one generate_image per scene at the flavor's model
    and 9:16; run: true.
 6. The timeline; give the person @edit's node link to watch it Live (no render yet). Once

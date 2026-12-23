@@ -1,8 +1,8 @@
 ---
 name: speech
-description: Making voice-overs and dialogue on a DeepShorts canvas with the generate_speech recipe - voices as [{voice_id, text}], Library voices and their providers, choosing among eleven_v4, eleven_v3, eleven_multilingual_v2, eleven_flash_v2_5, sonic-3.6, bulbul:v4-flash, bulbul:v3 and gemini-3.8-flash-tts, several speakers, language and instructions, checking a voice cheaply. Read before placing your first speech recipe; before writing a script that will be spoken, read speech-direction with skill_get.
+description: Making voice-overs and dialogue on a DeepShorts canvas with the generate_speech recipe - voices as [{voice_id, text}], Library voices and their providers, choosing among eleven_v4, eleven_v4_turbo, sonic-3.6, bulbul:v4-flash and gemini-3.8-flash-tts, several speakers, language and instructions, checking a voice cheaply. Read before placing your first speech recipe; before writing a script that will be spoken, read speech-direction with skill_get.
 metadata:
-  version: "5"
+  version: "7"
 ---
 
 # Speech
@@ -31,7 +31,7 @@ A Library voice is a **voice setting**: the provider's voice id, the model it sp
 language, speed, instructions and other settings. Link it and leave the model out:
 
 ```text
-library_search({type: "voice", query: "calm teacher", language: "hi"})
+library_search({type: "voice", query: "teacher", language: "hi"})
 → items: [{id: "li_v8k2m4qa", type: "voice", name: "Example narrator", scope: "private", status: "ready", description: "A calm Hindi teacher…", voice: {provider: "elevenlabs", model: "eleven_v4", language: "hi"}}]
 library_use({canvas: "s_k3f9qm2t", item: "li_v8k2m4qa", name: "narrator", group: "Voice"})
   <audio name="voiceover" tool="generate_speech" voices={[{voice_id: @narrator, text: "{@script}"}]} />
@@ -69,12 +69,9 @@ library_use({canvas: "s_k3f9qm2t", item: "li_v8k2m4qa", name: "narrator", group:
 | Need | Model |
 |---|---|
 | The default: ElevenLabs' newest, expressive, audio tags | `eleven_v4` |
-| Expressive delivery with audio tags; several speakers | `eleven_v3` |
-| A plain, steady read in many languages; no tags | `eleven_multilingual_v2` |
-| Fast and half the price; drafts, long scripts; no tags | `eleven_flash_v2_5` |
+| The same voices, tags and languages, faster and about half the price; drafts, long scripts | `eleven_v4_turbo` |
 | Cartesia voices, one speaker | `sonic-3.6` |
 | Hindi-first, Sarvam's newest (67 personas), one speaker, up to 2,500 characters a request | `bulbul:v4-flash` |
-| Sarvam's earlier model, 11 Indian languages, one speaker, up to 2,500 characters | `bulbul:v3` |
 | Gemini's named voices, `instructions`, up to 2 speakers | `gemini-3.8-flash-tts` |
 
 Speakers per node: ElevenLabs models take several, Gemini up to 2, the others one. A node speaks on
@@ -87,7 +84,7 @@ Split a dialogue into one `voices` entry per turn and drop the `Name:` labels (a
 read aloud):
 
 ```text
-  <audio name="podcast" tool="generate_speech" model="eleven_v3" voices={[{voice_id: @host, text: "So is a ₹1.38 crore EV ever worth it?"}, {voice_id: @guest, text: "Only if you drive it a lot. Let's do the maths."}]} language="en" />
+  <audio name="podcast" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @host, text: "So is a ₹1.38 crore EV ever worth it?"}, {voice_id: @guest, text: "Only if you drive it a lot. Let's do the maths."}]} language="en" />
 ```
 
 ## The words
@@ -95,8 +92,9 @@ read aloud):
 Before writing or marking up a script, read `skill_get({skill: "speech-direction"})`: writing for the
 ear, expressive delivery, Hindi, Hinglish and other Indian languages. Whoever writes it:
 
-- Square-bracket audio tags (`[laughs]`, `[whispers]`) work **only on eleven_v3 and eleven_v4**.
-  Every other model reads them aloud: remove them.
+- Square-bracket audio tags (`[laughs]`, `[whispers]`) work **only on eleven_v4 and eleven_v4_turbo**.
+  Other models read a bracket word aloud, except their own few marks (`references/models.md`,
+  *What each model reads aloud*): remove every other one.
 - Numbers, currency and abbreviations are read as written: write them as they are said.
 - **The words shown and the words said may differ.** Keep `@script` as the person reads and approves
   it ("₹5 lakh at 9%") and, when it has numbers or abbreviations, `@script_spoken` as it's said
@@ -116,7 +114,7 @@ an approved script.
 
 ## Next steps
 
-- Word timings (captions, a cut, a storyboard's words): put `captions={{ model: "scribe_v2", language: "hi" }}` on
+- Word timings (captions, a cut, a storyboard's words): put `captions={{ model: "scribe_v3", language: "hi" }}` on
   the voice's own line and link `@voiceover.captions`; every new sound brings new words (see
   `captions`). Never a separate Caption node transcribing a voice you made.
 - A talking avatar: `audio={@voiceover}` on `generate_avatar` (see `video`).

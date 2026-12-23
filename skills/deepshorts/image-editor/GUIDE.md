@@ -2,7 +2,7 @@
 name: image-editor
 description: Layered pictures on a DeepShorts canvas (an Image Editor node) - covers, posters, thumbnails, quote cards and carousel slides built from photos, shapes and real text that stay editable, in any script including Hindi. Placing the node, building the picture with a script (doc_script), small text edits (doc_edit), looking at the picture's Draft whole, by layer or close up (node_look with looks), saving and rendering it to a PNG or JPEG. Read before making or changing one.
 metadata:
-  version: "1"
+  version: "2"
 ---
 
 # Image Editor
@@ -79,6 +79,12 @@ A new id goes on top; one that is there is changed and keeps what you don't name
 exposure contrast brightness clarity fade shadows-highlights levels curves glow rays vignette · saturation vibrance warmth grayscale tint two-colors color-wash color-grade keep-color one-hue hue invert posterize threshold · blur motion-blur zoom-blur sharpen grain paper printed-dots pixelate wear color-split perspective warp displace
 
 The answer: each layer changed and where it shows, the problems (words cut off, too small, over other words; never words over a photo or a shape: look for those) and your log; or a refusal with its line, and nothing changed.
+
+**A script a flavor or skill ships** (`skill_get` lists it in `files`, a `*.image.js`) runs by name, its params checked and its defaults filled; read its header first (`skill_get` with `file`). A node param takes the picture node's id or name:
+
+```text
+doc_script({canvas, node: "n_…", message: "The poster", script: "event-kit/scripts/poster.image.js", params: {photo: "mountain", title: "Above the clouds"}})
+```
 
 ## Changing what is there
 

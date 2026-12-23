@@ -138,7 +138,7 @@ the end of the canvas while others work on it.
 canvas_script({canvas: "s_k3f9qm2t", source: `
 canvas.addStage("Audio");
 canvas.addGroup("Music", { stage: "Audio" });
-canvas.add("audio", { group: "Music", name: "music", recipe: { tool: "generate_music", model: "music_v2", prompt: "Calm lo-fi piano", settings: { length_ms: 30000 } } });
+canvas.add("audio", { group: "Music", name: "music", recipe: { tool: "generate_music", model: "music_v2_5", prompt: "Calm lo-fi piano", settings: { length_ms: 30000 } } });
 `})
 → applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
 ```
@@ -159,7 +159,7 @@ Add a stage after an existing stage. `</stage>` appears once per stage, so ancho
 
 ```text
 edits: [{old: '<stage name="Publish" id="st_q9v4b6ne">',
-         new: '<stage name="Audio">\n  <group name="Music">\n    <audio name="music" tool="generate_music" model="music_v2" prompt="Calm lo-fi piano, slow, no vocals, gentle fade at the end" length_ms={30000} />\n  </group>\n</stage>\n<stage name="Publish" id="st_q9v4b6ne">'}]
+         new: '<stage name="Audio">\n  <group name="Music">\n    <audio name="music" tool="generate_music" model="music_v2_5" prompt="Calm lo-fi piano, slow, no vocals, gentle fade at the end" length_ms={30000} />\n  </group>\n</stage>\n<stage name="Publish" id="st_q9v4b6ne">'}]
 → applied: ["added stage Audio", "added group Music in Audio", "added @music (Draft) in Music"]
 ```
 
@@ -199,7 +199,7 @@ Unsorted, before its groups). A `<group>` line outside any
 | `[INVALID] Line 12: gemini-3.1-flash-image takes reference images up to 14, not 16.` | Fit the model's limits (the media skill lists them) |
 | `[INVALID] Line 12: reference_images takes images; @script is a text node.` | Link a node of the right kind |
 | `[INVALID] Line 9: @scene_3 would use itself through @prompt_3: links can't make a loop.` | Remove the link that closes the loop |
-| `[INVALID] seedance-2.0-fast goes up to 720p.` | Use a value the model takes, or another model |
+| `[INVALID] seedance-2.6-flash goes up to 1080p.` | Use a value the model takes, or another model |
 | `[INVALID] MiniMax H3 can't make 768p without generated audio.` | Each setting is fine alone, not together: change one of those named, or pick another model |
 | `[INVALID] @clip: Veo 3.1 on openrouter can't take 1 reference image.` | That provider (or every provider, with no `on`) takes fewer links with these settings: remove a link, change the setting named, or pick another model |
 | `[STALE] Read the canvas first.` | `canvas_view` the canvas, then send the same edits |
@@ -219,3 +219,16 @@ Unsorted, before its groups). A `<group>` line outside any
 | `[INVALID] Line 11: @scene_1 is being made: wait for it or cancel it, then change its recipe.` | wait for it as the `canvas` skill says (or `run_cancel`), then change it with `run: true` |
 
 Every problem in a call is listed at once: fix them all before you send it again.
+
+## When others change it too
+
+- Answers may carry `others`: "4 changes by others since rev 44: canvas_changes for the list",
+  once for those changes (again only when more come).
+  Call `canvas_changes({canvas})` (add `patch: true` for the changes as JSON Patch) and read
+  those nodes again before you build on them. `canvas_changes` never shows less than everything
+  since what you were last shown, whatever `since` you pass.
+- A view that shows part of the canvas
+  (one group or node, groups collapsed, or cut for length) counts as reading the rest only when
+  you haven't read the canvas yet, or what you read is too old to check from
+  (`[STALE] Read the canvas again…`).
+- A node deleted since is named by its last name and id in answers: `@paint (deleted, n_5nh605s5)`.

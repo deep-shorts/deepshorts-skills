@@ -60,7 +60,7 @@ it. `upload_media`, `canvas_changes`, `canvas_list` and `canvas_create` exist ov
 <stage name="Input" id="st_k3f9qm2t">
   <input name="inputs" id="n_b2m6t9xk" fields="video, topic, voice" state="ready" v="1" />
   <group name="Source" id="g_7cy1eawb">
-    <caption name="transcript" id="n_d7q4h2yn" tool="transcribe" model="scribe_v2" url={@inputs.video} language="hi" state="ready" v="1" />
+    <caption name="transcript" id="n_d7q4h2yn" tool="transcribe" model="scribe_v3" url={@inputs.video} language="hi" state="ready" v="1" />
   </group>
 </stage>
 <stage name="Script" id="st_m4q8z2rw">
@@ -337,27 +337,10 @@ links and JSON views: `references/nodes.md`.
 
 ## A sound's beats
 
-An Audio or a Video node can hold its sound's **beats**: where each beat and bar falls, so cuts
-and graphics land on the music (what they hold and when to get them: `music`, "A track's
-beats"). They are found from the sound, into the same version, as a voice's captions are.
-
-| You want | Do |
-|---|---|
-| A new sound that brings its beats | Write `beats={{ model: "beat-this" }}` on its line, after its settings and `captions`, and run it. Later sounds of that node bring new ones |
-| Beats for a sound that has none (a Library track, an upload, a video) | `run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`: a new version, the same sound. About 15 seconds |
-| Its beats failed (the sound landed) | The same `run` again finds them into that version |
-| To read them | `node_read`: `outputs.beats` (the grid) and `outputs.sound` (`sections`, `jumps`, `drops`, `quiet`, `hit`); `from`/`to` add the loudness curve. Also in `library_get`; every beat is `library_view`'s |
-| No beats any more | `node_write({canvas, node: "n_m7u2s5ic", baseVersion: 2, remove: ["beats"]})`: the sound stays, later sounds come without them |
-
-- **Links:** `@music.beats` is the whole map and `@music.beats.times` every beat, in seconds from
-  the start of the file; the rest by name: `.bars` (which of `times` start a bar,
-  from 0: places, not seconds; a script's and a graphic's `bars` are times), `.bpm`, `.perBar`,
-  `.steady`, `.sound.sections`, `.sound.jumps`, `.sound.curve`, `.sure` (`.parts`, `.hits` still work). In a prompt, `{@music.beats.bpm}`. A run that reads them
-  waits; with none it is refused: "@music has no beats yet: generate its beats, then run
-  this again."
-- A sound with no steady beat still lands Ready, and a link to its tempo is refused:
-  "@music.beats.bpm has no value: @music has no steady beat."
-- Any other kind of node: "Beats go on an Audio or a Video node."
+An Audio or a Video node can hold its sound's **beats**, so cuts and graphics land on the music.
+For a new sound write `beats={{ model: "beat-this" }}` on its line; for a sound that has none,
+`run({canvas, target: ["n_m7u2s5ic"], only: "beats"})`. Reading, linking (`@music.beats.times`),
+removing them, and the refusals: `references/beats.md`.
 
 ## What a run will cost
 
@@ -419,8 +402,13 @@ estimate({canvas: "s_k3f9qm2t", plan: [
     exit) or `changed: true` (what your own last edit
     touched). A graphic takes `atMs` or `count`. Beside the sheet, `notes` names a moment that
     looks black or blank and text that's hard to read on what's behind it. A drawn look costs a
-    little, so look where `doc_check` points or at what you changed, not at every frame. Ask for
-    3 or 4 moments when you need to read small text; one moment for detail.
+    little, so look where `doc_check` points or at what you changed, not at every frame.
+  - **Close up**: look at the whole frame first, then again with `area: "x,y,w,h"` (in the
+    video's pixels) on what needs checking: a fine edge, small words, Hindi. It is cut at full
+    size and drawn up to 3 times bigger, the same box at every moment, on a timeline, a graphic,
+    a video, an image or a render. The moments share one sheet, so fewer are drawn bigger (one
+    fills it, eight are small): when a detail isn't clear, look again with one or two moments, or
+    an `area`, not up to 8 at once.
   - **A video** gives 4 frames evenly by default, or `count`, or `atMs` (not both), at any size
     and length (`LIMIT`: its frames took too long to find; ask for one moment at a time). **An
     image**: its still. Both are free.
@@ -436,6 +424,7 @@ estimate({canvas: "s_k3f9qm2t", plan: [
 ```text
 node_look({canvas, node: "n_eeeeeeee", around: "item_title"})          → frames, notes + the sheet
 node_look({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [500, 6000, 12000]})
+node_look({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [6000], area: "60,1500,420,200"})
 ```
 
 ## Bulk changes: canvas_script
@@ -507,10 +496,7 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
   leave `rev` out. Never read the canvas: `[STALE] Read the canvas first.`
 - A write that lands does not change what you have read, and its answer has no `rev`: only
   `canvas_view` and `canvas_changes` answer one. To see what others changed, call
-  `canvas_changes` or `canvas_view`. A view that shows part of the canvas
-  (one group or node, groups collapsed, or cut for length) counts as reading the rest only when
-  you haven't read the canvas yet, or what you read is too old to check from
-  (`[STALE] Read the canvas again…`).
+  `canvas_changes` or `canvas_view`.
 - A write is refused when someone else changed the same thing since you read (the same field,
   the node you delete, a node your text names that was renamed or added since). Nothing of it
   lands. The refusal says who, what and the value now:
@@ -518,16 +504,11 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
   and `patch`. Read it, decide (keep theirs, or write again on top of theirs), and write again:
   you have now seen everything up to its `rev`. After 3 refusals on the same field, stop and
   tell the person.
-- Answers may carry `others`: "4 changes by others since rev 44: canvas_changes for the list",
-  once for those changes (again only when more come).
-  Call `canvas_changes({canvas})` (add `patch: true` for the changes as JSON Patch) and read
-  those nodes again before you build on them. `canvas_changes` never shows less than everything
-  since what you were last shown, whatever `since` you pass.
 - In a message to the person, tag a node as `[@name](ds://node/n_k3f9qm2t)`, with its name as it is
   now; a later rename doesn't change old messages.
-- A node deleted since is named by its last name and id in answers: `@paint (deleted, n_5nh605s5)`.
 - A `node_write` from a `baseVersion` older than a version someone else made since is
   `CHANGED` too (`Sumeet changed @script · version just now.`): read the node again, then write.
+- Answers with `others`, partial views, deleted nodes: `references/edits.md`, "When others change it too".
 - Never quietly undo a person's change. If you must, say so in the edit's `message` and in your reply.
 
 ## Comments

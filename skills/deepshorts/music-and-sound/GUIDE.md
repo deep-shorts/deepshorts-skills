@@ -1,8 +1,8 @@
 ---
 name: music-and-sound
-description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2, length_ms at least 3000) and the generate_sound recipe (elevenlabs-sound-effects, length_ms up to 22000), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
+description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2_5, music_v2 or lyria-4, length_ms, force_instrumental) and the generate_sound recipe (elevenlabs-sound-effects, length_ms 500 to 30000, prompt_influence, loop), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
 metadata:
-  version: "5"
+  version: "6"
 ---
 
 # Music and sound
@@ -28,15 +28,21 @@ Generate when nothing fits, or when the flavor asks for a fresh bed.
 ## generate_music
 
 ```text
-  <audio name="music" tool="generate_music" model="music_v2" prompt="Warm lo-fi hip hop, slow tempo, soft piano and vinyl crackle, instrumental, no vocals, fades out gently" length_ms={32000} />
+  <audio name="music" tool="generate_music" model="music_v2_5" prompt="Warm lo-fi hip hop, slow tempo, soft piano and vinyl crackle, fades out gently" length_ms={32000} force_instrumental={true} />
 ```
+
+Models: `music_v2_5` (the first, ElevenLabs' newest: better sound and closer to the prompt) and
+`music_v2` take the same settings. `lyria-4` is Google's: 45 seconds to 5 minutes, songs with a real
+structure; its length is only asked for, so check `durationMs` when it's done.
 
 | Setting | Notes |
 |---|---|
 | `prompt` | Required. Mood, tempo, instruments, genre and how it ends, in one clear sentence |
-| `length_ms` | Required, at least 3000: the video's length plus a second or two for the fade (30 s is `30000`) |
+| `length_ms` | Required, 3000 to 600000 (`lyria-4`: 45000 to 300000): the video's length plus a second or two for the fade (30 s is `30000`) |
+| `force_instrumental` | Optional, `true` or `false` (left out: off). On, the track is sure to have no singing; off, the prompt decides |
 
-- Music under narration must have **no singing**: write "instrumental, no vocals" in the prompt.
+- Music under narration must have **no singing**: set `force_instrumental={true}`. Without it the
+  model may write and sing lyrics, whatever the prompt says.
 - Good: "upbeat Bollywood-inspired electronic, medium tempo, dhol and synth, instrumental,
   clean ending". Weak: "nice music".
 - Music takes about 40 s: it comes back running. Place it with the voice and visuals so it runs
@@ -53,10 +59,14 @@ Generate when nothing fits, or when the flavor asks for a fresh bed.
   <audio name="whoosh" tool="generate_sound" model="elevenlabs-sound-effects" prompt="A short, soft whoosh for a card sliding in from the right" length_ms={1200} />
 ```
 
+It runs on ElevenLabs' Sound Effects v3.
+
 | Setting | Notes |
 |---|---|
 | `prompt` | Required. The sound as an event: "a cash register ding", "a phone notification ping", "paper tearing" |
-| `length_ms` | Required, up to 22000. Most effects are 500 to 2000 ms |
+| `length_ms` | Required, 500 to 30000. Most effects are 500 to 2000 ms |
+| `prompt_influence` | Optional, 0 to 1 (left out: ElevenLabs uses 0.3). Higher follows the words more closely and varies less between takes; lower adds variety |
+| `loop` | Optional, `true` or `false` (left out: off). On, the sound repeats without a seam: for an ambience or a bed under a scene, not for a one-off hit |
 
 - **Read `sound-effects` first**: when a sound effect helps and when it doesn't, how loud, and
   DeepShorts' Global sound effects to pick from. Generate only what the
