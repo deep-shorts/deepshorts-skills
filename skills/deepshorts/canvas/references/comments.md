@@ -1,7 +1,8 @@
 # Comments, in full
 
 Part of the `canvas` skill. A comment is a person's note on a whole node, on one clip, scene or
-moment of a timeline, on a line of its captions, or on a layer or moment of a motion graphic: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
+moment of a timeline, on a line of its captions, on a layer or moment of a motion graphic, or on a layer of an Image Editor's
+picture: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
@@ -27,8 +28,8 @@ comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
    version it is now. If `now` is newer, check what the node shows now: the comment may already
    be done, or the node may have moved on.
 2. Look at and read what it points at as `next` says (`node_read` for a node; `node_look`, then
-   `doc_print`, for a timeline's part), then make the change with the tools that fit:
-   `canvas_edit`, `node_write`, `run`, `doc_edit` for a timeline. After a change to a timeline,
+   `doc_print`, for a timeline's part or a picture's layer), then make the change with the tools that fit:
+   `canvas_edit`, `node_write`, `run`, `doc_edit` for a timeline or a picture. After a change to one of those,
    make the same `node_look` again: it draws your edit without a render.
 3. Close it: `comment_resolve` with a `reply` naming what changed and the version it made:
    `comment_resolve({canvas, thread, reply: "Done: @hero v4, logo smaller"})`. One call adds the
@@ -85,6 +86,19 @@ graphic: the clip's `item`, with `layer` naming the layer inside it.
   only, or the graphic itself when every place that plays it should change; when the words don't
   say which, ask with `comment_reply`.
 - `gone: true`: the source no longer names it.
+
+## A comment on a layer of a picture
+
+On an Image Editor node: `item: {kind: "layer", id, name, gone}`: a layer, or a group with all it holds.
+
+- `id` is the layer's id in the picture: what `doc_print` lists it by and `doc_edit` takes. `name` is
+  what it is called now.
+- `next` is one `node_look` with the whole picture, the layer alone, and a close crop of where the person
+  saw it. It may have moved since: `visible` in `doc_print` says where it shows now.
+- `doc_print` the whole picture before you edit: a print of one layer doesn't count as reading it.
+- On a group the words are about all it holds. Change the layers inside that they are about.
+- `gone: true`: the picture no longer has it. A later layer can take the same id: check that what it is
+  still fits the words.
 
 ## A comment on a caption line
 
