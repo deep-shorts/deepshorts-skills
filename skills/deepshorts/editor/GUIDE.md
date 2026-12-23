@@ -2,7 +2,7 @@
 name: editor
 description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run renders video and makes the version; outputs for a size, a scene, an MP3; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
-  version: "54"
+  version: "55"
   taggable: "true"
 ---
 
@@ -115,10 +115,6 @@ the binding (keep it as printed). A name in quotes is a plain ref that doesn't f
   a detached choice is easy to see. `TRIM_EXCEEDS_SOURCE` / `CLIP_PAST_FILE`: a swapped file that
   no longer fits (shorter than its clip plays); nothing is fixed on its own, so shorten or move
   the clip.
-
-## Not yet
-
-- **Frames:** there's no picture of a timeline yet. Judge it by its text and its check.
 
 ## Rendering
 
@@ -246,15 +242,22 @@ render's captions are the cut's words, each kept word where it plays, speakers k
 and the storyboard over them (`"words_from": "@cut.video.captions"`), never over `@words`; a
 change to the cut shows on `@cut.video` once it's rendered again.
 
-## Scenes follow the storyboard
+## Scenes follow the picture
 
-Build **one timeline scene per storyboard scene**, named after it and cut where its words start
-(a storyboard over `@cut.video`'s captions gives each scene's words): a person reads and changes
-the edit scene by scene, and the Scenes strip, the render's `range={{"scene": n}}` and a scene's
-transition all need them. Captions, music and sound effects go on the main timeline's tracks,
-across the scenes. The kit does it in one script (`references/scripts.md` "One scene per
-storyboard scene"); a scene is renamed with `clip.rename` (its id stands for its clip) or `name=`
-on its `<scene>` line.
+**A scene is one picture**: a shot, a cut of the speaker, one drawing however much it grows. A drawing's
+steps are start times on words, not scenes. Plan the storyboard so, then build **one timeline scene per
+storyboard scene**, named after it and cut where its words start (`references/scripts.md` "One scene per
+storyboard scene"): the Scenes strip, a render's `range={{"scene": n}}` and transitions need them.
+
+- **In the scene**: its picture or clip, and every component of a drawn picture, so a transition takes
+  them along.
+- **Across the scenes**, on the main timeline's tracks: the title, captions, a voice-over, music, sound
+  effects, a logo.
+- **Place each thing once**, from the word it arrives on until it goes: never a second clip for its next
+  step or to get past a cut. What it does later is a cue on that clip ("Cues"). Components: `graphics`,
+  "A picture is made of components".
+
+A scene is renamed with `clip.rename` (its id stands for its clip) or `name=` on its `<scene>` line.
 
 What the engine accepts, field by field, and the mistakes agents make with the engine's own words
 for each: `references/accepted.md` (generated from the engine; never edited by hand). The checks
@@ -334,9 +337,10 @@ A printed track's line has its id, `<track name="Music" id="track-music">`: the 
 operations take (`track.setVolume`, `track.rename`, `caption.syncSource`…). Keep it as printed in
 a text edit (it can't change); a new track's line has none and gets one when it's made.
 
-Three picture rows and three sound rows cover a reel, listed in this order: **Layer 2, Layer 1,
-Visuals** and **Voice, Music, SFX**. Reuse a layer before adding one; at most two overlay layers
-unless a scene truly needs a third. Name a layer for its place, not its content.
+Over footage, three picture rows and three sound rows cover a reel, listed in this order: **Layer 2,
+Layer 1, Visuals** and **Voice, Music, SFX**. Reuse a layer before adding one, and name it for its place.
+A picture drawn from components has a row for each instead, named after the thing (**Thermometer**):
+about six a scene; more, and it is two pictures.
 
 Text behind a person: the cut-out (the person alone, with `matte=` a Video node that's their
 matte) on top, the title under it, the full video at the bottom. The two new tracks' lines have no

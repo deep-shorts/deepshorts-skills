@@ -70,7 +70,8 @@ function render({ video, kit, log }) {
 ## One scene per storyboard scene
 
 A timeline has **one scene for each storyboard scene**, named after it (its `title`), cut where
-its words start: never one long scene with every clip at its own time. Captions, music and sound
+its words start. A storyboard scene is one picture: shots and cuts are scenes of their own, a drawing
+that fills up is one (the editor skill, "Scenes follow the picture"). Captions, music and sound
 effects go on the main timeline's tracks, across the scenes. With a storyboard over the cut's
 render's captions (`"words_from": "@cut.video.captions"`, the cut's output with `captions: true`),
 its word ranges are the scenes (the cut rendered by itself, `kit.node('cut').outputs.video`):
@@ -149,7 +150,12 @@ if (title.placed) title.item.inputs.set({ look: 'pop' })    // its inputs; its l
 ```
 
 - For the whole scene, full frame, unless `box` (in the canvas's pixels) or `slot` says where.
-  `layer: 'overlay'` puts it over the pictures. One for a whole scene; a second goes in by `doc_edit`.
+  `layer: 'overlay'` puts it over the pictures. One for a whole scene.
+- **Several in one scene, a row each** (the components of a drawn picture): make the scene, then
+  `v.media.insert(kit.node('spoon'), { at, dur, track: 'Metal spoon', box })` for each, `at` in ms on the
+  timeline. `track` names its row; the first one inserted is on top. It answers the clip's handle:
+  `.inputs.set({…})`, and `v.op('code.setOverride', { clipId: placed.item.clipId, elementId: 'Label',
+  patch: { text: 'wood' } })`.
 - `words: v.words(12, 18)` plays it while they're said, only in a scene **cut** from a source: on a
   `hold` (a voice-over's scene) it's refused. There, place it with `doc_edit` at the words' times.
 

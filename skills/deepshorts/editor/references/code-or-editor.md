@@ -7,7 +7,8 @@ People never edit code: they change a video in the editor or ask you. You build 
 works, in the editor first:
 
 - **Build in the editor by default.** Footage and pictures on the main track, each text beat its own
-  graphic on an overlay track, decoration as shape clips, whole moves as keyframes. One code
+  graphic on an overlay track, decoration as shape clips, whole moves as keyframes. A drawn picture is
+  a few components, each a clip of its own (`graphics`, "A picture is made of components"). One code
   graphic for a whole video only for a short piece whose parts nobody would retime on their own (a
   logo sting, under about 10 s).
 - **A whole move is keyframes; parts moving on their own are code.** A slide in, zoom, pan, fade,
