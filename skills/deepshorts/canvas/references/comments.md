@@ -26,9 +26,10 @@ comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
    the node's line, and `made_on` beside `now`: the version the person was looking at and the
    version it is now. If `now` is newer, check what the node shows now: the comment may already
    be done, or the node may have moved on.
-2. Read what it points at as `next` says (`node_read` for a node, `doc_print` for a timeline's
-   part), then make the change with the tools that fit: `canvas_edit`, `node_write`, `run`,
-   `doc_edit` for a timeline.
+2. Look at and read what it points at as `next` says (`node_read` for a node; `node_look`, then
+   `doc_print`, for a timeline's part), then make the change with the tools that fit:
+   `canvas_edit`, `node_write`, `run`, `doc_edit` for a timeline. After a change to a timeline,
+   make the same `node_look` again: it draws your edit without a render.
 3. Close it: `comment_resolve` with a `reply` naming what changed and the version it made:
    `comment_resolve({canvas, thread, reply: "Done: @hero v4, logo smaller"})`. One call adds the
    reply and resolves.
@@ -58,7 +59,11 @@ On a Timeline node a comment can sit on one part: `item: {kind: clip | scene, id
 - `name` is the clip's name or the scene's place now, with its own name when it
   has one ("scene 3 · Landing"); the comment follows the part
   when it moves.
-- `next` is `doc_print` narrowed to it: `scene="…"` for a scene or a clip in one, `from`/`to`
+- `next` looks at just that part, then reads it. `node_look` with `scene="…"` draws a scene's
+  start, middle and end; with `around="…"` a clip's entrance, middle and exit. A small clip comes
+  with an `area` too: add it to the same look when the words are about a detail (text, an edge, a
+  gap). A sound has nothing to look at.
+- Then `doc_print`, narrowed to it: `scene="…"` for a scene or a clip in one, `from`/`to`
   seconds for a clip on a lane outside the scenes (captions, music, an overlay).
 - `gone: true`: the part is no longer in the timeline (deleted, merged, the cut made again);
   `name` is what it was called. Read the comment as one on the whole timeline; if what it asked
