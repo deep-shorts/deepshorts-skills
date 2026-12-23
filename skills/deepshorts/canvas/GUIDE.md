@@ -395,8 +395,8 @@ estimate({canvas: "s_k3f9qm2t", plan: [
   shape with its time under it (`frames` lists them). It is the one way to look: **never place a
   node just to see something** (no `extract_frame`, no copy of a render), and **never render only
   to look**. The canvas is the person's, and a node you placed to look at is clutter in their work.
-  - **A timeline or a motion graphic** is drawn as it is now, your unsaved edits too, never
-    rendered (your person's too; another person's are left out and said). Pick its moments one way:
+  - **A timeline or a motion graphic** is drawn as it is now, unsaved edits too, whoever made
+    them, never rendered. Pick its moments one way:
     `atMs: [0, 4200]`, `count: 4` (evenly, 4 when you give none), `scene` (a name, id or number:
     its start, middle and last frame), `around` (a clip's or item's id: its entrance, middle and
     exit) or `changed: true` (what your own last edit

@@ -131,12 +131,12 @@ run({canvas: "s_k3f9qm2t", target: ["n_eeeeeeee"]})
 Named with `@script`, a run with no `only` is refused (`@edit renders by its outputs: run it
 with only: "video".`).
 
-- **A render makes the version.** Your own Draft is saved as the next version ("Saved for a render")
-  and that version is rendered. The graphics its clips follow are saved first too, unless a
-  clip keeps a version (`ds://node/<id>@<v>`); one with errors refuses the render ("@card has
-  errors: fix them, then render @edit."). Someone else's Draft is never saved by a render: it
-  renders the last version and the run's `note` says so. `version: 3` (one timeline) renders that older version as it is: the
-  video goes into v3, the timeline doesn't move.
+- **A render makes the version.** The Draft is saved as the next version ("Saved for a render"),
+  whoever changed it, and that version is rendered: it holds what is on screen now. The graphics its
+  clips follow are saved first too, unless a clip keeps a version (`ds://node/<id>@<v>`); one with
+  errors refuses the render ("@card has errors: fix them, then render @edit."). When other people's
+  changes went in too, the run's `note` names them: tell the person. `version: 3` (one timeline)
+  renders that older version as it is: the video goes into v3, the timeline doesn't move.
 - **A render never changes its version**, and editing goes on while it renders. Only a
   second render of the same output is refused ("@edit is already being rendered: wait for it, or
   stop it."); two outputs render side by side. `run_status` shows how far it is
