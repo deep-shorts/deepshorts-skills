@@ -2,7 +2,7 @@
 name: flavors
 description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 metadata:
-  version: "42"
+  version: "43"
 ---
 
 # Running a flavor
@@ -244,6 +244,23 @@ The page names the stops where the person approves before money is spent on what
 **Message to agent** says how this person wants approvals handled; follow it. A post you run
 is always a draft that a person sends in the app, whatever their message says and whatever its
 time; give them its link and say it's ready as a draft (see `posting`).
+
+## A thumbnail
+
+A thumbnail (a YouTube thumbnail, a Reel's cover) is **a picture of its own**, sent beside the video.
+It never goes into the edit. Put it there only when the person asks for that in so many words: as the
+first frame, for as long as they say.
+
+- **When:** the flavor's form asks for one, or the person does. No other time, and a format never asks.
+- **Where:** a stage of its own after Edit, `Thumbnail`, the node `thumbnail`. Make it once the edit is
+  approved, from what the video really shows.
+- **How:** as the flavor says. With nothing said, pick by the style: a Visual skill's look, or a plain
+  picture when no look fits; and an Image Editor node over it when it carries words, so they stay exact
+  and can be changed (`image-editor`). Never words inside a made picture.
+- **What works small:** one thing, large; three or four words that make people curious, not the title
+  again; clear of the corners, where apps draw the length and their buttons.
+- **Shape:** 9:16 for a Reel or a Short, 16:9 for a wide YouTube video. In a post it is the Reel's
+  `cover` or YouTube's `thumbnail` (`posting`).
 
 ## The reference script, in parts
 

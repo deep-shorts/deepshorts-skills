@@ -2,7 +2,7 @@
 name: skills
 description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Design systems, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "18"
+  version: "19"
 ---
 
 # Finding and applying skills
@@ -116,7 +116,8 @@ transitions and when captions show. It never asks for new media.
 **Format.** Follow it as the method: its order, its stops and its checks, loading the skills it tags as
 you reach them. The person's words win over the flavor, the flavor over the format, the format over
 your own choice. At a stop, show the work, ask, and wait; a flavor may add or drop stops, and the person
-may waive them.
+may waive them. A format ends with the video: a thumbnail or a post is the flavor's part, or the person's
+ask.
 
 A format has no form. What it needs to start comes from one of two places:
 

@@ -2,7 +2,7 @@
 name: canvas
 description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "42"
+  version: "43"
 ---
 
 # The canvas
@@ -396,7 +396,7 @@ estimate({canvas: "s_k3f9qm2t", plan: [
   node just to see something** (no `extract_frame`, no copy of a render), and **never render only
   to look**. The canvas is the person's, and a node you placed to look at is clutter in their work.
   - **A timeline or a motion graphic** is drawn as it is now, your unsaved edits too, never
-    rendered (someone else's unsaved changes are left out and said). Pick its moments one way:
+    rendered (your person's too; another person's are left out and said). Pick its moments one way:
     `atMs: [0, 4200]`, `count: 4` (evenly, 4 when you give none), `scene` (a name, id or number:
     its start, middle and last frame), `around` (a clip's or item's id: its entrance, middle and
     exit) or `changed: true` (what your own last edit
