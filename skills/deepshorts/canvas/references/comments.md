@@ -55,7 +55,8 @@ comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
 On a Timeline node a comment can sit on one part: `item: {kind: clip | scene, id, name, gone}`.
 
 - `id` is the item's id in the timeline, as `doc_print` prints it and `doc_edit` takes it.
-- `name` is the clip's name or the scene's place now ("scene 3"); the comment follows the part
+- `name` is the clip's name or the scene's place now, with its own name when it
+  has one ("scene 3 · Landing"); the comment follows the part
   when it moves.
 - `next` is `doc_print` narrowed to it: `scene="…"` for a scene or a clip in one, `from`/`to`
   seconds for a clip on a lane outside the scenes (captions, music, an overlay).
