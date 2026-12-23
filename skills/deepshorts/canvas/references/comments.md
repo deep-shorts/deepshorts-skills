@@ -1,7 +1,7 @@
 # Comments, in full
 
-Part of the `canvas` skill. A comment is a person's note on a whole node, or on one clip, scene or
-moment of a timeline: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
+Part of the `canvas` skill. A comment is a person's note on a whole node, on one clip, scene or
+moment of a timeline, or on a layer or moment of a motion graphic: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
@@ -71,14 +71,28 @@ On a Timeline node a comment can sit on one part: `item: {kind: clip | scene, id
 - The comment lives beside the timeline, never in it: `doc_print` doesn't show it, and your edits
   never move or delete it.
 
+## A comment on a layer of a motion graphic
+
+On a motion graphic node: `item: {kind: "layer", id, name, gone}`. On a timeline's clip that plays a
+graphic: the clip's `item`, with `layer` naming the layer inside it.
+
+- The layer's `id` is its name in the graphic's source (`Title`; `Bar#2` is one copy of a repeated
+  one): find it there with `doc_print`, and change it with `doc_edit`.
+- `next` is `node_look` at the frame the person was on, with the `area` the layer was in then: look
+  at the frame, then close up. The layer may have moved since.
+- On a clip, `doc_print` of the timeline names the graphic it plays. Change the clip for this video
+  only, or the graphic itself when every place that plays it should change; when the words don't
+  say which, ask with `comment_reply`.
+- `gone: true`: the source no longer names it.
+
 ## A comment on a moment
 
-A comment can sit on a time of a timeline's video: `moment: {at: "0:12.6", ms, scene?, gone}`.
+A comment can sit on a time of a timeline's video, or of a motion graphic: `moment: {at: "0:12.6", ms, scene?, gone}`.
 
 - `at` and `ms` are where it is **now**: it is pinned inside its scene and moves with it. The words
   are about what shows or sounds then.
 - `next` is `node_look` with that `atMs`, so you see the frame the person saw, then `doc_print` for
-  its scene. Look before you change anything.
+  its scene (a graphic: its source). Look before you change anything.
 - `gone: true`: its scene is no longer in the timeline; `at` is the time it was. Read the comment as
   one on the whole timeline.
 
