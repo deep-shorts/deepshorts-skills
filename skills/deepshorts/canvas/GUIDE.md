@@ -2,7 +2,7 @@
 name: canvas
 description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave on nodes and on a timeline's clips and scenes (comment_list, comment_read, comment_reply, comment_resolve, handled only when the person asks), and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "42"
+  version: "43"
 ---
 
 # The canvas
@@ -476,15 +476,14 @@ run(canvas.find({ name: "scene_" }));
 - A refusal names the line and the call: `[INVALID] Line 3: canvas.add: There's already a node
   called @scene_1: pick another name.` Nothing is changed; fix the script and send it again.
 - Up to 200 changes per script (`LIMIT`): split bigger work into parts, one group at a time.
-- `applied` lists the changes, folded past 20 ("+31 more in Visuals"). Deletes and runs ask
-  first as canvas_edit's do (`NEEDS_CONFIRM`: ask, then call canvas_script again with
+- Deletes and runs ask first as canvas_edit's do (`NEEDS_CONFIRM`: ask, then call canvas_script again with
   `confirm: true`).
 
 **A script a flavor or skill ships** (`skill_get` lists them in `scripts`, each with a header
 and its code): run it as is by name, `canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", params: {topic: "Tides"}})`.
 Its params are checked against its comment (an unknown one, a wrong type or a missing required
 one is refused, naming what it takes) and its defaults filled; a `.timeline.js` runs with
-`doc_script`. Or write your own from it: it's a starting point. Either way **line numbers count
+`doc_script`. Or write your own from it. Either way **line numbers count
 from the first line of code**, never the comment.
 
 The SDK, links, reading content, params and every refusal: `references/scripts.md`.
@@ -495,8 +494,7 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
   on what the server last showed you (`canvas_view`, `canvas_changes`, a `CHANGED` answer), so
   leave `rev` out. Never read the canvas: `[STALE] Read the canvas first.`
 - A write that lands does not change what you have read, and its answer has no `rev`: only
-  `canvas_view` and `canvas_changes` answer one. To see what others changed, call
-  `canvas_changes` or `canvas_view`.
+  `canvas_view` and `canvas_changes` answer one, with what others changed.
 - A write is refused when someone else changed the same thing since you read (the same field,
   the node you delete, a node your text names that was renamed or added since). Nothing of it
   lands. The refusal says who, what and the value now:
@@ -504,8 +502,7 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
   and `patch`. Read it, decide (keep theirs, or write again on top of theirs), and write again:
   you have now seen everything up to its `rev`. After 3 refusals on the same field, stop and
   tell the person.
-- In a message to the person, tag a node as `[@name](ds://node/n_k3f9qm2t)`, with its name as it is
-  now; a later rename doesn't change old messages.
+- In a message to the person, tag a node as `[@name](ds://node/n_k3f9qm2t)`, with its name now.
 - A `node_write` from a `baseVersion` older than a version someone else made since is
   `CHANGED` too (`Sumeet changed @script · version just now.`): read the node again, then write.
 - Answers with `others`, partial views, deleted nodes: `references/edits.md`, "When others change it too".
@@ -513,16 +510,14 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
 
 ## Comments
 
-People leave comments on a node; you read and close them with `comment_list`, `comment_read`,
-`comment_reply` and `comment_resolve`. Handle them only when the person asks, or ask first. Read a
-thread before changing anything, resolve it with a reply naming what changed and the version, and
-reply with a question (leaving it open) when unsure. `references/comments.md`.
+People leave comments on nodes and timelines (`comment_list`). Handle them only when the person
+asks; read `references/comments.md` first.
 
 ## Versions and going back
 
 Every change has a message, shown in History. The canvas has no Undo or Redo of its
 own: going back is a version. People bring an older version back with History's **Restore**,
-which makes it current, and its recipe with it (the one a plain rerun then uses);
+which makes it and its recipe current;
 a change you made to a node's content has **Undo** on your step in the chat, which brings the
 version before back as a new version. You have no undo tool: to go back on a node's content use
 `node_write(fromVersion)`; to reverse a structure change, make the opposite `canvas_edit`.
