@@ -85,6 +85,12 @@ graphic: the clip's `item`, with `layer` naming the layer inside it.
   say which, ask with `comment_reply`.
 - `gone: true`: the source no longer names it.
 
+## One comment on several things
+
+`item.others` lists the rest: clips, scenes or layers of the same node. The words are about all of
+them, so change each one, and look at them together (`next` has one frame, or each one's) before
+you resolve it. One that is `gone` is skipped; say so in the reply.
+
 ## A comment on a moment
 
 A comment can sit on a time of a timeline's video, or of a motion graphic: `moment: {at: "0:12.6", ms, scene?, gone}`.
