@@ -46,8 +46,10 @@ the file's address (`node_read`'s `outputs.video.render.url`) only when they ask
 
 - A link to a **stage**, or one that picks **several nodes**: give the canvas link and name
   them, or a group's link.
-- A **public link** for someone outside the team (a client, a friend): the person makes it in
-  the app (Share, on a render or a file). Tell them where; you can't make one.
+- A **public link** for someone outside the team (a client, a friend): only the person can make it.
+  Give them the node's link and say "right-click it, then **Share link**". It works on an image, a
+  video, audio, and an edit's or a graphic's render; anyone with it can watch and download the
+  file, without signing in, and it doesn't expire.
 
 ## How to say it
 
