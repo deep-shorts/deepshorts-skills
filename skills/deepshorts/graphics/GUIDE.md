@@ -2,7 +2,7 @@
 name: graphics
 description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit and its operations, doc_check, node_look on the Live graphic, a render; never node_write for its content), a skill's graphic file and its helpers, size by width and height inputs, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
-  version: "39"
+  version: "40"
   taggable: "true"
 ---
 
@@ -64,10 +64,14 @@ picture changes.**
 4. **It stays whole when nobody would move a part alone:** a chart, a counter, a lower third, a logo
    sting.
 5. **Its frame is its own size, with no background.** A spoon is 870 × 300, not 1080 × 1920: the clip's
-   box puts it in the picture. The scene's `background` is the ground.
+   box puts it in the picture. **The ground**: a plain one (a colour, a gradient) is the scene's
+   `background`, a still texture a picture on the lowest row. One that does more (a grid, a pattern,
+   anything that moves) is a component of its own, full frame on the lowest row.
 6. **Place it once**, from the moment it appears until it goes: never a second clip for its next step.
    What it does later is a named part (`<g name="Steam">`) that takes its moment from the words
-   (`useWords('Steam')`, a cue: `graphics-code`), never a second written in code or a `step` input.
+   (`useWords('Steam')`, a cue: `graphics-code`), never a second written in code or a `step` input. Put
+   the moment on a box or a drawn part, not on a text layer: words linked to the voice pull the whole
+   clip along with them and leave the captions.
 7. **About five named parts in a component, about six rows in a scene.** Name what a person would change
    and what takes a moment, and put the moment on the part that is drawn, never on an empty one. More rows
    than that: join what always moves together, or it is two pictures.

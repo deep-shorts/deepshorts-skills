@@ -122,6 +122,13 @@ A person picks a thing in the picture and moves it, so the skill ships things, n
 
 - **One to four small graphics**, the ones nearly every video in this look needs: its title, its card, its
   mark. Each has its own size, no background, and about five things to edit.
+- **Each fits its words to its box**, takes the theme as an input, and has a `ready` input that shows it
+  finished from the first frame, for what opens a video.
+- **Its moments sit on boxes**: a named box or drawn part the code reads with `useWords`, never a text
+  layer, whose link moves the whole clip.
+- **The ground**: when the look's ground is a colour or a gradient, the page gives the scene's `background`
+  value for each theme and ships no graphic for it. A grid, a pattern or a ground that moves is a
+  graphic of its own, full frame.
 - **Never one full scene with a `step` input.** An agent uses what the skill ships as it is, and the video
   comes out as one block nobody can edit.
 - The page names the other components a picture in this look is made of, a line each, for the agent to
