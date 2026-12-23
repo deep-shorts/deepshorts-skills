@@ -1,13 +1,13 @@
 # Comments, in full
 
 Part of the `canvas` skill. A comment is a person's note on a whole node, on one clip, scene or
-moment of a timeline, on a line of its captions, on a layer or moment of a motion graphic, or on a layer of an Image Editor's
-picture: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
+moment of a timeline, on a line of its captions, on a layer or moment of a motion graphic, on a layer of an Image Editor's
+picture, or drawn on an image: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
-comment_list({canvas, status?, node?, cursor?})   → {threads: [{id, node: {id, name, deleted}, status, first, by, replies, made_on, now, item?, moment?}], cursor?}
-comment_read({canvas, thread})                    → {id, status, node: {id, name, deleted, line, made_on, now}, item?, moment?, messages: [{id, kind, text, by, at}], next}
+comment_list({canvas, status?, node?, cursor?})   → {threads: [{id, node: {id, name, deleted}, status, first, by, replies, made_on, now, item?, moment?, drawing?}], cursor?}
+comment_read({canvas, thread})                    → {id, status, node: {id, name, deleted, line, made_on, now}, item?, moment?, drawing?, messages: [{id, kind, text, by, at}], next}
 comment_reply({canvas, thread, text})             → {id, thread, status}
 comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
 ```
@@ -72,6 +72,25 @@ On a Timeline node a comment can sit on one part: `item: {kind: clip | scene, id
   for can't be done any more, say so in the reply.
 - The comment lives beside the timeline, never in it: `doc_print` doesn't show it, and your edits
   never move or delete it.
+
+## A comment drawn on an image
+
+On an Image node a person can press a point or draw: `drawing: {what, size, marks}`, a pen stroke, a
+box or an arrow each.
+
+- Look first: `node_look({canvas, node, comment: "ct_…"})` is the picture with the drawing on it, on
+  the version they drew on. The words say what to do, the drawing says to what: a circle or a box
+  round a thing, a cross on each thing meant (and not on the ones to keep), an arrow to a place or a
+  way to move, a rough sketch of something to add there.
+- To change that place with an image model, give it the drawn picture, not a description of where:
+  1. `node_write({canvas, name: "hero_marked", fromUrl: "ds://comment/ct_…"})` makes it a node.
+  2. Change the image's recipe with that node as its only `reference_images`, on
+     `gemini-nano-banana-3`, and a prompt that names the thing by its mark: "Remove the three arms
+     crossed out in red. Remove every red mark completely and keep everything else exactly the same."
+  3. Look at the result: only that place changed, and no red is left.
+- A change to the whole picture ("warmer light") needs no marks: edit from the clean image.
+- When `now` is newer than `made_on`, the drawing is on the older picture: check the comment still
+  holds before you change anything.
 
 ## A comment on a layer of a motion graphic
 
