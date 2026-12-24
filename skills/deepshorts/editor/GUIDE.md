@@ -223,7 +223,7 @@ recipe on a timeline node, `@cut`, over the recording and its words: its Caption
 it first with `scribe_v3`: it marks speakers and sounds, see `captions`), or a voice's own captions
 (`source={@voice} words={@voice.captions}`). It hears the recording, so the
 cut sounds right: you never place the cut's clips by hand for this. It takes a recording of up to 10
-minutes (a render's longest); a longer one is refused.
+minutes; a longer one is refused (a render can be longer).
 
 ```text
 <timeline name="cut" tool="cut" source={@talk} words={@words} pace="tight" remove={[{from: 41, to: 52, why: "retake"}]} />
