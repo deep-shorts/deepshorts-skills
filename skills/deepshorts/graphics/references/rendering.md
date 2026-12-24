@@ -70,7 +70,7 @@ run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
 - Before anything is made the render is checked, and a refusal lists every problem, each naming
   its clip ("@hook_clip: the file of @broll v2 isn't there any more."): fix them all, then run
   again. `run_status` shows how far it is ("rendering 42%"). A render over 3 minutes asks for
-  consent first; a render is at most 10 minutes.
+  consent first; a render is at most 60 minutes.
 
 ## Reading and using a render
 

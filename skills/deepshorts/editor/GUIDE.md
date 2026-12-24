@@ -146,7 +146,7 @@ with only: "video".`).
   person asks for it.
 - Before anything is made the render is checked, and a refusal lists every problem, each naming
   its clip ("@hook_clip: the file of @broll v2 isn't there any more."): fix them all, then run
-  again. A render over 3 minutes asks for consent first; a render is at most 10 minutes.
+  again. A render over 3 minutes asks for consent first; a render is at most 60 minutes.
 - The run's node names its `output` and its `render` (`rd_…`).
 
 ### Outputs
