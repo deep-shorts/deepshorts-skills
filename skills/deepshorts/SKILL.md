@@ -7,7 +7,7 @@ metadata:
 
 # DeepShorts Studio
 
-Version 2.0.123. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
+Version 2.0.124. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
 skills version, tell the person once, in one line, with the update command below, and carry on.
 
 | Installed in | To update |
@@ -322,7 +322,7 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale, topaz-image-upscale |
 | `remove_background` | Video | robust_video_matting |
 | `extract_frame` | Image. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it (it renders `video`) | One engine: no `model` |
-| `cut` | A timeline (a recording up to 10 minutes cut by its words) | Free, made by DeepShorts: no `model` |
+| `cut` | A timeline (a recording up to 60 minutes cut by its words) | Free, made by DeepShorts: no `model` |
 | `agent` | Its report | Optional: claude-opus-5-6, claude-sonnet-5-6, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5, gpt-6.2-sol, gpt-6.1-sol, gpt-6.3-astra, gemini-4-neon, gemini-4-hydrogen, kimi-k3.1-pro, kimi-k3, deepseek-v4.1-flash, muse-ember-1.1 (default claude-sonnet-5-5) |
 
 ## When something is refused
