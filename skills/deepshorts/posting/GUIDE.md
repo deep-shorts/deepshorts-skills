@@ -31,6 +31,19 @@ Pick from them. Don't write a node only to find out.
 `caption="Car loans, explained.\nWhat the bank won't say."`. A real line break inside quotes is
 refused.
 
+## Look at the video first
+
+Before you draft a Reel or a Short, look at the finished render: `node_look` with its `render` id and
+a few `atMs`, one in each scene that shows words (it reads the finished file, so nothing is rendered
+again). `doc_check` can't see where a motion graphic draws its words, so this look is the only check:
+
+- **Words under the app's buttons.** On 1080 x 1920 keep titles, numbers and captions inside x 65 to
+  1015 and y 250 to 1470, and left of x 885 below y 883. A background may go to the edges.
+- Words cut off, on top of each other, or gone too fast to read.
+
+Something wrong: say what and at which second, and offer to fix it and render again. Don't draft the
+post over it without telling the person.
+
 ## Instagram
 
 `model` says the format. Pick it from the media:
