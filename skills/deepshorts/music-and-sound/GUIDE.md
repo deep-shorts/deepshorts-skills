@@ -111,6 +111,7 @@ Volume on a timeline is 0 to 100 (100 is the file as recorded):
 | Voice | 80 to 100 |
 | Music under a voice | about 15, ducked further under fast speech |
 | Music with nothing else speaking | about 40 |
+| A video cut to its music | about 80 |
 | Sound effects | 30 to 50 (see `sound-effects`) |
 | A b-roll clip's own sound under a voice | off (and make it with `generate_audio={false}`, see `video`) |
 
