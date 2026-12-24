@@ -171,7 +171,7 @@ checks.
 
 - **Name nodes in quotes** (`kit.node('transcript')`, or `'transcript'` passed to a helper): a
   JSON or Caption node's content and a sound's beats are sent only when the script names it, up
-  to 256 KB each and 2 MB in all. `NODE_NOT_LOADED` says why it wasn't sent and what to do.
+  to 2 MB in all (a JSON node 256 KB; words as many as fit, over an hour of speech). `NODE_NOT_LOADED` says why it wasn't sent and what to do.
 - `kit.node('transcript', { version: 2 })` reads an older version (a literal number).
 - `v.words(from, to, { expect })` takes word indices from the Caption node (`node_read` it first)
   and refuses `WORDS_MISMATCH` when the words there aren't `expect`; `v.phrases(from, to)` splits
