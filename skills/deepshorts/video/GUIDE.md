@@ -17,6 +17,15 @@ set, run them together, and do other work while they render.
   <video name="scene_1_clip" tool="generate_video" model="veo-3.1-fast" prompt="Slow push-in on the SUV under showroom spotlights, reflections sliding across the floor" start_image={@scene_1} aspect_ratio="9:16" duration_seconds={6} generate_audio={false} />
 ```
 
+That line is for `canvas_edit`. In a `canvas_script` the same clip is a recipe, its attributes under
+`settings` and nodes by id:
+
+```js
+canvas.add("video", { group: "Clips", name: "scene_1_clip", recipe: {
+  tool: "generate_video", model: "veo-3.1-fast", prompt: "Slow push-in on the SUV under showroom spotlights, …",
+  settings: { start_image: "@n_k3f9qm2t", aspect_ratio: "9:16", duration_seconds: 6, generate_audio: false } } });
+```
+
 ## The mode comes from what you set
 
 | You set | Mode |

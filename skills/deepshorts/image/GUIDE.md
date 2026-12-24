@@ -17,6 +17,15 @@ still.
   <image name="scene_1" tool="generate_image" model="gemini-nano-banana-3" prompt="A young professional at a Mumbai café table, laptop open to a loan calculator, warm morning window light, 35mm, shallow depth of field" aspect_ratio="9:16" resolution="2K" reference_images={[@hero]} />
 ```
 
+That line is for `canvas_edit`. In a `canvas_script` the same image is a recipe, its attributes under
+`settings` and nodes by id:
+
+```js
+canvas.add("image", { group: "Visuals", name: "scene_1", recipe: {
+  tool: "generate_image", model: "gemini-nano-banana-3", prompt: "A young professional at a Mumbai café table, …",
+  settings: { aspect_ratio: "9:16", resolution: "2K", reference_images: ["@n_h7c2x9ed"] } } });
+```
+
 | Setting | Notes |
 |---|---|
 | `prompt` | Required. Words with tags to other nodes' text in braces, filled when the run starts: `prompt="Watercolor, soft light. {@prompts.scene_1}, wide shot."`. A whole link still reads: `prompt={@prompts.scene_1}` |

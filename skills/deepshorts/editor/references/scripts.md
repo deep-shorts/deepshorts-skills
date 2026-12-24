@@ -27,8 +27,8 @@ function render({ video, kit, params, log }) {
   `*.timeline.js`): run it as is, `doc_script({canvas, node, message, script:
   "talking-head-edit/scripts/first-cut.timeline.js", params: {…}})`, its params checked against its
   comment and defaults filled (a `{node}` param takes a node's id or name and arrives as
-  `kit.node(name)` gives it: a node the kit reads, media, a Caption, JSON or text node, a graphic
-  or a timeline), or write your own from it. Lines count from the first line of code:
+  `kit.node(name)` gives it: a node the kit reads, media, a Caption, JSON or text node, a graphic,
+  a timeline or an Image Editor node), or write your own from it. Lines count from the first line of code:
   the comment is left out when it runs. Details: the `canvas` skill, `references/scripts.md`.
 - At most 2000 operations and 256 KB in one script; on a timeline over 500 KB, 200 operations.
 - No network, files or clock, at most 10 s: a script that runs over is stopped ("The script ran
@@ -46,6 +46,7 @@ that version (`ds://node/<id>@<version>`), so a newer version later doesn't move
 | Node | What the read gives |
 |---|---|
 | Image, video, audio (a Library one placed with `library_use` too) | `src`, `durationMs`, `width`, `height`, `ref`; a voice with captions also `words`, as a Caption node's, so `captions: kit.node('voice')` lays its captions; a sound or video whose beats were found also `beats` (seconds from the start of its file; `null` with none), read on the timeline's clock with `v.beats(clip)` (below, "Cutting on the music's beats") |
+| Image Editor node | its newest render, read as an image is; never rendered: `NODE_NOT_READY`, render it first |
 | Timeline (its renders) | `outputs.video` (each output by name): its newest ready render, read as a video is, with its captions as `words` when its output asks for them (`captions: true`): `kit.node('cut').outputs.video`. A timeline can't play its own render |
 | Caption (a transcript) | `words`: `[{id, word, start, end}]` in **seconds** (`id` is the word's, what a link names), and `ref` |
 | JSON (a word list) | `json`, the node's content |

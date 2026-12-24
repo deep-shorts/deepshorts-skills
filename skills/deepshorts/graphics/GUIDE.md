@@ -144,7 +144,7 @@ it is: you **copy** it into a new graphic node, then it is the canvas's own grap
   (`description`, `inputs`, `layers`, `behaviour`, `width`, `height`, `durationMs`), or its
   `problems` when it doesn't work: don't use it, tell the person. Pick by the card; read the
   code only to copy it.
-- **Copy it**: add a code node (`canvas_edit`), read the source (`skill_get({skill, file, code:
+- **Copy it**: add a code node (step 3 of the loop below), read the source (`skill_get({skill, file, code:
   true})`), `doc_print` the new node (an edit stands on a read), then one `doc_edit` with `source.replace` (the whole file, header comment included),
   `frame.set` from the header (`width`, `height`, `fps` or 30, `durationInFrames` = `durationMs`
   × fps / 1000, `posterFrame`, `role`, `leadInMs`) and one `input.declare` per field of the
@@ -197,8 +197,9 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
    `media`): a landscape image in a vertical graphic needs a plan.
 2. **Design before code**: read `graphics-code`, then settle the hierarchy, palette, font, the
    motion's rhythm, and which pieces a person will edit (each gets a `name`).
-3. **Add the node** with `canvas_edit`, a code node with no content (a new graphic's document
-   starts empty):
+3. **Add the node**, a code node with no content (a new graphic's document starts empty). When others
+   work on the canvas too, with `canvas_script`: `canvas.add("code", { group: "Graphics", name: "emi_card" })`
+   lands whatever they add meanwhile. On your own, `canvas_edit` does as well:
    `edits: [{old: '    <image name="hero" … />', new: '    <image name="hero" … />\n    <code name="emi_card" />'}]`.
    A Library graphic instead: `library_use({canvas, item: "li_…"})` places it already as v1.
 4. **Print it**: `doc_print({canvas, node})` gives the frame and inputs on top, then the source
