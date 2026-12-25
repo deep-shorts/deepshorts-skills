@@ -50,8 +50,10 @@ holds a node, at the top of the column with no frame; it can't be renamed, moved
 `stage.groups()` leaves it out). A canvas holds a limited number of stages and groups;
 when an add is refused for that, merge two first.
 
-A `recipe` is `{tool, model?, prompt?, settings?, captions?}`, the same recipe a text-view line
-holds. `captions` (`{model, language?}`) goes on an Audio recipe: the voice carries its words,
+A `recipe` is `{tool, model?, prompt?, settings?, captions?, beats?, lipsync?}`, the same recipe a
+text-view line holds; only the model's own settings go in `settings`. `beats` (`{model: "beat-this"}`)
+goes on an Audio or a Video recipe, `lipsync` (`{model: "rhubarb"}`) on an Audio one. `captions`
+(`{model, language?}`) goes on an Audio recipe: the voice carries its words,
 linked as `voice.part("captions")` (`"@n_m5b2k8xc.captions"`). A Caption node is for words with
 no Audio node of their own (a video, a form's recording):
 

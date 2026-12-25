@@ -469,8 +469,8 @@ run(canvas.find({ name: "scene_" }));
 
 - A node in a script is named by its id (a name is refused, as in a tool argument); `canvas.find` takes names.
   So is a tag inside words: `prompt: "Ink. {@n_8t3kq7w2}"`.
-- `canvas.add` takes the kinds the view prints (`"timeline"`, `"image-editor"` too); what a line writes
-  as attributes (`aspect_ratio`) goes in the recipe's `settings`.
+- `canvas.add` takes the kinds the view prints (`"timeline"`, `"image-editor"` too). Only the
+  model's settings go in `recipe.settings`; `captions`, `beats`, `lipsync` go beside it, as `prompt` does.
 - Stages and groups: `canvas.addStage("Assets")`, `stage.addGroup("Visuals")` (or
   `canvas.addGroup("Visuals", { stage })`, `stage` required). A script never makes a group on the
   fly: `canvas.add(kind, { group })` needs a group that is there; with `{ stage }` instead, or
