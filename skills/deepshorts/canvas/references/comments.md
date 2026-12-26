@@ -2,7 +2,7 @@
 
 Part of the `canvas` skill. A comment is a person's note on a whole node, on one clip, scene or
 moment of a timeline, on a line of its captions, on a layer or moment of a motion graphic, on a layer of an Image Editor's
-picture, or drawn on an image: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
+picture, or drawn on an image or a video's frame: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
@@ -91,6 +91,18 @@ box or an arrow each.
 - A change to the whole picture ("warmer light") needs no marks: edit from the clean image.
 - When `now` is newer than `made_on`, the drawing is on the older picture: check the comment still
   holds before you change anything.
+
+## A comment drawn on a video
+
+On a Video node the drawing is on one frame: `drawing` has `at` ("0:03.2") and `atMs` too.
+
+- Look at `node_look({canvas, node, comment: "ct_…"})`, that frame with the drawing on it, then at the
+  frames round it (`atMs`): the person stopped on one frame, but may mean what happens there.
+- To make the video again, write the change in the video's prompt, naming the thing and the time
+  ("in the last second the lander stays still"). Never give a video model the drawn frame: the marks
+  can stay in the video.
+- When the fault is in the picture it starts from (`start_image`), fix that image first, then make
+  the video again. `fromUrl: "ds://comment/ct_…"` makes the drawn frame a node for the image model.
 
 ## A comment on a layer of a motion graphic
 
