@@ -11,7 +11,7 @@ follows `graphics-code` (read it with `skill_get`), and its helpers file follows
 2. **Good for**
 3. **Theme**
 4. **Helpers**
-5. **The graphic**, and "One scene" when the look is built for one clip a step
+5. **Components**: what a picture in this look is usually made of, and the ready-made ones it ships
 6. **Checks before it ships** (a Motion graphics skill keeps it)
 7. **Avoid**
 
@@ -83,8 +83,8 @@ inside, exported as `<Theme theme={…}><Scene /></Theme>`), or export a small w
 fixed 1080 × 1920 numbers. Every graphic has `width` and `height` inputs, so one version renders in
 every shape.
 
-**A clock in seconds**, and a "One scene (a cover, a 6 s clip)" recipe, when the look is built for
-one clip a step.
+**A clock in seconds**, so each component arrives at its clip's start and does what it does later on a cue
+(`useWords`), never by a `step` input.
 
 **Words a person can edit.** A named layer is a plain tag with its type style (font, size, weight,
 colour, spacing) written inline on that tag, so the editor can read and change it.
@@ -115,7 +115,24 @@ export const StatCard = (props) => <Theme theme={THEMES.paper}><Scene {...props}
 - The `lib.copy` line: copy the helpers into the graphic only when props can't do it; that graphic
   then gets no newer helpers.
 
-## The skill's own example graphic
+## The components it ships
+
+A person picks a thing in the picture and moves it, so the skill ships things, not scenes (`graphics`,
+"A picture is made of components"):
+
+- **One to four small graphics**, the ones nearly every video in this look needs: its title, its card, its
+  mark. Each has its own size, no background, and about five things to edit.
+- **Each fits its words to its box**, takes the theme as an input, and has a `ready` input that shows it
+  finished from the first frame, for what opens a video.
+- **Its moments sit on boxes**: a named box or drawn part the code reads with `useWords`, never a text
+  layer, whose link moves the whole clip.
+- **The ground**: when the look's ground is a colour or a gradient, the page gives the scene's `background`
+  value for each theme and ships no graphic for it. A grid, a pattern or a ground that moves is a
+  graphic of its own, full frame.
+- **Never one full scene with a `step` input.** An agent uses what the skill ships as it is, and the video
+  comes out as one block nobody can edit.
+- The page names the other components a picture in this look is made of, a line each, for the agent to
+  write with the helpers.
 
 `references/{name}.graphic.tsx` can't import its own skill's helpers: the save refuses it, as the
 helpers aren't pinned yet. Keep it standalone, with the helpers' code and names inside it, and say
@@ -123,10 +140,10 @@ on the page not to copy its code: a new graphic imports the helpers.
 
 ## Test before it ships
 
-1. Three graphics, each a different subject in a different theme: the default, a named theme, a
-   brand kit.
-2. Each one scene of about 6 s, ending on a strong frame (`posterFrame`), rendered tall.
-3. One rendered wide too, from the same version (its `width` and `height` inputs).
+1. Three pictures, each a different subject in a different theme (the default, a named theme, a brand kit),
+   built on a timeline from the skill's components and new ones made with its helpers.
+2. Each one scene of about 6 s, ending on a strong frame, rendered tall.
+3. One rendered wide too, from the same components.
 4. One redraw: change a named layer's words and render; nothing else moves.
 5. Grade them against the skill's Checks and Avoid.
 

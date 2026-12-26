@@ -20,7 +20,10 @@ doc_edit({canvas: "s_k3f9qm2t", node: "n_e4t7k2vb", message: "Photo pushes in sl
 ```
 
 In a `doc_script`, `v.item(id).animate("transform.scale", [{at: 0, value: [1, 1], ease: "cubic-out"}, {at: 4000, value: [1.12, 1.12]}])`
-does the same for scale, opacity and volume (`ease: "cubic-out"` or `hold: true` on a key).
+does the same for scale, opacity and volume. A key's `ease` is the curve to the next key: `ease`, `quad`,
+`cubic`, `sin`, `circle`, `exp`, `bounce`, `back` or `elastic` with `-in`, `-out` or `-in-out`
+(`"sin-in-out"`), or `"linear"`, the default; any other name is refused. `hold: true` keeps the value
+until the next key.
 
 ## Fading music out
 

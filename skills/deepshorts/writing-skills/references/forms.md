@@ -1,7 +1,9 @@
 # A flavor's form
 
 Part of the `writing-skills` skill. The form is what a person fills in to run the flavor: one or two
-required inputs and a few optional ones. `skill_save` takes it whole in `form`; `skill_get` with
+required inputs and a few optional ones. **Only a flavor has one.** A format it uses says in words what it
+needs to start; the flavor's form asks for it, or its page fixes it, so every need of the format has an
+answer in one of the two. `skill_save` takes it whole in `form`; `skill_get` with
 `draft: true` answers it, to change and send back (left out, it stays). It's a flat JSON Schema
 object, with `x-ds` for what JSON Schema has no word for:
 

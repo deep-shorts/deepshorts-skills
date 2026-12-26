@@ -40,7 +40,7 @@ is fixed to the call's time.
 | `canvas.addStage(name, {at?})` | A new stage (a short plain name, 1 to 40 characters), last unless `at` (1 to the count + 1) |
 | `canvas.group(ref)` | A group by handle, id or name; refused when there's none |
 | `canvas.addGroup(name, {stage, at?, note?})` | A new group in a stage (`stage` is required: a group goes in a stage), last in it unless `at` |
-| `canvas.add(kind, {group?, stage?, name, recipe?, inputs?, note?, schema?, variant?})` | Places a node (a Draft when it has a recipe); `group` is an existing group, by name, id or handle; without one, the node goes in the Unsorted of `stage` (by name, id or handle), else of the first stage. `canvas.add("code", {name: "clip", variant: "timeline"})` adds a timeline, as `<timeline name="clip" />` does |
+| `canvas.add(kind, {group?, stage?, name, recipe?, inputs?, note?, schema?, outputs?})` | Places a node (a Draft when it has a recipe); `group` is an existing group, by name, id or handle; without one, the node goes in the Unsorted of `stage` (by name, id or handle), else of the first stage. `kind` is the tag the view prints: `canvas.add("timeline", {name: "clip"})` as `<timeline name="clip" />`, `"image-editor"`, `"input"` (a code node with `variant: "timeline"` or `"image-editor"` is the same). `outputs` as in `node.update`: `{teaser: {size: "720p"}}` |
 | `canvas.agent(skill, {name, task, group?, stage?, inputs?, grants?})` | An agent node (tool `agent`), in `group`; left out, in the group "Agents" when there is one, else in the Unsorted of `stage` (or the first stage) |
 
 Groups and stages are never made on the fly. A name that isn't there is refused (`There's no group
@@ -50,8 +50,10 @@ holds a node, at the top of the column with no frame; it can't be renamed, moved
 `stage.groups()` leaves it out). A canvas holds a limited number of stages and groups;
 when an add is refused for that, merge two first.
 
-A `recipe` is `{tool, model?, prompt?, settings?, captions?}`, the same recipe a text-view line
-holds. `captions` (`{model, language?}`) goes on an Audio recipe: the voice carries its words,
+A `recipe` is `{tool, model?, prompt?, settings?, captions?, beats?, lipsync?}`, the same recipe a
+text-view line holds; only the model's own settings go in `settings`. `beats` (`{model: "beat-this"}`)
+goes on an Audio or a Video recipe, `lipsync` (`{model: "rhubarb"}`) on an Audio one. `captions`
+(`{model, language?}`) goes on an Audio recipe: the voice carries its words,
 linked as `voice.part("captions")` (`"@n_m5b2k8xc.captions"`). A Caption node is for words with
 no Audio node of their own (a video, a form's recording):
 
@@ -118,8 +120,10 @@ top-level value that is a link (or a list of only links) becomes an input link, 
 `url={@audio}` does in the text view; a plain string naming no node stays text. A link inside a
 setting's object or list (a voice's `text: "@n_8t3kq7w2"`) is stored by id too, and printed back by
 name. `prompt` (or an agent's `task`) may be a link too: it becomes words holding that one tag,
-`[@script](ds://node/n_8t3kq7w2)`, filled when the run starts; a string is stored as it is, tags and
-all.
+`[@script](ds://node/n_8t3kq7w2)`, filled when the run starts. Inside words, write a tag in braces by
+id, as the text view does by name: `"Ink. {@n_8t3kq7w2.scenes[1]}, wide shot"`, a voice's
+`text: "Hi. {@n_8t3kq7w2}"`, an agent's `task`; for a node this script made, `{@${script.id}}` in a
+template string. A name there is refused with the id to write; other braces stay words.
 
 ## Reading content
 

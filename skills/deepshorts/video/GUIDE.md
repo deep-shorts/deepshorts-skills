@@ -17,6 +17,15 @@ set, run them together, and do other work while they render.
   <video name="scene_1_clip" tool="generate_video" model="veo-3.1-fast" prompt="Slow push-in on the SUV under showroom spotlights, reflections sliding across the floor" start_image={@scene_1} aspect_ratio="9:16" duration_seconds={6} generate_audio={false} />
 ```
 
+That line is for `canvas_edit`. In a `canvas_script` the same clip is a recipe, its attributes under
+`settings` and nodes by id:
+
+```js
+canvas.add("video", { group: "Clips", name: "scene_1_clip", recipe: {
+  tool: "generate_video", model: "veo-3.1-fast", prompt: "Slow push-in on the SUV under showroom spotlights, …",
+  settings: { start_image: "@n_k3f9qm2t", aspect_ratio: "9:16", duration_seconds: 6, generate_audio: false } } });
+```
+
 ## The mode comes from what you set
 
 | You set | Mode |
@@ -48,19 +57,22 @@ link `@edit.video` (`video={@edit.video}`), never the timeline itself.
 
 ## Choosing a model
 
-| Need | Model |
+Unsure? `gemini-omni-1.2-flash`. Take another only for a reason in this table, for that shot
+alone; a look's own page wins when it names a model it was tested with.
+
+| The shot | Model |
 |---|---|
-| The default: good quality, edits a video, up to 6 references, any length 3 to 15 s | `gemini-omni-1.2-flash` |
-| The best quality (a hero shot, a product reveal) | `veo-3.1` (also 4K) |
-| Veo for about a quarter of the price | `veo-3.1-fast` |
-| The cheapest Veo; no references | `veo-3.1-lite` |
-| Start and end frames, one take up to 30 s, or a clip to edit (`video`) | `kling-v4.0`; `kling-v4.0-flash` for less, up to 20 s, no end frame |
-| Seedance for less than half the price, up to 1080p | `seedance-2.6-flash` |
-| Top quality from references (up to 30 images, 10 videos, 10 audio), one take up to 30 s, 4K | `seedance-2.6`; `seedance-2.5` is the version before |
-| The cheapest moving shot from a picture, 1 to 15 s | `grok-imagine-video-1.5-lite` |
-| Drafts from references for little | `minimax-h3-lite` |
-| Up to 45 s in one clip, or a clip to extend | `happywan` |
-| Sharp 2K for little: about a third of Veo's 720p price a second | `minimax-h3` |
+| Anything not below: one person doing one thing, an object that builds itself, a clip to edit or extend, up to 6 references, 3 to 15 s | `gemini-omni-1.2-flash` |
+| One picture turning into another (`start_image` and `end_image`) | `kling-v4.0`; `happywan` for less. Omni only cross-faded in our test |
+| Movement or a camera move taken from a video (`reference_videos`); a face Omni got wrong twice | `kling-v4.0`, or `kling-v4.0-flash` for less (it takes no end picture) |
+| Hands making something, step by step | `happywan` |
+| A fight, sport, dance, a chase | `seedance-2.6-flash`; `seedance-2.6` for the hero shot. Neither takes a real person as a reference |
+| One take longer than 15 s, or many references of the same person | `happywan` (up to 45 s, also extends a clip) |
+| Something must stay still or stay out of the picture | `veo-3.1-fast` with a `negative_prompt`; look at the middle frames |
+| Many simple shots, or drafts, for little | `grok-imagine-video-1.5-lite` (one start picture, no references); `minimax-h3-lite` with references |
+| Sharp 2K | `minimax-h3` |
+
+`veo-3.1` costs the most and newer models now rank above it: only when the person asks for it.
 
 Limits per model (durations, resolutions, references): `references/models.md`.
 

@@ -1,6 +1,6 @@
 # The timeline text: what the engine accepts
 
-Generated from the timeline engine (timeline@2.13.2) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
+Generated from the timeline engine (timeline@2.13.3) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
 
 ## Tags and their attributes
 
@@ -81,7 +81,7 @@ A box's sides left out are a new box's: `{"paddingX":24,"cornerRadius":12}`.
 | Property | Value | Clips | Rest value |
 |---|---|---|---|
 | `transform.position` | tuple2 | image, video, text, code, shape, group | `[0,0]` |
-| `transform.scale` | tuple2 (min 0.01) | image, video, text, code, shape, group | `[1,1]` |
+| `transform.scale` | tuple2 (min 0.01; negative mirrors) | image, video, text, code, shape, group | `[1,1]` |
 | `transform.rotation` | number | image, video, text, code, shape, group | `0` |
 | `transform.opacity` | number | image, video, text, code, shape, group | `1` |
 | `mask.position` | tuple2 | image, video, text, code, shape, group | `[0,0]` |

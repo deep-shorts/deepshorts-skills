@@ -2,7 +2,7 @@
 name: graphics
 description: Motion graphics as Code nodes on a DeepShorts canvas - the terms (graphic, Element, composition, layer, input, look, cue), the Library first and three levels of editing (inputs; elements, what each layer kind takes; code), placing a Library graphic with library_use, adding a new one with canvas_edit, the loop every graphic goes through (doc_print, doc_edit and its operations, doc_check, node_look on the Live graphic, a render; never node_write for its content), a skill's graphic file and its helpers, size by width and height inputs, rendering a graphic by its outputs (@card.video, a still), lip sync on a voice (mouth cues). Read before placing, changing or rendering a graphic; before writing its code, read graphics-code with skill_get.
 metadata:
-  version: "38"
+  version: "40"
   taggable: "true"
 ---
 
@@ -11,9 +11,9 @@ metadata:
 In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
 
 A graphic is a **Code node**: one component, compiled and drawn frame by frame, that a person
-can still edit in the editor: every piece you **name** (its words, type, place, fill, file). It is a simple **overlay**
-(a title, a lower third, a stat card, a callout) or a **scene** that stands in for footage (a
-chart, a map, a step-by-step diagram). Read `canvas` first.
+can still edit in the editor: every piece you **name** (its words, type, place, fill, file). It is one
+thing in the picture (a title, a stat card, a chart, a drawn object); a picture made of several things
+is several graphics, placed together on the timeline. Read `canvas` first.
 
 **Before you write or change a graphic's code**, read `skill_get({skill: "graphics-code"})`: the code
 rules, naming what a person edits, words and cues, caption style code, everything code can use, and
@@ -38,10 +38,55 @@ see `skills`) and follow it.
 
 | | An **Element** | A **composition** |
 |---|---|---|
-| What | One thing a person places over footage: a title, a lower third, a callout (the Library's text families) | A full-frame scene stacked and timed in its own code: a chart, a step-by-step diagram, a scene for a reel |
+| What | One thing a person places: a title, a lower third, a callout (the Library's text families), a component of a drawn picture | A full-frame graphic that nobody would take apart: a logo sting, a backdrop, a map that moves as one |
 | Size | Its natural size, the smallest box it is useful at; its Library card has `role: "element"`, `width`, `height`, `minMs` | The video's frame |
 | Background | None: it goes over a picture | Its own |
 | On the timeline | Placed and timed by the editor; a person moves the whole element | Its layers keep their own places and times |
+
+## A picture is made of components
+
+People change a video by picking a thing and moving, resizing, retiming or removing it. They can only
+do that to a clip. So **make each thing once, place it once, and start a new scene only when the
+picture changes.**
+
+1. **Look before you write**, in this order: a component already on this canvas, a ready-made one from
+   the skill you follow or the Library, then a new one written with that skill's helpers. The same
+   thing is never written twice.
+2. **Ready-made is used as it is.** Change its words and inputs; don't take it apart.
+3. **A new component is one thing a viewer would name, with everything it does.** A hand owns the wave
+   it sends out; a cup owns its steam. Things that always move together are one component. A thing that is
+   in the picture more than once is a component of its own.
+   - **Two of a kind** are one component with another input (`material`: metal, wood), placed twice, when
+     they are made of the same parts.
+   - **A kind that needs parts of its own is its own component.** Every named part shows on every clip: one
+     `wave` that is the noise, its opposite and what is left of both puts twelve things on each, most of
+     them empty.
+4. **It stays whole when nobody would move a part alone:** a chart, a counter, a lower third, a logo
+   sting.
+5. **Its frame is its own size, with no background.** A spoon is 870 × 300, not 1080 × 1920: the clip's
+   box puts it in the picture. **The ground**: a plain one (a colour, a gradient) is the scene's
+   `background`, a still texture a picture on the lowest row. One that does more (a grid, a pattern,
+   anything that moves) is a component of its own, full frame on the lowest row.
+6. **Place it once**, from the moment it appears until it goes: never a second clip for its next step.
+   What it does later is a named part (`<g name="Steam">`) that takes its moment from the words
+   (`useWords('Steam')`, a cue: `graphics-code`), never a second written in code or a `step` input. Put
+   the moment on a box or a drawn part, not on a text layer: words linked to the voice pull the whole
+   clip along with them and leave the captions.
+7. **About five named parts in a component, about six rows in a scene.** Name what a person would change
+   and what takes a moment, and put the moment on the part that is drawn, never on an empty one. More rows
+   than that: join what always moves together, or it is two pictures.
+
+| The picture | Components | Clips |
+|---|---|---|
+| Two spoons, a thermometer, a finger on each, a title and an answer | `spoon`, `thermometer`, `finger`, `words` | 7, in one scene |
+| A list of five tips that fills up | `tip`, `words` | 6, in one scene |
+| A bar chart with its title | `chart`, `words` | 2, in one scene |
+
+A Motion graphics skill's page may still draw a whole scene as one graphic with a `step` input. Take its
+look, helpers and theme, and build the picture from components.
+
+Decide them before any code: write down the finished picture, its components, where each sits and the
+word each arrives on. How they go on the timeline: `editor`, "Scenes follow the picture".
 
 ## Library first: three levels of editing
 
@@ -99,7 +144,7 @@ it is: you **copy** it into a new graphic node, then it is the canvas's own grap
   (`description`, `inputs`, `layers`, `behaviour`, `width`, `height`, `durationMs`), or its
   `problems` when it doesn't work: don't use it, tell the person. Pick by the card; read the
   code only to copy it.
-- **Copy it**: add a code node (`canvas_edit`), read the source (`skill_get({skill, file, code:
+- **Copy it**: add a code node (step 3 of the loop below), read the source (`skill_get({skill, file, code:
   true})`), `doc_print` the new node (an edit stands on a read), then one `doc_edit` with `source.replace` (the whole file, header comment included),
   `frame.set` from the header (`width`, `height`, `fps` or 30, `durationInFrames` = `durationMs`
   × fps / 1000, `posterFrame`, `role`, `leadInMs`) and one `input.declare` per field of the
@@ -145,13 +190,16 @@ and stays Live (a Draft) until a render makes its version. Its content is never 
 and edits are refused: "A motion graphic is edited with doc_edit; only a render makes a version."). Only
 a rendered version is used anywhere else (the board's preview, a Video edit, a render); a timeline's render saves the graphics its clips follow first.
 
-1. **Decide the frame and length from the brief.** 1080×1920 for reels (9:16), 1920×1080 for
+1. **Decide the frame and length from what it is.** A component: its own size (both sides even numbers),
+   role `"element"`, a few seconds long; its clip holds its last frame for as long as it stays. A
+   full-frame graphic: 1080×1920 for reels (9:16), 1920×1080 for
    landscape, 1080×1080 square. Read the size of any image or clip you'll use (`node_read` its
    `media`): a landscape image in a vertical graphic needs a plan.
 2. **Design before code**: read `graphics-code`, then settle the hierarchy, palette, font, the
    motion's rhythm, and which pieces a person will edit (each gets a `name`).
-3. **Add the node** with `canvas_edit`, a code node with no content (a new graphic's document
-   starts empty):
+3. **Add the node**, a code node with no content (a new graphic's document starts empty). When others
+   work on the canvas too, with `canvas_script`: `canvas.add("code", { group: "Graphics", name: "emi_card" })`
+   lands whatever they add meanwhile. On your own, `canvas_edit` does as well:
    `edits: [{old: '    <image name="hero" … />', new: '    <image name="hero" … />\n    <code name="emi_card" />'}]`.
    A Library graphic instead: `library_use({canvas, item: "li_…"})` places it already as v1.
 4. **Print it**: `doc_print({canvas, node})` gives the frame and inputs on top, then the source

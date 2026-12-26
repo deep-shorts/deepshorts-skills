@@ -2,7 +2,7 @@
 name: skills
 description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Design systems, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 metadata:
-  version: "17"
+  version: "19"
 ---
 
 # Finding and applying skills
@@ -19,7 +19,7 @@ publish skills on the server. They are read only through the tools, never stored
 | `motion-graphics` | A look and motion language for coded graphics: colour and font roles with a theme, helpers, an example graphic | Code nodes (see `graphics`) |
 | `sound` | How it sounds: voice direction, music choice, sound effects, levels | Speech, music and sound effect nodes (see `speech`, `music-and-sound`) |
 | `editing` | How the pieces fit: pace, cuts, transitions, timing, cutting on the beat, when captions show | The timeline (see `editor`); nothing new is made |
-| `format` | A way of making one kind of video (its structure, steps, checks and the skills it brings in), shared by the flavors that tag it | The flavor that tags it |
+| `format` | A way of making one kind of video: its order of work, stops, what to make first, the models that suit each job | The whole canvas, inside a flavor that tags it or on its own |
 | `brand-kits` | Whose video it is: one brand, its look, details, products and research; its colours, type, voice, logo, and words or claims to avoid | Everything for that brand: script, visuals, graphics, captions |
 | `design-systems` | What a look is built from: colours, type, spacing, parts and motion, borrowed from a known design language; may ship helpers | Pictures and graphics in that look; a brand kit may tag one and add only what is the brand's |
 | `agent` | An agent with a fixed model and instructions | `agent_start` (see `agents`) |
@@ -95,7 +95,9 @@ model its Tools part recommends; a style picture comes first and, once approved,
 them from `reference_images`; follow its guidance; vary the framing within it. For video, use
 its Video prompt and guidance on `generate_video`, starting from the approved still (see `video`).
 
-**Motion graphics.** Follow its instructions (type, palette, easing, pacing); adapt its sample
+**Motion graphics.** Follow its instructions (type, palette, easing, pacing), and build the picture from
+components (`graphics`, "A picture is made of components") even where its page draws the whole scene as
+one graphic; adapt its sample
 code to your content, it's reference, not a graphic to paste; write the reel's `style_ref`
 graphic from it first. Every rule in `graphics` and `graphics-code` still applies. Set its theme once
 (`<Theme theme={THEMES.…}>`, or a brand kit's colours and fonts mapped as its Theme section says)
@@ -111,9 +113,24 @@ and its levels; tracks and voices it names come from the Library.
 **Editing.** Apply it on the timeline: the order, length and rhythm of clips already made, the
 transitions and when captions show. It never asks for new media.
 
-**Format.** Follow it as the method of the flavor that tags it: its structure, steps and checks,
-and load the skills it tags. Where it and the flavor differ, the flavor wins; the person's words
-win over both.
+**Format.** Follow it as the method: its order, its stops and its checks, loading the skills it tags as
+you reach them. The person's words win over the flavor, the flavor over the format, the format over
+your own choice. At a stop, show the work, ask, and wait; a flavor may add or drop stops, and the person
+may waive them. A format ends with the video: a thumbnail or a post is the flavor's part, or the person's
+ask.
+
+A format has no form. What it needs to start comes from one of two places:
+
+- **A flavor uses it**: the flavor's form has the answers (`@inputs`). Take them from there and ask for
+  nothing twice.
+- **It is used on its own** (the person tagged or named it, or it fits what they asked for): what they said
+  in the chat is the brief.
+
+  | When | Do |
+  |---|---|
+  | The chat has what it needs | Go on, and say in one line what you chose for the rest. No Input stage |
+  | They gave many details that later nodes should link to | Write them down for them: an Input stage with a form node, `inputs`, `"source": "agent"`, `"answered": true` |
+  | Something it can't start without is missing | One thing: ask in the chat. Several, or a file: put the form in an Input stage with `"answered": false` and `node_ask` it (`canvas`, "Files and answers from the person") |
 
 **Brand kits.** A kit's colours, fonts, logo and voice win over your taste everywhere in the
 piece; its rules on claims and wording apply to the script. Place its logo from the Library as

@@ -57,9 +57,9 @@ run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
 - **A run with no `only` renders `video`**; another output is run by its name (`only: "still"`).
   Named with nodes that have no outputs, or with a node whose own output differs, a run with no
   `only` is refused: `@card renders by its outputs: run it with only: "video".`
-- **A render makes the version.** Your own Draft is saved as the next version ("Saved for a render")
-  and that version is rendered. Someone else's is never saved by a render: it renders the last
-  version and the run's node `note` says so. A Draft with errors is refused with those
+- **A render makes the version.** The Draft is saved as the next version ("Saved for a render"),
+  whoever changed it, and that version is rendered. When other people's changes went in too, the
+  run's node `note` names them. A Draft with errors is refused with those
   errors. `version: 3` renders an older version as it is.
 - **A render never changes the graphic.** The card and Preview show the live graphic ("Rendering
   · 40%" on the card while it renders); the renders show in its sheet (Edit's Renders, History's
@@ -70,7 +70,7 @@ run({canvas: "s_k3f9qm2t", target: ["n_c4rd7k2m"], only: "still"})
 - Before anything is made the render is checked, and a refusal lists every problem, each naming
   its clip ("@hook_clip: the file of @broll v2 isn't there any more."): fix them all, then run
   again. `run_status` shows how far it is ("rendering 42%"). A render over 3 minutes asks for
-  consent first; a render is at most 10 minutes.
+  consent first; a render is at most 60 minutes.
 
 ## Reading and using a render
 

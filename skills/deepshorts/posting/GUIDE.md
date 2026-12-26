@@ -31,6 +31,19 @@ Pick from them. Don't write a node only to find out.
 `caption="Car loans, explained.\nWhat the bank won't say."`. A real line break inside quotes is
 refused.
 
+## Look at the video first
+
+Before you draft a Reel or a Short, look at the finished render: `node_look` with its `render` id and
+a few `atMs`, one in each scene that shows words (it reads the finished file, so nothing is rendered
+again). `doc_check` can't see where a motion graphic draws its words, so this look is the only check:
+
+- **Words under the app's buttons.** On 1080 x 1920 keep titles, numbers and captions inside x 65 to
+  1015 and y 250 to 1470, and left of x 885 below y 883. A background may go to the edges.
+- Words cut off, on top of each other, or gone too fast to read.
+
+Something wrong: say what and at which second, and offer to fix it and render again. Don't draft the
+post over it without telling the person.
+
 ## Instagram
 
 `model` says the format. Pick it from the media:
@@ -167,24 +180,37 @@ write the line again.
    one in Settings, then Publishing.
 2. **Read its body** in that webhook's `body`: its fields, one line each (path, type, required,
    default, choices): `title: text, required`, `video_url: video (a node, @name), required`,
-   `meta.lang: text, default 'hi'`. `node_read` on the node shows them too.
+   `meta.lang: text, default 'hi'`. `node_read` on the node shows them too. A list says what it
+   holds: `languages: list of groups, required`, then the fields of each entry
+   (`languages[].video: video (a node, @name), required`).
 3. **Fill the text fields from the work** (title, summary, caption, tags): short, accurate, in
    the content's language. Use only the fields listed, with their types and their exact names,
    a group's inside it (`meta: {tags: ["finance"]}`); never invent one. A field you leave out
-   takes its default.
+   takes its default. A list of groups is a list of objects, one for each entry, each with its own
+   fields and its own media: `languages: [{key: "en", video: @reel_en}, {key: "hi", video: @reel_hi}]`,
+   up to 20. A `list of anything` is sent as you write it and nothing in it is checked: write only
+   what the person or the flavor gives you for it.
 4. **Link media inside the body.** An image or video field names a node, written bare:
    `video_url: @edit.video, cover: @cover` (a timeline's render, `@edit.video`). Not a link you made up, and not the whole body:
    `body={@edit.video}` is refused. The post sends the version that node has when the person
-   sends or schedules it.
+   sends or schedules it. A node inside a `list of anything` is refused: media goes in an image or
+   video field.
 5. **Run it to check it** (`run` on the node, or `canvas_edit` with `run: true`). Every required
    field missing is named at once: "The body is missing `cover` (an image): put it inside body,
-   e.g. body={{…, cover: @cover}}." Fix the body and run again. A run that passes sends nothing
+   e.g. body={{…, cover: @cover}}." Fix the body and run again. In a list the entry is
+   named, counted from 1: "`video` in entry 2 of `languages`". A run that passes sends nothing
    (below).
 
 A whole line for that webhook:
 
 ```text
 <posting name="post_local_test" tool="post" model="webhook" webhook="wh_55awt8rg" body={{title: "3 AI video models worth knowing", summary: "Which model fits which job, in 60 seconds.", video_url: @edit.video, cover: @cover, meta: {tags: ["ai", "video"]}}} when="now" />
+```
+
+One for a webhook that takes every language in one post:
+
+```text
+<posting name="post_languages" tool="post" model="webhook" webhook="wh_7m2kd9xa" body={{title: "Health cover before 30", languages: [{key: "en", video: @edit_en.video, thumbnail: @cover_en}, {key: "hi", video: @edit_hi.video, thumbnail: @cover_hi}]}} when="now" />
 ```
 
 ## Who sends it

@@ -1,8 +1,8 @@
 ---
 name: canvas
-description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave on nodes and on a timeline's clips and scenes (comment_list, comment_read, comment_reply, comment_resolve, handled only when the person asks), and node links for people. Read first, before any canvas or run tool.
+description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave (comment_list, comment_read, comment_reply, comment_resolve, only when the person asks), and node links for people. Read first, before any canvas or run tool.
 metadata:
-  version: "43"
+  version: "44"
 ---
 
 # The canvas
@@ -344,11 +344,12 @@ removing them, and the refusals: `references/beats.md`.
 
 ## What a run will cost
 
-Only when the person asks what it costs or gave a budget. `estimate({canvas, target?, by?})`:
+Only when the person asks what it costs or gave a budget. `estimate({canvas, target?, only?, by?})`:
 free, nothing runs, no wait. `target` left out is every Draft
 (and Failed or Cancelled) node on the canvas; `st_…` a stage; `g_…` a group; `n_…` a node (a Ready
 one is priced as a new take); `n_…+` it and everything after it. `by` splits the rows: `tool`
-(default), `stage`, `group` or `node`; at most 20 rows, then `more`.
+(default), `stage`, `group` or `node`; at most 20 rows, then `more`. `only: "beats"` (or `"captions"`,
+`"lipsync"`) prices that part alone, as a `run` with the same `only`.
 
 ```text
 estimate({canvas: "s_k3f9qm2t", target: ["n_8t3kq7w2+"]})
@@ -360,7 +361,9 @@ estimate({canvas: "s_k3f9qm2t", target: ["n_8t3kq7w2+"]})
 with its rate in words, so say "about 412, plus" those:
 
 - a speech node with any line linked from another node (the whole node);
-- transcribe, background removal, and an Audio node's captions, beats or lip sync: by the input's length (lip sync by the seconds it takes);
+- transcribe, background removal, and an Audio node's captions: by the input's length. A song's or a
+  voice's own price is still in `credits`, and so are its beats and lip sync when its length is known
+  and it has no captions;
 - a video or avatar with no `duration_seconds` of its own;
 - renders (timelines, motion graphics), agent work and research.
 
@@ -374,7 +377,6 @@ line by its `name`, else its place (`line 2`).
 estimate({canvas: "s_k3f9qm2t", plan: [
   {line: '<image name="scene_1" tool="generate_image" model="gemini-nano-banana-3" prompt="…" aspect_ratio="9:16" />', times: 5},
   {line: '<video tool="generate_video" model="gemini-omni-1.2-flash" prompt="…" start_image={@scene_1} duration_seconds={5} />'}]})
-→ {credits: <total>, nodes: 6, by: [{tool: "generate_image", nodes: 5, credits: <n>}, {tool: "generate_video", nodes: 1, credits: <n>}]}
 ```
 
 - Ask once the plan is placed (or with `plan` before), and only when the person asks or gave a
@@ -395,8 +397,8 @@ estimate({canvas: "s_k3f9qm2t", plan: [
   shape with its time under it (`frames` lists them). It is the one way to look: **never place a
   node just to see something** (no `extract_frame`, no copy of a render), and **never render only
   to look**. The canvas is the person's, and a node you placed to look at is clutter in their work.
-  - **A timeline or a motion graphic** is drawn as it is now, your unsaved edits too, never
-    rendered (someone else's unsaved changes are left out and said). Pick its moments one way:
+  - **A timeline or a motion graphic** is drawn as it is now, unsaved edits too, whoever made
+    them, never rendered. Pick its moments one way:
     `atMs: [0, 4200]`, `count: 4` (evenly, 4 when you give none), `scene` (a name, id or number:
     its start, middle and last frame), `around` (a clip's or item's id: its entrance, middle and
     exit) or `changed: true` (what your own last edit
@@ -466,25 +468,27 @@ run(canvas.find({ name: "scene_" }));
 ```
 
 - A node in a script is named by its id (a name is refused, as in a tool argument); `canvas.find` takes names.
+  So is a tag inside words: `prompt: "Ink. {@n_8t3kq7w2}"`.
+- `canvas.add` takes the kinds the view prints (`"timeline"`, `"image-editor"` too). Only the
+  model's settings go in `recipe.settings`; `captions`, `beats`, `lipsync` go beside it, as `prompt` does.
 - Stages and groups: `canvas.addStage("Assets")`, `stage.addGroup("Visuals")` (or
   `canvas.addGroup("Visuals", { stage })`, `stage` required). A script never makes a group on the
   fly: `canvas.add(kind, { group })` needs a group that is there; with `{ stage }` instead, or
-  neither, the node goes in that stage's (or the first stage's) Unsorted. Details: `references/scripts.md`.
-- Plain statements, no function around them. `canvas`, `run`, `log` (or `console.log`; what it prints comes back
-  as `log`) and `params` (what you passed as `params`, `{}` when nothing) are there; `fetch`,
-  timers and `await` aren't.
+  neither, the node goes in that stage's (or the first stage's) Unsorted.
+- Plain statements, no function around them. `canvas`, `run`, `log` and
+  `params` are there; `fetch`, timers and `await` aren't.
 - A refusal names the line and the call: `[INVALID] Line 3: canvas.add: There's already a node
-  called @scene_1: pick another name.` Nothing is changed; fix the script and send it again.
-- Up to 200 changes per script (`LIMIT`): split bigger work into parts, one group at a time.
-- Deletes and runs ask first as canvas_edit's do (`NEEDS_CONFIRM`: ask, then call canvas_script again with
-  `confirm: true`).
+  called @scene_1: pick another name.` Nothing is changed.
+- Up to 200 changes per script (`LIMIT`): split bigger work, one group at a time.
+- Deletes and runs ask first as canvas_edit's do
+  (`NEEDS_CONFIRM`: ask, then send it again with `confirm: true`).
 
 **A script a flavor or skill ships** (`skill_get` lists them in `scripts`, each with a header
 and its code): run it as is by name, `canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", params: {topic: "Tides"}})`.
 Its params are checked against its comment (an unknown one, a wrong type or a missing required
 one is refused, naming what it takes) and its defaults filled; a `.timeline.js` runs with
-`doc_script`. Or write your own from it. Either way **line numbers count
-from the first line of code**, never the comment.
+`doc_script`. Or write your own from it. **Line numbers count from the first line of code**, never
+the comment.
 
 The SDK, links, reading content, params and every refusal: `references/scripts.md`.
 
@@ -494,7 +498,7 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
   on what the server last showed you (`canvas_view`, `canvas_changes`, a `CHANGED` answer), so
   leave `rev` out. Never read the canvas: `[STALE] Read the canvas first.`
 - A write that lands does not change what you have read, and its answer has no `rev`: only
-  `canvas_view` and `canvas_changes` answer one, with what others changed.
+  `canvas_view` and `canvas_changes` answer one, and show what others changed.
 - A write is refused when someone else changed the same thing since you read (the same field,
   the node you delete, a node your text names that was renamed or added since). Nothing of it
   lands. The refusal says who, what and the value now:
@@ -515,13 +519,12 @@ asks; read `references/comments.md` first.
 
 ## Versions and going back
 
-Every change has a message, shown in History. The canvas has no Undo or Redo of its
-own: going back is a version. People bring an older version back with History's **Restore**,
-which makes it and its recipe current;
-a change you made to a node's content has **Undo** on your step in the chat, which brings the
-version before back as a new version. You have no undo tool: to go back on a node's content use
+Every change has a message, shown in History. The canvas has no Undo or Redo: going back is a
+version. People use History's **Restore**, which makes an older version and its recipe current, or
+**Undo** on your step in the chat, for a change you made to a node's content.
+You have no undo tool: to go back on a node's content use
 `node_write(fromVersion)`; to reverse a structure change, make the opposite `canvas_edit`.
-Versions are 1 to `v`: `node_read` with `version` reads one, its recipe and who made it (`by`).
+Versions are 1 to `v`: `node_read` with `version` reads one, its recipe, the nodes it was made from (`links`) and who made it (`by`).
 
 ## Node links for people
 

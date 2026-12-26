@@ -2,7 +2,7 @@
 name: editor
 description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run renders video and makes the version; outputs for a size, a scene, an MP3; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
-  version: "54"
+  version: "55"
   taggable: "true"
 ---
 
@@ -116,10 +116,6 @@ the binding (keep it as printed). A name in quotes is a plain ref that doesn't f
   no longer fits (shorter than its clip plays); nothing is fixed on its own, so shorten or move
   the clip.
 
-## Not yet
-
-- **Frames:** there's no picture of a timeline yet. Judge it by its text and its check.
-
 ## Rendering
 
 A timeline renders itself. `run` it (it renders `video`; another output by name, `only:
@@ -135,12 +131,12 @@ run({canvas: "s_k3f9qm2t", target: ["n_eeeeeeee"]})
 Named with `@script`, a run with no `only` is refused (`@edit renders by its outputs: run it
 with only: "video".`).
 
-- **A render makes the version.** Your own Draft is saved as the next version ("Saved for a render")
-  and that version is rendered. The graphics its clips follow are saved first too, unless a
-  clip keeps a version (`ds://node/<id>@<v>`); one with errors refuses the render ("@card has
-  errors: fix them, then render @edit."). Someone else's Draft is never saved by a render: it
-  renders the last version and the run's `note` says so. `version: 3` (one timeline) renders that older version as it is: the
-  video goes into v3, the timeline doesn't move.
+- **A render makes the version.** The Draft is saved as the next version ("Saved for a render"),
+  whoever changed it, and that version is rendered: it holds what is on screen now. The graphics its
+  clips follow are saved first too, unless a clip keeps a version (`ds://node/<id>@<v>`); one with
+  errors refuses the render ("@card has errors: fix them, then render @edit."). When other people's
+  changes went in too, the run's `note` names them: tell the person. `version: 3` (one timeline)
+  renders that older version as it is: the video goes into v3, the timeline doesn't move.
 - **A render never changes its version**, and editing goes on while it renders. Only a
   second render of the same output is refused ("@edit is already being rendered: wait for it, or
   stop it."); two outputs render side by side. `run_status` shows how far it is
@@ -150,7 +146,7 @@ with only: "video".`).
   person asks for it.
 - Before anything is made the render is checked, and a refusal lists every problem, each naming
   its clip ("@hook_clip: the file of @broll v2 isn't there any more."): fix them all, then run
-  again. A render over 3 minutes asks for consent first; a render is at most 10 minutes.
+  again. A render over 3 minutes asks for consent first; a render is at most 60 minutes.
 - The run's node names its `output` and its `render` (`rd_…`).
 
 ### Outputs
@@ -222,8 +218,8 @@ A talking head, a podcast or a voice-over is cut by its words with the free **`c
 recipe on a timeline node, `@cut`, over the recording and its words: its Caption node (transcribe
 it first with `scribe_v3`: it marks speakers and sounds, see `captions`), or a voice's own captions
 (`source={@voice} words={@voice.captions}`). It hears the recording, so the
-cut sounds right: you never place the cut's clips by hand for this. It takes a recording of up to 10
-minutes (a render's longest); a longer one is refused.
+cut sounds right: you never place the cut's clips by hand for this. It takes a recording of up to 60
+minutes, as a render is; a longer one is refused.
 
 ```text
 <timeline name="cut" tool="cut" source={@talk} words={@words} pace="tight" remove={[{from: 41, to: 52, why: "retake"}]} />
@@ -246,15 +242,22 @@ render's captions are the cut's words, each kept word where it plays, speakers k
 and the storyboard over them (`"words_from": "@cut.video.captions"`), never over `@words`; a
 change to the cut shows on `@cut.video` once it's rendered again.
 
-## Scenes follow the storyboard
+## Scenes follow the picture
 
-Build **one timeline scene per storyboard scene**, named after it and cut where its words start
-(a storyboard over `@cut.video`'s captions gives each scene's words): a person reads and changes
-the edit scene by scene, and the Scenes strip, the render's `range={{"scene": n}}` and a scene's
-transition all need them. Captions, music and sound effects go on the main timeline's tracks,
-across the scenes. The kit does it in one script (`references/scripts.md` "One scene per
-storyboard scene"); a scene is renamed with `clip.rename` (its id stands for its clip) or `name=`
-on its `<scene>` line.
+**A scene is one picture**: a shot, a cut of the speaker, one drawing however much it grows. A drawing's
+steps are start times on words, not scenes. Plan the storyboard so, then build **one timeline scene per
+storyboard scene**, named after it and cut where its words start (`references/scripts.md` "One scene per
+storyboard scene"): the Scenes strip, a render's `range={{"scene": n}}` and transitions need them.
+
+- **In the scene**: its picture or clip, and every component of a drawn picture, so a transition takes
+  them along.
+- **Across the scenes**, on the main timeline's tracks: the title, captions, a voice-over, music, sound
+  effects, a logo.
+- **Place each thing once**, from the word it arrives on until it goes: never a second clip for its next
+  step or to get past a cut. What it does later is a cue on that clip ("Cues"). Components: `graphics`,
+  "A picture is made of components".
+
+A scene is renamed with `clip.rename` (its id stands for its clip) or `name=` on its `<scene>` line.
 
 What the engine accepts, field by field, and the mistakes agents make with the engine's own words
 for each: `references/accepted.md` (generated from the engine; never edited by hand). The checks
@@ -334,9 +337,10 @@ A printed track's line has its id, `<track name="Music" id="track-music">`: the 
 operations take (`track.setVolume`, `track.rename`, `caption.syncSource`…). Keep it as printed in
 a text edit (it can't change); a new track's line has none and gets one when it's made.
 
-Three picture rows and three sound rows cover a reel, listed in this order: **Layer 2, Layer 1,
-Visuals** and **Voice, Music, SFX**. Reuse a layer before adding one; at most two overlay layers
-unless a scene truly needs a third. Name a layer for its place, not its content.
+Over footage, three picture rows and three sound rows cover a reel, listed in this order: **Layer 2,
+Layer 1, Visuals** and **Voice, Music, SFX**. Reuse a layer before adding one, and name it for its place.
+A picture drawn from components has a row for each instead, named after the thing (**Thermometer**):
+about six a scene; more, and it is two pictures.
 
 Text behind a person: the cut-out (the person alone, with `matte=` a Video node that's their
 matte) on top, the title under it, the full video at the bottom. The two new tracks' lines have no

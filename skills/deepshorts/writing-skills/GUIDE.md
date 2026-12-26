@@ -2,7 +2,7 @@
 name: writing-skills
 description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, design-systems, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type (for every type tags not prose, no sources file, no prices, samples and a cover; references/visual.md; references/motion-graphics.md for a theme and helpers), a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 metadata:
-  version: "27"
+  version: "28"
 ---
 
 # Saving work as a skill
