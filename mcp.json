@@ -7,7 +7,13 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "oauth"
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.deepshorts.ai/oauth/authorize",
+            "tokenUrl": "https://mcp.deepshorts.ai/oauth/token",
+            "registrationUrl": "https://mcp.deepshorts.ai/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }

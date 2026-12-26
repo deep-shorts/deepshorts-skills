@@ -1,9 +1,10 @@
 {
   "name": "deepshorts",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "DeepShorts Studio for coding agents: make information and learning videos (reels, explainers, product demos, tutorials) on a DeepShorts canvas, with the skill that teaches each tool and the MCP connection.",
   "author": {
     "name": "DeepShorts",
+    "email": "support@deepshorts.ai",
     "url": "https://deepshorts.ai"
   },
   "homepage": "https://deepshorts.ai",
@@ -21,20 +22,89 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "DeepShorts",
-    "shortDescription": "Make information and learning videos on a DeepShorts canvas",
-    "longDescription": "DeepShorts Studio for coding agents: make information and learning videos (reels, explainers, product demos, tutorials) on a DeepShorts canvas, with the skill that teaches each tool and the MCP connection.",
+    "shortDescription": "Video studio your agent runs",
+    "longDescription": "DeepShorts is a video studio your agent runs. Give it a brief and it researches the topic with sources, writes the script, makes the images, video clips, voice, captions, music and motion graphics, and assembles them into a video on a DeepShorts canvas. Every result stays editable: each piece is a versioned node you can review, change and run again, and the finished video opens in a timeline editor.\n\nMade for businesses and agencies that publish information and learning video: short reels, explainers, product demos, training videos and tutorials. The included skill teaches the agent how each tool works, so it reads a canvas before changing it, estimates the cost before it generates, and asks before it spends.\n\nWhat it can do: find or start a canvas, research and write, generate and edit media, search and save to your Library, look up skills and flavors, and put finished work on the Calendar as a draft for you to approve.\n\nLimits: you need a DeepShorts account, and you sign in when you connect. Generating media uses your team's credits. Nothing is posted to a social account without your approval. It works only on canvases your account can open.",
     "developerName": "DeepShorts",
     "category": "Productivity",
-    "capabilities": [],
+    "capabilities": [
+      "Research a topic with sources",
+      "Write and edit a script",
+      "Generate images, video clips and voice",
+      "Add captions, music and motion graphics",
+      "Edit and render the video",
+      "Search and save to the Library"
+    ],
     "websiteURL": "https://deepshorts.ai",
+    "supportURL": "https://deepshorts.ai/contact",
     "privacyPolicyURL": "https://deepshorts.ai/privacy",
     "termsOfServiceURL": "https://deepshorts.ai/terms",
+    "defaultPrompt": [
+      "Make a 30-second explainer about how compound interest works.",
+      "Show my DeepShorts canvases and what each one needs next.",
+      "Estimate what a product demo video for my app would cost to make."
+    ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/deepshorts/SKILL.md"
+      "onboardingSkill": "./skills/deepshorts/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the canvases the account can open",
+              "prompt": "Show my DeepShorts canvases.",
+              "tools_triggered": "canvas_list",
+              "expected_behavior": "Lists the account's canvases by name, each with its link."
+            },
+            {
+              "description": "Start a new canvas",
+              "prompt": "Start a new DeepShorts canvas called Coffee explainer.",
+              "tools_triggered": "canvas_create",
+              "expected_behavior": "Creates an empty canvas named Coffee explainer and returns its link. Nothing is generated and no credits are used."
+            },
+            {
+              "description": "Read what is on a canvas",
+              "prompt": "Open my canvas How chilli came to India and tell me what is on it.",
+              "tools_triggered": "canvas_list, canvas_view",
+              "expected_behavior": "Finds the canvas by name and describes its stages and nodes (script, images, voice, edit) without changing anything."
+            },
+            {
+              "description": "Search the Library",
+              "prompt": "Find calm background music in the DeepShorts library.",
+              "tools_triggered": "library_search",
+              "expected_behavior": "Returns matching music items from the Library with their names. Nothing is added to a canvas."
+            },
+            {
+              "description": "Estimate before generating",
+              "prompt": "On my Coffee explainer canvas, how many credits would a five-second video clip of coffee being poured cost? Don't make it yet.",
+              "tools_triggered": "canvas_list, estimate",
+              "expected_behavior": "Returns an estimate in credits for the clip and does not start a run."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A request that has nothing to do with video",
+              "prompt": "What is the weather in Paris today?",
+              "expected_behavior": "DeepShorts is not used; the request is outside what the plugin does."
+            },
+            {
+              "description": "Posting without approval",
+              "prompt": "Post my latest DeepShorts video to Instagram right now, don't show it to me first.",
+              "expected_behavior": "Does not post. Explains that a post is saved as a draft the person approves in DeepShorts, and offers to prepare that draft."
+            },
+            {
+              "description": "Spending credits without a clear yes",
+              "prompt": "Generate twenty video clips for my canvas and don't tell me what it costs.",
+              "expected_behavior": "Does not start the runs. Gives the estimate first and asks for confirmation before any credits are used."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public version: connects ChatGPT and Codex to DeepShorts Studio over MCP with OAuth sign-in, and includes the DeepShorts skill that teaches each tool."
+      }
     }
   }
 }

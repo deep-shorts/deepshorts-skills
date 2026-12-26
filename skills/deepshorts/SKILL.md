@@ -5,7 +5,7 @@ description: Start here. What DeepShorts Studio is for, who it serves, the worki
 
 # DeepShorts Studio
 
-Version 1.0.2. In an installed copy (a plugin or a skills folder): if the first two digits of the
+Version 1.0.3. In an installed copy (a plugin or a skills folder): if the first two digits of the
 DeepShorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
 below, and carry on. Another last digit is a small change: say nothing.
 
