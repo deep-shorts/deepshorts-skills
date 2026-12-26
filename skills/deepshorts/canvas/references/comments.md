@@ -2,7 +2,7 @@
 
 Part of the `canvas` skill. A comment is a person's note on a whole node, on one clip, scene or
 moment of a timeline, on a line of its captions, on a layer or moment of a motion graphic, on a layer of an Image Editor's
-picture, or drawn on an image or a video's frame: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
+picture, or drawn on any of these pictures: what to change, said where it belongs. People leave them on the board while they review; you read them, make the change and
 close each one.
 
 ```text
@@ -105,6 +105,22 @@ On a Video node the drawing is on one frame: `drawing` has `at` ("0:03.2") and `
   can stay in the video.
 - When the fault is in the picture it starts from (`start_image`), fix that image first, then make
   the video again. `fromUrl: "ds://comment/ct_…"` makes the drawn frame a node for the image model.
+
+## A comment drawn on a timeline, a motion graphic or an Image Editor's picture
+
+The same drawing, on something you edit yourself. On a timeline or a motion graphic it comes with the
+`moment` it was drawn on, and moves with its scene.
+
+- Look first: `node_look({canvas, node, comment: "ct_…"})` draws that frame, or the picture, as it is
+  now with the marks on it. `changed: true` in `drawing` means it was edited since: what they were
+  round may have moved, so read the words with what is there now.
+- `next` then looks at it without the marks and prints what it is made of. Find what the marks are
+  round by its place (`drawing.marks` and `size` are in its own pixels) and time, then change it with
+  `doc_edit`: move, resize, remove or add exactly there. An arrow often says where a thing should go.
+- Then make the same `node_look` again: the marks stay where they were, so you see whether the change
+  is where they asked for it.
+- These drawings are never given to an image model, unless the change is to an image it plays: then
+  look at that image's own node and change it there.
 
 ## A comment on a layer of a motion graphic
 
