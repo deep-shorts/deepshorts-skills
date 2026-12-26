@@ -81,13 +81,15 @@ box or an arrow each.
 - Look first: `node_look({canvas, node, comment: "ct_…"})` is the picture with the drawing on it, on
   the version they drew on. The words say what to do, the drawing says to what: a circle or a box
   round a thing, a cross on each thing meant (and not on the ones to keep), an arrow to a place or a
-  way to move, a rough sketch of something to add there.
+  way to move, a rough sketch of something to add there. Marks are red unless they have a `color`:
+  the words may tell them apart by it ("keep the green one").
 - To change that place with an image model, give it the drawn picture, not a description of where:
   1. `node_write({canvas, name: "hero_marked", fromUrl: "ds://comment/ct_…"})` makes it a node.
   2. Change the image's recipe with that node as its only `reference_images`, on
      `gemini-nano-banana-3`, and a prompt that names the thing by its mark: "Remove the three arms
      crossed out in red. Remove every red mark completely and keep everything else exactly the same."
-  3. Look at the result: only that place changed, and no red is left.
+     Name the colours that were drawn.
+  3. Look at the result: only that place changed, and no mark is left.
 - A change to the whole picture ("warmer light") needs no marks: edit from the clean image.
 - When `now` is newer than `made_on`, the drawing is on the older picture: check the comment still
   holds before you change anything.
