@@ -109,7 +109,9 @@ On a Video node the drawing is on one frame: `drawing` has `at` ("0:03.2") and `
 ## A comment drawn on a timeline, a motion graphic or an Image Editor's picture
 
 The same drawing, on something you edit yourself. On a timeline or a motion graphic it comes with the
-`moment` it was drawn on, and moves with its scene.
+`moment` it was drawn on, and moves with its scene. It often names what it is on as well (`item`, its `layer`,
+`others`): the clip or layer under the marks, or one the person pressed first. Change that thing, where the marks say.
+A place only pressed (one `point`) is about the thing it is on: `next` looks at that thing.
 
 - Look first: `node_look({canvas, node, comment: "ct_…"})` draws that frame, or the picture, as it is
   now with the marks on it. `changed: true` in `drawing` means it was edited since: what they were
