@@ -33,10 +33,12 @@ comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
    make the same `node_look` again: it draws your edit without a render.
 3. Close it: `comment_resolve` with a `reply` naming what changed and the version it made:
    `comment_resolve({canvas, thread, reply: "Done: @hero v4, logo smaller"})`. One call adds the
-   reply and resolves.
+   reply and resolves. A timeline or a picture not rendered since has no new version: name its revision ("rev 43").
 4. Not sure what they mean, the change failed, or it needs the person's choice: `comment_reply`
    with one clear question or the reason, and leave the thread open.
-5. Never resolve a thread you didn't act on. A comment that is already fixed (another version
+5. A change that needs a run (an image, a clip, a voice) isn't done until it is made. When the person hasn't said yes
+   to the cost, write it in the recipe, say so in a `comment_reply`, and leave the thread open.
+6. Never resolve a thread you didn't act on. A comment that is already fixed (another version
    did it) can be resolved with a reply that says so and names the version.
 
 ## What you see
