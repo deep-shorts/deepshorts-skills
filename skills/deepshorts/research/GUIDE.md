@@ -1,8 +1,6 @@
 ---
 name: research
 description: Web research for information videos, with sources - web_search (web, images, news; location, recency, domains, reading each hit) and web_scrape (a page as Markdown, links or images, an answer to a question, data into a JSON Schema, long pages in parts), when to use your own search instead, choosing primary sources for Indian finance, education and product facts, and keeping findings on the canvas as a research node with a source for every claim so the person can check them at the script. Read before any web_search or web_scrape, and before writing a script that makes factual claims.
-metadata:
-  version: "2"
 ---
 
 # Research with sources

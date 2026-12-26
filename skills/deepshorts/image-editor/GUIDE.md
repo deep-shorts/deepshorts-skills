@@ -1,8 +1,6 @@
 ---
 name: image-editor
 description: Layered pictures on a DeepShorts canvas (an Image Editor node) - covers, posters, thumbnails, quote cards and carousel slides built from photos, shapes and real text that stay editable, in any script including Hindi. Placing the node, building the picture with a script (doc_script), small text edits (doc_edit), looking at the picture's Draft whole, by layer or close up (node_look with looks), saving and rendering it to a PNG or JPEG. Read before making or changing one.
-metadata:
-  version: "2"
 ---
 
 # Image Editor

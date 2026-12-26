@@ -1,8 +1,6 @@
 ---
 name: video
 description: Making video on a DeepShorts canvas - the generate_video recipe (gemini-omni-1.2-flash, veo-3.1, veo-3.1-fast, veo-3.1-lite, kling-v4.0, kling-v4.0-flash, seedance-2.6, seedance-2.6-flash, seedance-2.5, minimax-h3, minimax-h3-lite, happywan, grok-imagine-video-1.5-lite) and its modes from text, start and end images, references, a video to edit; applying a Visual skill; durations, aspect ratios, resolutions and native audio; talking avatars with generate_avatar (kling-avatar-v2, p-video-avatar, p-video-2-pro-avatar, heygen-avatar-6-turbo); and the remove_background recipe. Read before placing your first video or avatar recipe.
-metadata:
-  version: "11"
 ---
 
 # Video

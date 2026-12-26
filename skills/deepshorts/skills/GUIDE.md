@@ -1,8 +1,6 @@
 ---
 name: skills
 description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Design systems, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
-metadata:
-  version: "19"
 ---
 
 # Finding and applying skills

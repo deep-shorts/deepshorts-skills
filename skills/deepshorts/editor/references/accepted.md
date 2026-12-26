@@ -1,6 +1,6 @@
 # The timeline text: what the engine accepts
 
-Generated from the timeline engine (timeline@2.13.3) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
+Generated from the timeline engine (timeline@1.0.0) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
 
 ## Tags and their attributes
 
@@ -109,7 +109,7 @@ A box's sides left out are a new box's: `{"paddingX":24,"cornerRadius":12}`.
 | `shape.geometry.pointerWidth` | number (min 0.01, max 1) | shape | `0.01` |
 | `effect.<effectId>.<setting>` | a number, a colour or a point [x, y], by the setting (within its range) | image, video | the effect's own |
 
-An effect's setting (timeline@2.8.0): its id from `effects` on the clip's line, its setting by the catalogue's name, like `effect.fx-3a9c1e07.radius`. Switches, choices and lists don't animate. `effect.add` {itemId, type, params?} adds an offered effect with its starting settings; Shine, Pixel Dissolve, Film Burn, Noise, Noise Displacement and Wave arrive moving (two keyframes). A new effect keyframe is linear.
+An effect's setting: its id from `effects` on the clip's line, its setting by the catalogue's name, like `effect.fx-3a9c1e07.radius`. Switches, choices and lists don't animate. `effect.add` {itemId, type, params?} adds an offered effect with its starting settings; Shine, Pixel Dissolve, Film Burn, Noise, Noise Displacement and Wave arrive moving (two keyframes). A new effect keyframe is linear.
 
 ## A graphic clip's inputs
 
@@ -234,7 +234,7 @@ right: <code name="Card" ref="title_card" start={0} end={3} inputs={{ clip: { sr
 
 The engine: refused: "The clip for "clip" ends at 12.4 s, before it starts (18 s): give an end after the start."
 
-### A Library element's words are its elements, by the names `elements` prints (timeline@1.12.0)
+### A Library element's words are its elements, by the names `elements` prints
 
 ```text
 wrong: <code name="Hook" ref="text_in" start={0} end={3} inputs={{ text: "Launch day." }} />
@@ -243,7 +243,7 @@ right: <code name="Hook" ref="text_in" start={0} end={3} set={{ Text: { text: "L
 
 The engine: refused: "@Hook: this graphic has no input "text". Its inputs: look (Style), speed (Speed). Its words are its elements: set={{ Text: { text: "…" } }}."
 
-### A Style is set by its value, not its label (timeline@1.12.0)
+### A Style is set by its value, not its label
 
 ```text
 wrong: <code name="Hook" ref="text_in" start={0} end={3} inputs={{ look: "Soft blur" }} />
