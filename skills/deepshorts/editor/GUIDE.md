@@ -2,7 +2,6 @@
 name: editor
 description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run renders video and makes the version; outputs for a size, a scene, an MP3; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
-  version: "55"
   taggable: "true"
 ---
 

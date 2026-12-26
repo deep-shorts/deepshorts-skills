@@ -2,7 +2,6 @@
 name: posting
 description: Posting and publishing a finished video from a DeepShorts canvas - a Posting node (the post tool) that sends it to Instagram (a social account's Reel, one image post or a carousel; choosing the account, the caption and its limits, the cover, Made with AI) or a Facebook Page (a Reel, or a post of 1 to 10 images; choosing the Page, the description or caption, Made with AI) or a YouTube channel (a Short or a video; choosing the channel, the title, description, tags, category, privacy, made for kids, AI disclosure, thumbnail, playlist) or to the org's webhook (send it to my CMS, a Zapier or Make hook, or your own server; finding the webhook, reading its body fields, linking the video and images inside the body), when it goes (now, a time, in N days), checking it, and who sends it (only a person), since a post can't be taken back. Read before you write a posting node or post anything.
 metadata:
-  version: "12"
   taggable: "true"
 ---
 

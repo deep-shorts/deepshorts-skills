@@ -1,8 +1,6 @@
 ---
 name: agents
 description: Handing work to other agents on a DeepShorts canvas - agent nodes started with agent_start (or the agent recipe) that write their own report and, with write access, change the canvas and ask the person, follow-ups with agent_message, waiting with agent_wait, stopping with agent_stop, finding Agent skills, choosing grants and a model that can see what the job needs, and writing a clear brief; plus delegate for our in-app agent's native sub-agents. Read before any agent tool, or when a job is long, self-contained or can run in parallel.
-metadata:
-  version: "7"
 ---
 
 # Agents

@@ -1,8 +1,6 @@
 ---
 name: library
 description: Finding and placing the team's and DeepShorts' Library items on a canvas - images, video, music, sound effects, voices, caption styles (caption style graphics with role caption), motion graphics (get one with library_get for its inputs, layers and behaviour; view it for its code) and their looks (a graphic's saved input values) - in three levels (library_search lists, library_get gives one whole, library_view studies code and every beat), with library_use (by id or a random pick), library_save (an item, or a look with `look`; every item's description and details) and library_upload (saving to the Library when the person asks), what a Library node is and how recipes link to it, voices and their providers, items still being prepared, and items removed from the Library. Read before using any library tool, or when the person names their own footage, voice, logo, music or caption style.
-metadata:
-  version: "22"
 ---
 
 # The Library

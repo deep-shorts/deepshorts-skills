@@ -1,14 +1,13 @@
 ---
 name: deepshorts
 description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (calendar_list, calendar_get, calendar_save, calendar_run; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
-metadata:
-  version: "38"
 ---
 
 # DeepShorts Studio
 
-Version 2.0.132. In an installed copy (a plugin or a skills folder): if the DeepShorts MCP names a newer built-in
-skills version, tell the person once, in one line, with the update command below, and carry on.
+Version 1.0.0. In an installed copy (a plugin or a skills folder): if the first two digits of the
+DeepShorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
+below, and carry on. Another last digit is a small change: say nothing.
 
 | Installed in | To update |
 |---|---|
@@ -332,10 +331,10 @@ DeepShorts tool refuses what a guide told you to send (a model that's gone, a se
 tool with another name):
 
 1. Read that guide again from your installed copy (`<name>/GUIDE.md` beside this file) first.
-2. If the server's instructions name a newer version than the one at the top of this file, call
+2. If the server's instructions name another version than the one at the top of this file, call
    `skill_get` with that guide's name: it answers the whole current text and `skillsVersion`.
    Follow that text for the rest of the session. Its `references/` files come with `file`.
-3. Tell the person once that their DeepShorts skill is out of date, with the update command above.
+3. Tell the person once that an update of their DeepShorts skill is ready, with the update command above.
 
 If the versions are the same, the guide isn't the reason: do what the refusal says.
 

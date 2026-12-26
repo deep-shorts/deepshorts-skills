@@ -1,8 +1,6 @@
 ---
 name: music-and-sound
 description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2_5, music_v2 or lyria-4, length_ms, force_instrumental) and the generate_sound recipe (elevenlabs-sound-effects, length_ms 500 to 30000, prompt_influence, loop), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
-metadata:
-  version: "6"
 ---
 
 # Music and sound

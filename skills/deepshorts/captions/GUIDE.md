@@ -2,7 +2,6 @@
 name: captions
 description: Transcribing speech on a DeepShorts canvas (scribe_v3, scribe_v2, gemini-transcribe-1) - a voice's own captions (`captions` on its Audio recipe, read as `@voice.captions`), a Caption node's transcribe recipe for a video or a form's recording, the language setting for Hindi and other languages, the Caption node and its word timings, reading long transcripts, fixing names and numbers before they go on screen, a render's own captions (no transcription after a cut or an edit), word ids (stable across fixes and re-transcribing), and caption styles (a Library caption style graphic on a track, a segment's own style or variation, and writing a new caption style on `useSegment()`). Read before placing your first transcribe recipe, working with word timings or choosing how captions look.
 metadata:
-  version: "24"
   taggable: "true"
 ---
 

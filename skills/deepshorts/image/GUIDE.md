@@ -1,8 +1,6 @@
 ---
 name: image
 description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-nano-banana-3 (the default), flux-3.1, gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, gpt-image-2.5-sunburst, seedream-5.5, seedream-5.0-flash, flux-3-klein and grok-imagine-image-2, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
-metadata:
-  version: "8"
 ---
 
 # Images
